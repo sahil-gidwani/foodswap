@@ -1,8 +1,8 @@
 # FoodSwap: 2 day implementation plan
 
-Last updated: 2026-11-30 (second update that day). This file replaces `docs/10-plan.md` (D-022). The design docs in `docs/` are still useful for details, but where they disagree with this file, this file wins.
+Last updated: 2026-11-30 (after the eval-v1 freeze). This file replaces `docs/10-plan.md` (D-022). The design docs in `docs/` are still useful for details, but where they disagree with this file, this file wins.
 
-**Status in one line:** the app works end to end on live Open Food Facts data, and all code for the evaluation is built and tested (186 tests pass offline). The pilot passes, the dev run is snapshotted, and the dev grading sheet is ready. What is left needs people: dev grading, the freeze, held out grading, the demo, and the report.
+**Status in one line:** the app works end to end on live Open Food Facts data, the evaluation code is built and tested (227 tests pass offline), dev is graded, γ = 0.75 is frozen and tagged `eval-v1` (`b9ffb0f`), and the held out snapshots and grading sheet are ready. What is left needs people: held out grading by two graders, adjudication, the report, the slides, the demo rehearsals, and the PR.
 
 ---
 
@@ -129,17 +129,17 @@ The rest of the protocol:
 | # | Task | Owner | Status | Done when |
 |---|---|---|---|---|
 | T1 | Environment that runs the tests: split requirements | B | **done** | Fresh venv: `pip install -r requirements.txt && python -m pytest` passes (186 passed, 1 skipped). |
-| T2 | Commit and open a PR. D-022 in `docs/decisions.md`, README updated | B | **partly done** | The first app commit (`3894187`) is on `nikita`. D-022 to D-024 and the README are written. Still to do: commit this work and open the PR. |
+| T2 | Commit and open a PR. D-022 in `docs/decisions.md`, README updated | B | **partly done** | App and evaluation work committed: `3894187` on `nikita`, `25ad9a6`, and the freeze `b9ffb0f` on `mrunalini`. Still to do: open the PR into `main`. |
 | T3 | Coverage pilot | A, D | **done** | `eval/pilot.md` PASS, 24 of 24 after the fallbacks (D-024). |
 | T4 | Safety tests | A | **done** | `test_constraints.py` (FAIL / UNKNOWN / PASS, NaN under a limit, palm oil without ingredient text, "nuts" vs a peanut only product) and `test_pipeline.py` (every B2/P2 result passes every requirement, offline and on every snapshot). |
 | T5 | Snapshot replay | B | **done** | `test_replay_gives_exactly_the_recorded_results` and the dev run: replay equals the recorded run. |
 | T6 | Evaluation harness | D | **done** | `score` writes `eval/results/{split}.md`; `test_evaluate.py` checks nDCG, kappa and the bootstrap by hand. |
-| T7 | Scenarios | D | **done, pending review** | `dev.jsonl` written; `heldout.jsonl` written but git-ignored until the `eval-v1` tag. D should review the `expect` notes before the freeze. |
-| T8 | Tune γ on dev, then freeze | B, A | **frozen, not yet committed** (γ = 0.75; prereg filled, `SystemConfig.gamma` set, held-out un-ignored) | One grader fills `eval/sheets/dev/sheet.csv` → `eval/grades/dev/{name}.csv`; `evaluate tune --split dev`; fill in `eval/prereg.md`; set `SystemConfig.gamma`; remove the held out line from `.gitignore`; commit; `git tag eval-v1`. |
-| T9 | Held out run and grading | A, D | **sheet ready** (188 items, `eval/sheets/heldout/sheet.csv`, γ = 0.75) | Two graders, each alone → `eval/grades/heldout/{name}.csv` → `score --split heldout` → adjudicate → `score` again. |
+| T7 | Scenarios | D | **done** | `dev.jsonl` and `heldout.jsonl` (12 scenarios: allergen 7, goal 9, limit 4, ingredient 4) committed with the `eval-v1` tag. |
+| T8 | Tune γ on dev, then freeze | B, A | **done** | γ = 0.75 (dev nDCG@5 of P2: 0.662 / 0.662 / 0.697 at 0.25 / 0.5 / 0.75; decided by C02, S04 and D03 only). Dev grades drafted with AI assistance and reviewed by one grader, as stated in `eval/prereg.md`. Tagged `eval-v1` = `b9ffb0f`. |
+| T9 | Held out run and grading | A, D | **waiting for graders** (sheet: 188 items; blank copies in `eval/grades/heldout/grader1.csv` and `grader2.csv`, to be renamed) | Two graders, each alone → `eval/grades/heldout/{name}.csv` → `score --split heldout` → adjudicate → `score` again. |
 | T10 | Explanation tests | C | **done** | `test_explain.py`: banned words, and every number in an explanation matches the record, on hand built rows, the offline pipeline and every snapshot. |
 | T11 | Demo prep | all | **script drafted** (`docs/demo-script.md`) | Script, 3 rehearsals, a recorded backup video. If OFF is down, run a scenario from a snapshot with `Engine(source="eval/snapshots/dev/C02.json")`. |
-| T12 | Report and slides | C, D | **open** | Methods, results with CIs, breakdown by type, limitations (section 8). |
+| T12 | Report and slides | C, D | **report drafted** (`report_draft.md`: methods, dev results and failure analysis done; held out tables, abstract numbers and author names pending). Slides not started. | Methods, results with CIs, breakdown by type, limitations (section 8). |
 
 **Nice to have, only if ahead:**
 * ~~B3, added to the graded pool.~~ Done (D-023).
@@ -174,6 +174,8 @@ Still open (only the team can decide):
 * **"Eligible" is relative.** It counts products out of the up to 100 fetched for the category, not the whole database.
 * **Records can be wrong.** For example, a sweetened cereal listed at 0 g sugar, or Cinnamon Toast Crunch at 0 g saturated fat. We show records as they are, mark reported zeros as possibly rounded, and keep the disclaimer on every view.
 * **Name search can pick an odd reference.** "chobani vanilla greek yogurt" resolved to a zero sugar variant. The app lets the user choose; the evaluation pins barcodes.
+* **Strict filters can leave no real substitute.** On dev, D06 (Frappuccino, "no milk") returns only sodas and water from every filtered system: the filter is right, but no non-dairy coffee drink was in the pool. A similarity cutoff or a "no close substitute" message would be more honest.
+* **γ rests on little evidence.** It was chosen on 8 dev scenarios graded by one person (AI-drafted, then reviewed), and only 3 scenarios differ between the γ values.
 * **OFF's own filters miss things.** On dev, B3 (OFF's filters only) still returned 1 violating and 6 uncheckable products in 40.
 
 ---
