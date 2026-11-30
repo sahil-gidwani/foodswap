@@ -2,6 +2,10 @@
 
 from dataclasses import dataclass
 from enum import IntEnum
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    import pandas as pd
 
 
 class Verdict(IntEnum):
@@ -33,3 +37,28 @@ class ParsedRequest:
     goals: tuple[NutrientGoal, ...] = ()
     negated_terms: tuple[str, ...] = ()  # excluded words; never searched for
     clarifications: tuple[str, ...] = ()  # questions to show the user
+
+
+@dataclass(frozen=True)
+class SystemConfig:
+    name: str
+    query: str = "parsed"  # "parsed", "raw" (B1) or "keep_negated" (NEG)
+    keyword: bool = True
+    dense: bool = True
+    reference: bool = True  # third RRF list: embedding similarity to the reference product
+    filters: bool = True  # type filter and hard constraints
+    unknown_ok: bool = False  # U1 check only; the app never sets it
+    nutrition: str = "score"  # "none", "sort" or "score"
+    gamma: float = 0.5  # weight of N in S = (1 - gamma) R + gamma N; frozen after dev tuning
+
+
+@dataclass
+class Recommendation:
+    request: ParsedRequest
+    reference: "pd.Series"
+    results: "pd.DataFrame"  # top k: idx code name brand category basis R N S explanation url family_size
+    excluded: "pd.DataFrame"  # idx code name reason, from the top candidates before filtering
+    eligible: int  # products passing every filter
+    widened: bool  # the type filter fell back to the sample category
+    seconds: float
+    fetched: int = 0  # live data only: size of the pool the eligible count is out of

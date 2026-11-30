@@ -1,0 +1,47 @@
+# FoodSwap theme: soft pastels on a warm cream page, like a friendly nutrition site.
+# Locked to light mode so the pastels stay as designed.
+
+[theme]
+base = "light"
+
+# Surfaces
+backgroundColor = "#FBF8F1"            # warm cream page
+secondaryBackgroundColor = "#EEF5EC"   # pale mint for inputs and panels
+textColor = "#2E3A33"                  # deep green charcoal
+borderColor = "#DCE6D8"
+
+# Accent: sage green, dark enough for white button text (about 4.9:1)
+primaryColor = "#3F7D5A"
+linkColor = "#3F7D5A"
+linkUnderline = false
+
+# Pastel palette for badges, alerts and icons
+redColor = "#D9675B"
+redBackgroundColor = "#FBE4DF"
+redTextColor = "#A8473D"
+orangeColor = "#E0915A"
+orangeBackgroundColor = "#FCEBDD"
+orangeTextColor = "#A85F2C"
+yellowColor = "#D8B24A"
+yellowBackgroundColor = "#FBF2D5"
+yellowTextColor = "#8A6A14"
+greenColor = "#4E9A6B"
+greenBackgroundColor = "#E1F1E5"
+greenTextColor = "#2F6E48"
+blueColor = "#5B8FB9"
+blueBackgroundColor = "#E3EEF7"
+blueTextColor = "#3A6A91"
+violetColor = "#8C7BC0"
+violetBackgroundColor = "#EDE8F7"
+violetTextColor = "#5E4E96"
+
+# Type: rounded, friendly body text with a soft serif for headings
+font = "Nunito:https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap"
+headingFont = "Fraunces:https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+headingFontWeights = [700, 600, 600, 600, 600, 600]
+metricValueFontSize = "1.5rem"
+metricValueFontWeight = 700
+
+# Soft, rounded shapes
+baseRadius = "large"
+buttonRadius = "full"
