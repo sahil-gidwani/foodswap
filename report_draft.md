@@ -209,6 +209,7 @@ Three representative failure cases (from dev traces):
 
 - **Data drift:** OFF records change daily. Evaluation uses dated snapshots, but re-running held-out against the live service may yield different results.
 - **Pool size:** "Eligible" counts products out of the ≤100 fetched, not the full database.
+- **Broad reference categories:** a reference tagged only with a top level category (e.g. "Chocolate Chocolate", tagged only *beverages*) gives a pool of that whole category. After the freeze, the app was changed to list such records last and warn when one is picked; this is not part of the evaluated system, whose references are pinned by barcode.
 - **Builder contamination:** [team members who wrote ranking and parsing] did not read held-out scenarios, and γ was tuned on dev grades from one human grader. All decisions are logged in `docs/decisions.md`.
 - **γ selection:** chosen from three values on 8 dev scenarios graded by one person, so the choice is noisy. The held-out results use the frozen value; they do not re-tune it.
 - **Small n:** 12 held-out scenarios. Bootstrap CIs capture uncertainty; results for n < 4 per type are reported without CIs.

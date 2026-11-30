@@ -8,6 +8,7 @@ import streamlit as st
 from foodswap.explain import LABELS, amount, difference
 from foodswap.off import Unavailable
 from foodswap.pipeline import SYSTEMS, Engine
+from foodswap.references import is_broad, order_references
 
 DISCLAIMER = (
     "FoodSwap compares Open Food Facts records. It does not certify food or allergen safety. "
@@ -238,10 +239,16 @@ if matches.empty:
     pick_col.selectbox("Product to replace", [], placeholder="No match", disabled=True)
     st.info("No US product on Open Food Facts matches that name or barcode.", icon=":material/search_off:")
     stop(steps, 1)
+matches = order_references(matches)  # records with a broad category go last
 labels = {row.code: " · ".join(v for v in [row.name, row.brand, category_name(row.category)] if v)
+          + (" (broad category)" if is_broad(row.category, row.categories) else "")
           for row in matches.itertuples()}
 code = pick_col.selectbox("Product to replace", list(labels), format_func=labels.get)
 reference = matches.set_index("code").loc[code]
+if is_broad(reference.category, reference.categories):
+    st.warning(f'Open Food Facts only tags this product as "{category_name(reference.category)}", so substitutes '
+               "will come from that whole category and may not be close matches. If you can, pick another record "
+               "of this product with a more specific category.", icon=":material/category:")
 
 with st.container(border=True):
     st.markdown(f"**{reference['name']}** · {reference.brand or 'no brand'}")

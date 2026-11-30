@@ -65,6 +65,8 @@ All of it runs from a fresh venv: `pip install -r requirements.txt && python -m 
   | calories | 4 kcal |
 * **Asks for clarification instead of guessing:** fat, carbs, added sugar, vegan, keto, organic, healthier, and any exclusion it doesn't know.
 
+**Added after eval-v1 (app only, not used in evaluation):** `foodswap/references.py` flags products whose Open Food Facts category is top level (e.g. only "beverages"): the product picker lists them last, marks them "(broad category)" and warns when one is picked, because its substitute pool would be that whole category. Tests in `tests/test_references.py`.
+
 **Still in the repo but not used by the app:** `foodswap/data.py` and `foodswap/search.py`, kept as tested reference code (D-023).
 
 ---

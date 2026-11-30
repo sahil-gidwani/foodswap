@@ -35,6 +35,7 @@ Graders fill a copy of `sheet.csv` each and save it as `eval/grades/{split}/{nam
 - Only English ingredient lists are read; anything else counts as missing, so the product is left out.
 - Allergens are caught through the record's allergen and "may contain" fields and the ingredient text; the ingredient taxonomy is not loaded.
 - "Eligible" counts are out of up to 100 products fetched from the reference's category, not the whole database.
+- Some products are tagged only with a broad category such as "beverages". The product picker lists them last and warns when one is picked, since substitutes would come from that whole category.
 - FoodSwap compares records. It does not certify food or allergen safety; always read the package label.
 
 ## Old dump pipeline
