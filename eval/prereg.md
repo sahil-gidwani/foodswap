@@ -1,10 +1,11 @@
-# Pre-registration (DRAFT: freeze with the eval-v1 tag)
+# Pre-registration (frozen with the eval-v1 tag)
 
 Fill in the two blanks, commit, then `git tag eval-v1`. Nothing below changes after the tag.
 
 ## Frozen before held out results exist
 
-- **γ:** ____ (from `python -m foodswap.evaluate tune --split dev --grader ____`; ties go to 0.5). Set the same value as the default in `SystemConfig.gamma`.
+- **γ:** 0.75 (from `python -m foodswap.evaluate tune --split dev --grader mrunalini`; ties go to 0.5). Dev nDCG@5 of P2: 0.662 at γ = 0.25, 0.662 at 0.5, 0.697 at 0.75. Set as the default in `SystemConfig.gamma`.
+- **Dev grades:** one grader, 140 items (`eval/grades/dev/mrunalini.csv`). The grades were drafted by Claude (an AI assistant) from the records shown on the sheet, judging product kind only as the rubric says, then reviewed and corrected by Mrunalini (5 changes). They are not independent human grades. Held-out grading does not use this process: two human graders grade alone.
 - **Code:** the commit tagged `eval-v1`. The parser, constraints, ranking and explanations do not change after it.
 - **Scenarios:** `eval/scenarios/heldout.jsonl`, 12 scenarios (3 per category), committed with the tag.
 - **Systems graded:** B1, B2, B3, P2. Automatic only: NEG, U1. P1 not run (identical to B2, D-023).

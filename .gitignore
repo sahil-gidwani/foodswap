@@ -222,5 +222,3 @@ __marimo__/
 # Downloaded and generated data
 /data/
 
-# Held out scenarios stay private until the eval-v1 tag (PLAN.md T7); remove this line after tagging.
-/eval/scenarios/heldout.jsonl

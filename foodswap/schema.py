@@ -49,7 +49,7 @@ class SystemConfig:
     filters: bool = True  # type filter and hard constraints
     unknown_ok: bool = False  # U1 check only; the app never sets it
     nutrition: str = "score"  # "none", "sort" or "score"
-    gamma: float = 0.5  # weight of N in S = (1 - gamma) R + gamma N; frozen after dev tuning
+    gamma: float = 0.75  # weight of N in S = (1 - gamma) R + gamma N; frozen at eval-v1 (dev tuning, 2026-11-30)
 
 
 @dataclass

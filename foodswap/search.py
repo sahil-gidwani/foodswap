@@ -75,7 +75,7 @@ def build(corpus="products"):
     timings["dense_seconds"] = round(time.time() - start, 1)
 
     summary = {"corpus": corpus, "products": len(products), "model": MODEL, **timings}
-    (folder / "build.json").write_text(json.dumps(summary, indent=2) + "\n")
+    (folder / "build.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))
 
 

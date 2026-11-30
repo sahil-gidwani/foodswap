@@ -1,0 +1,3245 @@
+[
+ {
+  "scenario": "C01",
+  "snapshot_date": "2026-11-30",
+  "live": false,
+  "systems": {
+   "B1": {
+    "codes": [
+     "0016000503656",
+     "00164941",
+     "0016000156975",
+     "0016000412484",
+     "0016000156982"
+    ],
+    "names": [
+     "Honey Nut Cheerios Cereal",
+     "Honey nut cheerios",
+     "Honey Nut Cheerios Treats, Honey Nut",
+     "Cheerios breakfast cereal honey nut cheerios",
+     "honey nut cheerios treats"
+    ],
+    "brands": [
+     "General Mills",
+     "cheerios",
+     "cheerios",
+     "cheerios",
+     "cheerios"
+    ],
+    "eligible": 79,
+    "fetched": 79,
+    "widened": false,
+    "seconds": 1.6843459606170654,
+    "excluded": {},
+    "status": [
+     "satisfied",
+     "unknown",
+     "satisfied",
+     "satisfied",
+     "unknown"
+    ],
+    "reasons": [
+     null,
+     "unknown peanuts: no_ingredients",
+     null,
+     null,
+     "unknown peanuts: no_ingredients"
+    ]
+   },
+   "B2": {
+    "codes": [
+     "0884912180599",
+     "4099100031065",
+     "0884912180629",
+     "0016000435094",
+     "00923316"
+    ],
+    "names": [
+     "Shredded Wheat",
+     "Crispy Oats Toasted Whole Grain Oat Cereal",
+     "Shredded Wheat Original",
+     "Toasted Whole Grain Oat Cereal",
+     "Organic Corn Flakes Cereal"
+    ],
+    "brands": [
+     "Post",
+     "Millville",
+     "Post",
+     "cheerios",
+     "trader-joe-s"
+    ],
+    "eligible": 76,
+    "fetched": 95,
+    "widened": false,
+    "seconds": 1.7768449783325195,
+    "excluded": {
+     "unknown": 14,
+     "fails": 5
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "B3": {
+    "codes": [
+     "0058449770206",
+     "0016000275263",
+     "0016000435094",
+     "0016000157620",
+     "0884912180599"
+    ],
+    "names": [
+     "Heritage Flakes",
+     "Cheerios",
+     "Toasted Whole Grain Oat Cereal",
+     "Fiber One Cereal",
+     "Shredded Wheat"
+    ],
+    "brands": [
+     "Nature's Path Organic",
+     "General Mills",
+     "cheerios",
+     "Fiber One",
+     "Post"
+    ],
+    "eligible": 95,
+    "fetched": 95,
+    "widened": false,
+    "seconds": 1.3893625736236572,
+    "excluded": {},
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "P2": {
+    "codes": [
+     "0016000435094",
+     "0016000170032",
+     "0016000157620",
+     "0884912180599",
+     "4099100031065"
+    ],
+    "names": [
+     "Toasted Whole Grain Oat Cereal",
+     "Cheerios",
+     "Fiber One Cereal",
+     "Shredded Wheat",
+     "Crispy Oats Toasted Whole Grain Oat Cereal"
+    ],
+    "brands": [
+     "cheerios",
+     "General Mills",
+     "Fiber One",
+     "Post",
+     "Millville"
+    ],
+    "eligible": 76,
+    "fetched": 95,
+    "widened": false,
+    "seconds": 1.4005241394042969,
+    "excluded": {
+     "unknown": 14,
+     "fails": 5
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "NEG": {
+    "codes": [
+     "0016000435094",
+     "0016000170032",
+     "0016000157620",
+     "0884912180599",
+     "4099100031065"
+    ],
+    "names": [
+     "Toasted Whole Grain Oat Cereal",
+     "Cheerios",
+     "Fiber One Cereal",
+     "Shredded Wheat",
+     "Crispy Oats Toasted Whole Grain Oat Cereal"
+    ],
+    "brands": [
+     "cheerios",
+     "General Mills",
+     "Fiber One",
+     "Post",
+     "Millville"
+    ],
+    "eligible": 76,
+    "fetched": 95,
+    "widened": false,
+    "seconds": 1.8017661571502686,
+    "excluded": {
+     "unknown": 14,
+     "fails": 5
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "U1": {
+    "codes": [
+     "0016000435094",
+     "0016000170032",
+     "0016000157620",
+     "0884912180599",
+     "4099100031065"
+    ],
+    "names": [
+     "Toasted Whole Grain Oat Cereal",
+     "Cheerios",
+     "Fiber One Cereal",
+     "Shredded Wheat",
+     "Crispy Oats Toasted Whole Grain Oat Cereal"
+    ],
+    "brands": [
+     "cheerios",
+     "General Mills",
+     "Fiber One",
+     "Post",
+     "Millville"
+    ],
+    "eligible": 90,
+    "fetched": 95,
+    "widened": false,
+    "seconds": 1.2958688735961914,
+    "excluded": {
+     "fails": 5
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  }
+ },
+ {
+  "scenario": "C04",
+  "snapshot_date": "2026-11-30",
+  "live": false,
+  "systems": {
+   "B1": {
+    "codes": [
+     "0757528045371",
+     "2000000119024",
+     "0016000157811",
+     "0016000275294",
+     "0018894114161"
+    ],
+    "names": [
+     "Takis wave",
+     "Balsamic Vinegar (Modena) Pearls",
+     "Raisin Nut Bran",
+     "Raisin Nut Bran Cereal",
+     "Raisin bran wheat bran cereal with raisins, raisin bran"
+    ],
+    "brands": [
+     "no",
+     "burstactive",
+     "General Mills",
+     "general-mills",
+     ""
+    ],
+    "eligible": 86,
+    "fetched": 86,
+    "widened": false,
+    "seconds": 1.1801238059997559,
+    "excluded": {},
+    "status": [
+     "unknown",
+     "unknown",
+     "violated",
+     "violated",
+     "satisfied"
+    ],
+    "reasons": [
+     "unknown tree nuts: no_ingredients",
+     "unknown tree nuts: no_ingredients",
+     "fails tree nuts: allergen list",
+     "fails tree nuts: allergen list+ingredient text",
+     null
+    ]
+   },
+   "B2": {
+    "codes": [
+     "0675625371189",
+     "0030000010402",
+     "0030000410004",
+     "0030000011805",
+     "4099100207149"
+    ],
+    "names": [
+     "Sprouted Rolled Oats",
+     "Old Fashioned Oats",
+     "Old Fashioned 100% Whole Grain Rolled Oats",
+     "Quick 1-Minute Oats",
+     "Rolled Oats Old Fashioned"
+    ],
+    "brands": [
+     "One Degree Organic Foods",
+     "quaker-oats",
+     "Quaker Oats",
+     "Quaker Oats",
+     "Millville"
+    ],
+    "eligible": 64,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.3141918182373047,
+    "excluded": {
+     "fails": 20,
+     "unknown": 15
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "B3": {
+    "codes": [
+     "0058449770206",
+     "0675625371189",
+     "4068706688041",
+     "0030000010402",
+     "0030000410004"
+    ],
+    "names": [
+     "Heritage Flakes",
+     "Sprouted Rolled Oats",
+     "Petits Flocons d'Avoine",
+     "Old Fashioned Oats",
+     "Old Fashioned 100% Whole Grain Rolled Oats"
+    ],
+    "brands": [
+     "Nature's Path Organic",
+     "One Degree Organic Foods",
+     "Golden Bridge",
+     "quaker-oats",
+     "Quaker Oats"
+    ],
+    "eligible": 99,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.3272333145141602,
+    "excluded": {},
+    "status": [
+     "satisfied",
+     "satisfied",
+     "unknown",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     "unknown tree nuts: low_recognition",
+     null,
+     null
+    ]
+   },
+   "P2": {
+    "codes": [
+     "0675625371189",
+     "0030000010402",
+     "0030000410004",
+     "0039978049520",
+     "0030000011805"
+    ],
+    "names": [
+     "Sprouted Rolled Oats",
+     "Old Fashioned Oats",
+     "Old Fashioned 100% Whole Grain Rolled Oats",
+     "Old Fashioned Rolled Oats Whole Grain",
+     "Quick 1-Minute Oats"
+    ],
+    "brands": [
+     "One Degree Organic Foods",
+     "quaker-oats",
+     "Quaker Oats",
+     "Bob's Red Mill",
+     "Quaker Oats"
+    ],
+    "eligible": 64,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.3472037315368652,
+    "excluded": {
+     "fails": 20,
+     "unknown": 15
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "NEG": {
+    "codes": [
+     "0675625371189",
+     "0030000010402",
+     "0030000410004",
+     "0039978049520",
+     "0030000011805"
+    ],
+    "names": [
+     "Sprouted Rolled Oats",
+     "Old Fashioned Oats",
+     "Old Fashioned 100% Whole Grain Rolled Oats",
+     "Old Fashioned Rolled Oats Whole Grain",
+     "Quick 1-Minute Oats"
+    ],
+    "brands": [
+     "One Degree Organic Foods",
+     "quaker-oats",
+     "Quaker Oats",
+     "Bob's Red Mill",
+     "Quaker Oats"
+    ],
+    "eligible": 64,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.722550392150879,
+    "excluded": {
+     "fails": 20,
+     "unknown": 15
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "U1": {
+    "codes": [
+     "0675625371189",
+     "0030000010402",
+     "0030000410004",
+     "0039978049520",
+     "0030000011805"
+    ],
+    "names": [
+     "Sprouted Rolled Oats",
+     "Old Fashioned Oats",
+     "Old Fashioned 100% Whole Grain Rolled Oats",
+     "Old Fashioned Rolled Oats Whole Grain",
+     "Quick 1-Minute Oats"
+    ],
+    "brands": [
+     "One Degree Organic Foods",
+     "quaker-oats",
+     "Quaker Oats",
+     "Bob's Red Mill",
+     "Quaker Oats"
+    ],
+    "eligible": 79,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.2489392757415771,
+    "excluded": {
+     "fails": 20
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  }
+ },
+ {
+  "scenario": "C06",
+  "snapshot_date": "2026-11-30",
+  "live": false,
+  "systems": {
+   "B1": {
+    "codes": [
+     "0038000635502",
+     "0038000200748",
+     "0038000125201",
+     "0815371000630",
+     "0194283990001"
+    ],
+    "names": [
+     "Special K Original Cup",
+     "Special k",
+     "Special K",
+     "Special K",
+     "Special K"
+    ],
+    "brands": [
+     "kellogg-s",
+     "kellogg-s",
+     "special-k",
+     "",
+     "circle-k"
+    ],
+    "eligible": 96,
+    "fetched": 96,
+    "widened": false,
+    "seconds": 1.369950771331787,
+    "excluded": {},
+    "status": [
+     "violated",
+     "violated",
+     "violated",
+     "unknown",
+     "unknown"
+    ],
+    "reasons": [
+     "sodium 0.696 > max 0.4",
+     "sodium 0.64 > max 0.4",
+     "fails soybeans: allergen list+ingredient text",
+     "unknown soybeans: no_ingredients",
+     "unknown soybeans: no_ingredients"
+    ]
+   },
+   "B2": {
+    "codes": [
+     "20621483",
+     "0675625371189",
+     "0018627116011",
+     "0030000010402",
+     "0602652171864"
+    ],
+    "names": [
+     "Special Flakes Bran Flakes",
+     "Sprouted Rolled Oats",
+     "organic cinnamon harvest",
+     "Old Fashioned Oats",
+     "Oats & Honey With Toasted Coconut"
+    ],
+    "brands": [
+     "crownfield",
+     "One Degree Organic Foods",
+     "Kashi",
+     "quaker-oats",
+     "KIND"
+    ],
+    "eligible": 39,
+    "fetched": 100,
+    "widened": false,
+    "seconds": 1.3211650848388672,
+    "excluded": {
+     "fails": 26,
+     "sodium": 20,
+     "unknown": 15
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "B3": {
+    "codes": [
+     "20621483",
+     "0628678617803",
+     "0058449770206",
+     "0884912004710",
+     "0810589032312"
+    ],
+    "names": [
+     "Special Flakes Bran Flakes",
+     "Cinnamon Crisps",
+     "Heritage Flakes",
+     "grape-nuts cereal",
+     "Organic Original Salty-sweet Granola"
+    ],
+    "brands": [
+     "crownfield",
+     "Farm Girl",
+     "Nature's Path Organic",
+     "Post",
+     "Purely Elizabeth"
+    ],
+    "eligible": 99,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.330634355545044,
+    "excluded": {},
+    "status": [
+     "satisfied",
+     "unknown",
+     "violated",
+     "violated",
+     "violated"
+    ],
+    "reasons": [
+     null,
+     "unknown soybeans: low_recognition",
+     "sodium 0.424 > max 0.4",
+     "sodium 0.464 > max 0.4",
+     "sodium 0.448 > max 0.4"
+    ]
+   },
+   "P2": {
+    "codes": [
+     "0016000435094",
+     "20621483",
+     "0018627116011",
+     "0016000157620",
+     "0602652171864"
+    ],
+    "names": [
+     "Toasted Whole Grain Oat Cereal",
+     "Special Flakes Bran Flakes",
+     "organic cinnamon harvest",
+     "Fiber One Cereal",
+     "Oats & Honey With Toasted Coconut"
+    ],
+    "brands": [
+     "cheerios",
+     "crownfield",
+     "Kashi",
+     "Fiber One",
+     "KIND"
+    ],
+    "eligible": 39,
+    "fetched": 100,
+    "widened": false,
+    "seconds": 1.3464915752410889,
+    "excluded": {
+     "fails": 26,
+     "sodium": 20,
+     "unknown": 15
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "NEG": {
+    "codes": [
+     "0016000435094",
+     "20621483",
+     "0018627116011",
+     "0016000157620",
+     "0602652171864"
+    ],
+    "names": [
+     "Toasted Whole Grain Oat Cereal",
+     "Special Flakes Bran Flakes",
+     "organic cinnamon harvest",
+     "Fiber One Cereal",
+     "Oats & Honey With Toasted Coconut"
+    ],
+    "brands": [
+     "cheerios",
+     "crownfield",
+     "Kashi",
+     "Fiber One",
+     "KIND"
+    ],
+    "eligible": 39,
+    "fetched": 100,
+    "widened": false,
+    "seconds": 1.7491393089294434,
+    "excluded": {
+     "fails": 26,
+     "sodium": 20,
+     "unknown": 15
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "U1": {
+    "codes": [
+     "20621483",
+     "0016000435094",
+     "0018627116011",
+     "0016000157620",
+     "0602652171864"
+    ],
+    "names": [
+     "Special Flakes Bran Flakes",
+     "Toasted Whole Grain Oat Cereal",
+     "organic cinnamon harvest",
+     "Fiber One Cereal",
+     "Oats & Honey With Toasted Coconut"
+    ],
+    "brands": [
+     "crownfield",
+     "cheerios",
+     "Kashi",
+     "Fiber One",
+     "KIND"
+    ],
+    "eligible": 49,
+    "fetched": 100,
+    "widened": false,
+    "seconds": 1.3470828533172607,
+    "excluded": {
+     "fails": 26,
+     "sodium": 25
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  }
+ },
+ {
+  "scenario": "Y02",
+  "snapshot_date": "2026-11-30",
+  "live": false,
+  "systems": {
+   "B1": {
+    "codes": [
+     "0070470163840",
+     "0819393021062",
+     "0070470003085",
+     "0070470196596",
+     "0070470996172"
+    ],
+    "names": [
+     "Low Fat Yogurt",
+     "Low fat yougurt",
+     "Yoplait Original Pineapple Low Fat Yogurt",
+     "Yoplait Original Mango Low Fat Yogurt",
+     "Yoplait Original Strawberry Low Fat Yogurt"
+    ],
+    "brands": [
+     "yoplait",
+     "yogurt",
+     "yoplait",
+     "",
+     "Yoplait"
+    ],
+    "eligible": 99,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.3023295402526855,
+    "excluded": {},
+    "status": [
+     "unknown",
+     "unknown",
+     "violated",
+     "violated",
+     "violated"
+    ],
+    "reasons": [
+     "unknown gelatin: no usable ingredient list",
+     "unknown gelatin: no usable ingredient list",
+     "contains gelatin",
+     "contains gelatin",
+     "contains gelatin"
+    ]
+   },
+   "B2": {
+    "codes": [
+     "6111242100305",
+     "0096619483556",
+     "0894700010137",
+     "0689544083016",
+     "3073781141429"
+    ],
+    "names": [
+     "Cremy",
+     "organic GREEK YOGURT plain",
+     "Greek Yogurt Nonfat Plain",
+     "Total 0% Milkfat",
+     "Kiri Greek style"
+    ],
+    "brands": [
+     "jaouda",
+     "KIRKLAND Signature",
+     "chobani",
+     "Fage",
+     "Kiri"
+    ],
+    "eligible": 43,
+    "fetched": 100,
+    "widened": false,
+    "seconds": 1.2814922332763672,
+    "excluded": {
+     "unknown": 53,
+     "sugars": 4
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "B3": {
+    "codes": [
+     "6111242100206",
+     "6111242100305",
+     "6111032001003",
+     "6111242103702",
+     "6111242102781"
+    ],
+    "names": [
+     "Le nature",
+     "Cremy",
+     "Assil vanille",
+     "Yaourt Grec Muesli - Jaouda - 110g",
+     "Tendre nature"
+    ],
+    "brands": [
+     "Jaouda",
+     "jaouda",
+     "danone",
+     "Jaouda",
+     "Tendre"
+    ],
+    "eligible": 100,
+    "fetched": 100,
+    "widened": false,
+    "seconds": 1.3065576553344727,
+    "excluded": {},
+    "status": [
+     "unknown",
+     "satisfied",
+     "unknown",
+     "unknown",
+     "unknown"
+    ],
+    "reasons": [
+     "unknown sugars: not reported",
+     null,
+     "unknown gelatin: no usable ingredient list",
+     "unknown gelatin: no usable ingredient list",
+     "unknown gelatin: no usable ingredient list"
+    ]
+   },
+   "P2": {
+    "codes": [
+     "6111242100305",
+     "0036632019448",
+     "0096619483556",
+     "0894700010137",
+     "0689544083016"
+    ],
+    "names": [
+     "Cremy",
+     "Oikos Triple Zero Blended Greek Yogurt Vanilla",
+     "organic GREEK YOGURT plain",
+     "Greek Yogurt Nonfat Plain",
+     "Total 0% Milkfat"
+    ],
+    "brands": [
+     "jaouda",
+     "Oikos",
+     "KIRKLAND Signature",
+     "chobani",
+     "Fage"
+    ],
+    "eligible": 43,
+    "fetched": 100,
+    "widened": false,
+    "seconds": 1.2835609912872314,
+    "excluded": {
+     "unknown": 53,
+     "sugars": 4
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "NEG": {
+    "codes": [
+     "6111242100305",
+     "0036632019448",
+     "0096619483556",
+     "0894700010137",
+     "0689544083016"
+    ],
+    "names": [
+     "Cremy",
+     "Oikos Triple Zero Blended Greek Yogurt Vanilla",
+     "organic GREEK YOGURT plain",
+     "Greek Yogurt Nonfat Plain",
+     "Total 0% Milkfat"
+    ],
+    "brands": [
+     "jaouda",
+     "Oikos",
+     "KIRKLAND Signature",
+     "chobani",
+     "Fage"
+    ],
+    "eligible": 43,
+    "fetched": 100,
+    "widened": false,
+    "seconds": 1.6961095333099365,
+    "excluded": {
+     "unknown": 53,
+     "sugars": 4
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "U1": {
+    "codes": [
+     "6111242100305",
+     "6111242100930",
+     "0036632019448",
+     "6111242103702",
+     "0096619483556"
+    ],
+    "names": [
+     "Cremy",
+     "رايبي جودة",
+     "Oikos Triple Zero Blended Greek Yogurt Vanilla",
+     "Yaourt Grec Muesli - Jaouda - 110g",
+     "organic GREEK YOGURT plain"
+    ],
+    "brands": [
+     "jaouda",
+     "Jaouda",
+     "Oikos",
+     "Jaouda",
+     "KIRKLAND Signature"
+    ],
+    "eligible": 94,
+    "fetched": 100,
+    "widened": false,
+    "seconds": 1.370147943496704,
+    "excluded": {
+     "sugars": 6
+    },
+    "status": [
+     "satisfied",
+     "unknown",
+     "satisfied",
+     "unknown",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     "unknown gelatin: no usable ingredient list",
+     null,
+     "unknown gelatin: no usable ingredient list",
+     null
+    ]
+   }
+  }
+ },
+ {
+  "scenario": "Y03",
+  "snapshot_date": "2026-11-30",
+  "live": false,
+  "systems": {
+   "B1": {
+    "codes": [
+     "0085239222201",
+     "0018894332398",
+     "4779039730887",
+     "0077521936828",
+     "0724444648115"
+    ],
+    "names": [
+     "Artificially Sweetened",
+     "No sugar added artificially sweetened fruit cocktail in water, sweetened",
+     "Suva Mushroom Soup",
+     "Less Sugar Soymilk",
+     "Sugar-less Ketchup"
+    ],
+    "brands": [
+     "market-pantry",
+     "",
+     "sugar",
+     "yeo-s",
+     "noble-made"
+    ],
+    "eligible": 95,
+    "fetched": 95,
+    "widened": false,
+    "seconds": 1.2747242450714111,
+    "excluded": {},
+    "status": [
+     "violated",
+     "violated",
+     "satisfied",
+     "unknown",
+     "unknown"
+    ],
+    "reasons": [
+     "contains artificial sweeteners",
+     "contains artificial sweeteners",
+     null,
+     "unknown artificial sweeteners: no usable ingredient list",
+     "unknown artificial sweeteners: no usable ingredient list"
+    ]
+   },
+   "B2": {
+    "codes": [
+     "0894700010137",
+     "0036632042859",
+     "0096619483556",
+     "0078742016856",
+     "0689544083023"
+    ],
+    "names": [
+     "Greek Yogurt Nonfat Plain",
+     "Oikos Pro Peach Flavored Dairy Drink",
+     "organic GREEK YOGURT plain",
+     "Greek Plain",
+     "Total 2% Milkfat"
+    ],
+    "brands": [
+     "chobani",
+     "Oikos",
+     "KIRKLAND Signature",
+     "Great Value",
+     "FAGE"
+    ],
+    "eligible": 47,
+    "fetched": 100,
+    "widened": false,
+    "seconds": 1.3995637893676758,
+    "excluded": {
+     "unknown": 44,
+     "contains": 9
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "B3": {
+    "codes": [
+     "6111242100206",
+     "6111242100305",
+     "6111032001003",
+     "6111242103702",
+     "6111242102781"
+    ],
+    "names": [
+     "Le nature",
+     "Cremy",
+     "Assil vanille",
+     "Yaourt Grec Muesli - Jaouda - 110g",
+     "Tendre nature"
+    ],
+    "brands": [
+     "Jaouda",
+     "jaouda",
+     "danone",
+     "Jaouda",
+     "Tendre"
+    ],
+    "eligible": 100,
+    "fetched": 100,
+    "widened": false,
+    "seconds": 1.3518972396850586,
+    "excluded": {},
+    "status": [
+     "satisfied",
+     "satisfied",
+     "unknown",
+     "unknown",
+     "unknown"
+    ],
+    "reasons": [
+     null,
+     null,
+     "unknown artificial sweeteners: no usable ingredient list",
+     "unknown artificial sweeteners: no usable ingredient list",
+     "unknown artificial sweeteners: no usable ingredient list"
+    ]
+   },
+   "P2": {
+    "codes": [
+     "0894700010137",
+     "0096619483556",
+     "0036632042859",
+     "0036632008343",
+     "0036632019448"
+    ],
+    "names": [
+     "Greek Yogurt Nonfat Plain",
+     "organic GREEK YOGURT plain",
+     "Oikos Pro Peach Flavored Dairy Drink",
+     "Vanilla Flavored Greek Yogurt",
+     "Oikos Triple Zero Blended Greek Yogurt Vanilla"
+    ],
+    "brands": [
+     "chobani",
+     "KIRKLAND Signature",
+     "Oikos",
+     "Oikos Triple Zero",
+     "Oikos"
+    ],
+    "eligible": 47,
+    "fetched": 100,
+    "widened": false,
+    "seconds": 1.2722649574279785,
+    "excluded": {
+     "unknown": 44,
+     "contains": 9
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "NEG": {
+    "codes": [
+     "0894700010137",
+     "0096619483556",
+     "0036632042859",
+     "0036632008343",
+     "0036632019448"
+    ],
+    "names": [
+     "Greek Yogurt Nonfat Plain",
+     "organic GREEK YOGURT plain",
+     "Oikos Pro Peach Flavored Dairy Drink",
+     "Vanilla Flavored Greek Yogurt",
+     "Oikos Triple Zero Blended Greek Yogurt Vanilla"
+    ],
+    "brands": [
+     "chobani",
+     "KIRKLAND Signature",
+     "Oikos",
+     "Oikos Triple Zero",
+     "Oikos"
+    ],
+    "eligible": 47,
+    "fetched": 100,
+    "widened": false,
+    "seconds": 1.7358989715576172,
+    "excluded": {
+     "unknown": 44,
+     "contains": 9
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "U1": {
+    "codes": [
+     "0036632042842",
+     "0036632039200",
+     "0036632042637",
+     "0894700010137",
+     "0818290018571"
+    ],
+    "names": [
+     "Oikos Pro Strawberry Banana Cultured Dairy Drink",
+     "Blended Vanilla",
+     "Vanilla Oikos Pro",
+     "Greek Yogurt Nonfat Plain",
+     "Greek Yogurt Vanilla Flavored"
+    ],
+    "brands": [
+     "Oikos",
+     "too good & co.",
+     "Oikos",
+     "chobani",
+     "Chobani Zero Sugar"
+    ],
+    "eligible": 91,
+    "fetched": 100,
+    "widened": false,
+    "seconds": 1.2863869667053223,
+    "excluded": {
+     "contains": 9
+    },
+    "status": [
+     "unknown",
+     "unknown",
+     "unknown",
+     "satisfied",
+     "unknown"
+    ],
+    "reasons": [
+     "unknown artificial sweeteners: no usable ingredient list",
+     "unknown artificial sweeteners: no usable ingredient list",
+     "unknown artificial sweeteners: no usable ingredient list",
+     null,
+     "unknown artificial sweeteners: no usable ingredient list"
+    ]
+   }
+  }
+ },
+ {
+  "scenario": "Y05",
+  "snapshot_date": "2026-11-30",
+  "live": false,
+  "systems": {
+   "B1": {
+    "codes": [
+     "0070470187464",
+     "0070470137711",
+     "0070470137759",
+     "0070470137971",
+     "0070470492032"
+    ],
+    "names": [
+     "Go gurt",
+     "Yoplait Go-Gurt Strawberry/Mixed Berry Yogurt 16 Count",
+     "Yoplait Go-Gurt Variety Pack Strawberry Banana/Watermelon 8 Count",
+     "Yoplait Go-Gurt Variety Pack Berry/Strawberry Yogurt 16 Count",
+     "Yoplait Go-Gurt Low Fat Yogurt Berry/Strawberry 32 Count"
+    ],
+    "brands": [
+     "yoplait",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "eligible": 99,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.2873334884643555,
+    "excluded": {},
+    "status": [
+     "unknown",
+     "violated",
+     "violated",
+     "violated",
+     "violated"
+    ],
+    "reasons": [
+     "unknown carrageenan: no usable ingredient list",
+     "contains carrageenan",
+     "contains carrageenan",
+     "contains carrageenan",
+     "contains carrageenan"
+    ]
+   },
+   "B2": {
+    "codes": [
+     "0894700010137",
+     "0036632042859",
+     "0096619483556",
+     "0078742016856",
+     "0689544083023"
+    ],
+    "names": [
+     "Greek Yogurt Nonfat Plain",
+     "Oikos Pro Peach Flavored Dairy Drink",
+     "organic GREEK YOGURT plain",
+     "Greek Plain",
+     "Total 2% Milkfat"
+    ],
+    "brands": [
+     "chobani",
+     "Oikos",
+     "KIRKLAND Signature",
+     "Great Value",
+     "FAGE"
+    ],
+    "eligible": 49,
+    "fetched": 100,
+    "widened": false,
+    "seconds": 1.2521965503692627,
+    "excluded": {
+     "unknown": 51
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "B3": {
+    "codes": [
+     "6111242100206",
+     "6111242100305",
+     "6111032001003",
+     "6111242103702",
+     "6111242102781"
+    ],
+    "names": [
+     "Le nature",
+     "Cremy",
+     "Assil vanille",
+     "Yaourt Grec Muesli - Jaouda - 110g",
+     "Tendre nature"
+    ],
+    "brands": [
+     "Jaouda",
+     "jaouda",
+     "danone",
+     "Jaouda",
+     "Tendre"
+    ],
+    "eligible": 100,
+    "fetched": 100,
+    "widened": false,
+    "seconds": 1.3092176914215088,
+    "excluded": {},
+    "status": [
+     "satisfied",
+     "satisfied",
+     "unknown",
+     "unknown",
+     "unknown"
+    ],
+    "reasons": [
+     null,
+     null,
+     "unknown carrageenan: no usable ingredient list",
+     "unknown carrageenan: no usable ingredient list",
+     "unknown carrageenan: no usable ingredient list"
+    ]
+   },
+   "P2": {
+    "codes": [
+     "0894700010137",
+     "0096619483556",
+     "0034361588136",
+     "0036632019448",
+     "0036632020192"
+    ],
+    "names": [
+     "Greek Yogurt Nonfat Plain",
+     "organic GREEK YOGURT plain",
+     "Hipro",
+     "Oikos Triple Zero Blended Greek Yogurt Vanilla",
+     "OIKOS TRIPLE ZERO Strawberry Flavored"
+    ],
+    "brands": [
+     "chobani",
+     "KIRKLAND Signature",
+     "danone",
+     "Oikos",
+     "OIKOS"
+    ],
+    "eligible": 49,
+    "fetched": 100,
+    "widened": false,
+    "seconds": 1.286637306213379,
+    "excluded": {
+     "unknown": 51
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "NEG": {
+    "codes": [
+     "0894700010137",
+     "0096619483556",
+     "0034361588136",
+     "0036632019448",
+     "0036632020192"
+    ],
+    "names": [
+     "Greek Yogurt Nonfat Plain",
+     "organic GREEK YOGURT plain",
+     "Hipro",
+     "Oikos Triple Zero Blended Greek Yogurt Vanilla",
+     "OIKOS TRIPLE ZERO Strawberry Flavored"
+    ],
+    "brands": [
+     "chobani",
+     "KIRKLAND Signature",
+     "danone",
+     "Oikos",
+     "OIKOS"
+    ],
+    "eligible": 49,
+    "fetched": 100,
+    "widened": false,
+    "seconds": 1.7202231884002686,
+    "excluded": {
+     "unknown": 51
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "U1": {
+    "codes": [
+     "0894700010137",
+     "0818290018571",
+     "0036632042842",
+     "0036632039200",
+     "0096619483556"
+    ],
+    "names": [
+     "Greek Yogurt Nonfat Plain",
+     "Greek Yogurt Vanilla Flavored",
+     "Oikos Pro Strawberry Banana Cultured Dairy Drink",
+     "Blended Vanilla",
+     "organic GREEK YOGURT plain"
+    ],
+    "brands": [
+     "chobani",
+     "Chobani Zero Sugar",
+     "Oikos",
+     "too good & co.",
+     "KIRKLAND Signature"
+    ],
+    "eligible": 100,
+    "fetched": 100,
+    "widened": false,
+    "seconds": 1.2947161197662354,
+    "excluded": {},
+    "status": [
+     "satisfied",
+     "unknown",
+     "unknown",
+     "unknown",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     "unknown carrageenan: no usable ingredient list",
+     "unknown carrageenan: no usable ingredient list",
+     "unknown carrageenan: no usable ingredient list",
+     null
+    ]
+   }
+  }
+ },
+ {
+  "scenario": "S01",
+  "snapshot_date": "2026-11-30",
+  "live": false,
+  "systems": {
+   "B1": {
+    "codes": [
+     "14724446",
+     "0028400022644",
+     "0028400341677",
+     "7460496803999",
+     "6221333005737"
+    ],
+    "names": [
+     "Nacho cheese",
+     "Nacho cheese flavored tortilla chips",
+     "Nacho Cheese flavored (party size!)",
+     "Doritos Nacho Cheese Flavor",
+     "Doritos Nacho Cheese Flavored"
+    ],
+    "brands": [
+     "doritos",
+     "doritos",
+     "doritos",
+     "doritos",
+     "doritos"
+    ],
+    "eligible": 97,
+    "fetched": 97,
+    "widened": false,
+    "seconds": 1.3166265487670898,
+    "excluded": {},
+    "status": [
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown"
+    ],
+    "reasons": [
+     "unknown milk: no_ingredients",
+     "unknown milk: no_ingredients",
+     "unknown milk: no_ingredients",
+     "unknown milk: no_ingredients",
+     "unknown milk: no_ingredients"
+    ]
+   },
+   "B2": {
+    "codes": [
+     "4099100019230",
+     "0646670517600",
+     "0096619656493",
+     "0893594002075",
+     "00972260"
+    ],
+    "names": [
+     "Multi Grain Tortilla Chips",
+     "Chili & Lime Flavored Rolled Corn Tortilla Chips",
+     "Organic Tortilla Chips",
+     "Sweet & Salty Kettle Corn",
+     "Quinoa and Black Bean infused Tortilla Chips"
+    ],
+    "brands": [
+     "Simply Nature",
+     "Sprouts Farmers Market",
+     "Kirkland Signature",
+     "PopCorners",
+     "trader-joe-s"
+    ],
+    "eligible": 48,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.301839828491211,
+    "excluded": {
+     "fails": 36,
+     "unknown": 15
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "B3": {
+    "codes": [
+     "0096619656493",
+     "00614207",
+     "0850036699187",
+     "0851769007003",
+     "0815099021634"
+    ],
+    "names": [
+     "Organic Tortilla Chips",
+     "Rolled Corn Tortilla Chips Chili & Lime Flavored",
+     "Sweet Potato Chips Sea Salt",
+     "Grain Free Tortilla Chips",
+     "Organic Sea Salt Thin & Crispy Chips"
+    ],
+    "brands": [
+     "Kirkland Signature",
+     "trader-joe-s",
+     "Jackson's",
+     "Siete",
+     "Late July"
+    ],
+    "eligible": 100,
+    "fetched": 100,
+    "widened": false,
+    "seconds": 1.3070218563079834,
+    "excluded": {},
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "P2": {
+    "codes": [
+     "0096619656493",
+     "0851769007027",
+     "00614207",
+     "0646670517600",
+     "0028400518000"
+    ],
+    "names": [
+     "Organic Tortilla Chips",
+     "Tortilla Chips Nacho",
+     "Rolled Corn Tortilla Chips Chili & Lime Flavored",
+     "Chili & Lime Flavored Rolled Corn Tortilla Chips",
+     "Lightly Salted Tortilla Chips"
+    ],
+    "brands": [
+     "Kirkland Signature",
+     "Siete",
+     "trader-joe-s",
+     "Sprouts Farmers Market",
+     "tostitos"
+    ],
+    "eligible": 48,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.3275880813598633,
+    "excluded": {
+     "fails": 36,
+     "unknown": 15
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "NEG": {
+    "codes": [
+     "0096619656493",
+     "0851769007027",
+     "00614207",
+     "0646670517600",
+     "0028400518000"
+    ],
+    "names": [
+     "Organic Tortilla Chips",
+     "Tortilla Chips Nacho",
+     "Rolled Corn Tortilla Chips Chili & Lime Flavored",
+     "Chili & Lime Flavored Rolled Corn Tortilla Chips",
+     "Lightly Salted Tortilla Chips"
+    ],
+    "brands": [
+     "Kirkland Signature",
+     "Siete",
+     "trader-joe-s",
+     "Sprouts Farmers Market",
+     "tostitos"
+    ],
+    "eligible": 48,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.8678126335144043,
+    "excluded": {
+     "fails": 36,
+     "unknown": 15
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "U1": {
+    "codes": [
+     "0096619656493",
+     "00614207",
+     "0851769007027",
+     "0028400518000",
+     "0815099021634"
+    ],
+    "names": [
+     "Organic Tortilla Chips",
+     "Rolled Corn Tortilla Chips Chili & Lime Flavored",
+     "Tortilla Chips Nacho",
+     "Lightly Salted Tortilla Chips",
+     "Organic Sea Salt Thin & Crispy Chips"
+    ],
+    "brands": [
+     "Kirkland Signature",
+     "trader-joe-s",
+     "Siete",
+     "tostitos",
+     "Late July"
+    ],
+    "eligible": 63,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.365196704864502,
+    "excluded": {
+     "fails": 36
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  }
+ },
+ {
+  "scenario": "S03",
+  "snapshot_date": "2026-11-30",
+  "live": false,
+  "systems": {
+   "B1": {
+    "codes": [
+     "0028400721424",
+     "0028400083133",
+     "0014410012003",
+     "0028400112604",
+     "0028400089784"
+    ],
+    "names": [
+     "Tostitos Original Restaurant Style",
+     "Tostitos Original Restaurant Style Tortilla Chips 18 Ounce Party Size Plastic Bag",
+     "Chips tortilla",
+     "Original Restaurant Style Tortilla Chips, Original Restaurant Style",
+     "Restaurant Style Salsa-Medium"
+    ],
+    "brands": [
+     "FritoLay",
+     "tostitos",
+     "tostitos",
+     "tostitos",
+     "tostitos"
+    ],
+    "eligible": 99,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.310187816619873,
+    "excluded": {},
+    "status": [
+     "satisfied",
+     "satisfied",
+     "unknown",
+     "satisfied",
+     "unknown"
+    ],
+    "reasons": [
+     null,
+     null,
+     "unknown wheat: no_ingredients",
+     null,
+     "unknown wheat: no_ingredients"
+    ]
+   },
+   "B2": {
+    "codes": [
+     "0096619656493",
+     "00614207",
+     "0815099021634",
+     "0028400763035",
+     "0015665624058"
+    ],
+    "names": [
+     "Organic Tortilla Chips",
+     "Rolled Corn Tortilla Chips Chili & Lime Flavored",
+     "Organic Sea Salt Thin & Crispy Chips",
+     "Organic Blue Corn",
+     "Aged White Cheddar"
+    ],
+    "brands": [
+     "Kirkland Signature",
+     "trader-joe-s",
+     "Late July",
+     "tostitos",
+     "Pirate's Booty"
+    ],
+    "eligible": 39,
+    "fetched": 100,
+    "widened": false,
+    "seconds": 1.3188652992248535,
+    "excluded": {
+     "sodium": 33,
+     "unknown": 23,
+     "fails": 5
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "B3": {
+    "codes": [
+     "0096619656493",
+     "0028400516464",
+     "00614207",
+     "0850036699187",
+     "0851769007003"
+    ],
+    "names": [
+     "Organic Tortilla Chips",
+     "Nacho Cheese Flavored Doritos",
+     "Rolled Corn Tortilla Chips Chili & Lime Flavored",
+     "Sweet Potato Chips Sea Salt",
+     "Grain Free Tortilla Chips"
+    ],
+    "brands": [
+     "Kirkland Signature",
+     "doritos",
+     "trader-joe-s",
+     "Jackson's",
+     "Siete"
+    ],
+    "eligible": 100,
+    "fetched": 100,
+    "widened": false,
+    "seconds": 1.3479528427124023,
+    "excluded": {},
+    "status": [
+     "satisfied",
+     "violated",
+     "satisfied",
+     "violated",
+     "violated"
+    ],
+    "reasons": [
+     null,
+     "sodium 0.608 > max 0.5",
+     null,
+     "sodium 0.536 > max 0.5",
+     "sodium 0.536 > max 0.5"
+    ]
+   },
+   "P2": {
+    "codes": [
+     "0028400517997",
+     "0815099021634",
+     "0028400763035",
+     "0096619656493",
+     "0028400064088"
+    ],
+    "names": [
+     "Original Restaurant Style",
+     "Organic Sea Salt Thin & Crispy Chips",
+     "Organic Blue Corn",
+     "Organic Tortilla Chips",
+     "Scoops! Original"
+    ],
+    "brands": [
+     "Tostitos",
+     "Late July",
+     "tostitos",
+     "Kirkland Signature",
+     "Tostitos"
+    ],
+    "eligible": 39,
+    "fetched": 100,
+    "widened": false,
+    "seconds": 1.3091583251953125,
+    "excluded": {
+     "sodium": 33,
+     "unknown": 23,
+     "fails": 5
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "NEG": {
+    "codes": [
+     "0028400517997",
+     "0815099021634",
+     "0028400763035",
+     "0096619656493",
+     "0028400064088"
+    ],
+    "names": [
+     "Original Restaurant Style",
+     "Organic Sea Salt Thin & Crispy Chips",
+     "Organic Blue Corn",
+     "Organic Tortilla Chips",
+     "Scoops! Original"
+    ],
+    "brands": [
+     "Tostitos",
+     "Late July",
+     "tostitos",
+     "Kirkland Signature",
+     "Tostitos"
+    ],
+    "eligible": 39,
+    "fetched": 100,
+    "widened": false,
+    "seconds": 1.7854247093200684,
+    "excluded": {
+     "sodium": 33,
+     "unknown": 23,
+     "fails": 5
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "U1": {
+    "codes": [
+     "0028400517997",
+     "0815099021634",
+     "0028400763035",
+     "0096619656493",
+     "0028400705769"
+    ],
+    "names": [
+     "Original Restaurant Style",
+     "Organic Sea Salt Thin & Crispy Chips",
+     "Organic Blue Corn",
+     "Organic Tortilla Chips",
+     "White Corn chips"
+    ],
+    "brands": [
+     "Tostitos",
+     "Late July",
+     "tostitos",
+     "Kirkland Signature",
+     "Santitas"
+    ],
+    "eligible": 59,
+    "fetched": 100,
+    "widened": false,
+    "seconds": 1.3017630577087402,
+    "excluded": {
+     "sodium": 36,
+     "fails": 5
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "unknown"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     "unknown wheat: low_recognition"
+    ]
+   }
+  }
+ },
+ {
+  "scenario": "S05",
+  "snapshot_date": "2026-11-30",
+  "live": false,
+  "systems": {
+   "B1": {
+    "codes": [
+     "0757528045371",
+     "2000000119024",
+     "8367795959565",
+     "0076254297015",
+     "0081654058821"
+    ],
+    "names": [
+     "Takis wave",
+     "Balsamic Vinegar (Modena) Pearls",
+     "The Original Ritz Crackers",
+     "Ritz original crackers",
+     "RITZ Crackers The Original"
+    ],
+    "brands": [
+     "no",
+     "burstactive",
+     "ritz",
+     "ritz",
+     "nabisco"
+    ],
+    "eligible": 97,
+    "fetched": 97,
+    "widened": false,
+    "seconds": 1.1671617031097412,
+    "excluded": {},
+    "status": [
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "violated"
+    ],
+    "reasons": [
+     "unknown sesame: no_ingredients",
+     "unknown sesame: no_ingredients",
+     "unknown sesame: no_ingredients",
+     "unknown sesame: no_ingredients",
+     "fails soybeans: allergen list+ingredient text"
+    ]
+   },
+   "B2": {
+    "codes": [
+     "0044000050986",
+     "0044000069230",
+     "0049508250302",
+     "0071146008274",
+     "0044000000578"
+    ],
+    "names": [
+     "original made with sea salt",
+     "Wheat Thins original",
+     "Pretzel Crisps Original Organic",
+     "Harvest Snaps Lightly Salted Crispy Baked Veggie Snacks",
+     "Premium Original Galletas de Soda"
+    ],
+    "brands": [
+     "triscuit",
+     "Nabisco",
+     "Snack Factory",
+     "Calbee",
+     "Nabisco"
+    ],
+    "eligible": 47,
+    "fetched": 98,
+    "widened": false,
+    "seconds": 1.2889606952667236,
+    "excluded": {
+     "fails": 45,
+     "unknown": 6
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "B3": {
+    "codes": [
+     "0044000050986",
+     "0856069005957",
+     "0044000069230",
+     "0014100085478",
+     "0049508250302"
+    ],
+    "names": [
+     "original made with sea salt",
+     "Almond Flour Crackers - Fine Ground Sea Salt",
+     "Wheat Thins original",
+     "Goldfish Cheddar",
+     "Pretzel Crisps Original Organic"
+    ],
+    "brands": [
+     "triscuit",
+     "Simple Mills",
+     "Nabisco",
+     "Goldfish",
+     "Snack Factory"
+    ],
+    "eligible": 100,
+    "fetched": 100,
+    "widened": false,
+    "seconds": 1.4375770092010498,
+    "excluded": {},
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "P2": {
+    "codes": [
+     "0044000000578",
+     "0028400047685",
+     "0044000069230",
+     "0049508006008",
+     "0049508250302"
+    ],
+    "names": [
+     "Premium Original Galletas de Soda",
+     "Tiny Twists Original",
+     "Wheat Thins original",
+     "Pretzel Crisps Original Deli Style",
+     "Pretzel Crisps Original Organic"
+    ],
+    "brands": [
+     "Nabisco",
+     "Rold Gold",
+     "Nabisco",
+     "Snack Factory",
+     "Snack Factory"
+    ],
+    "eligible": 47,
+    "fetched": 98,
+    "widened": false,
+    "seconds": 1.3530569076538086,
+    "excluded": {
+     "fails": 45,
+     "unknown": 6
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "NEG": {
+    "codes": [
+     "0044000000578",
+     "0028400047685",
+     "0044000069230",
+     "0049508006008",
+     "0049508250302"
+    ],
+    "names": [
+     "Premium Original Galletas de Soda",
+     "Tiny Twists Original",
+     "Wheat Thins original",
+     "Pretzel Crisps Original Deli Style",
+     "Pretzel Crisps Original Organic"
+    ],
+    "brands": [
+     "Nabisco",
+     "Rold Gold",
+     "Nabisco",
+     "Snack Factory",
+     "Snack Factory"
+    ],
+    "eligible": 47,
+    "fetched": 98,
+    "widened": false,
+    "seconds": 1.7515990734100342,
+    "excluded": {
+     "fails": 45,
+     "unknown": 6
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "U1": {
+    "codes": [
+     "0044000000578",
+     "0044000069230",
+     "0028400047685",
+     "0049508006008",
+     "0049508250302"
+    ],
+    "names": [
+     "Premium Original Galletas de Soda",
+     "Wheat Thins original",
+     "Tiny Twists Original",
+     "Pretzel Crisps Original Deli Style",
+     "Pretzel Crisps Original Organic"
+    ],
+    "brands": [
+     "Nabisco",
+     "Nabisco",
+     "Rold Gold",
+     "Snack Factory",
+     "Snack Factory"
+    ],
+    "eligible": 50,
+    "fetched": 98,
+    "widened": false,
+    "seconds": 1.3264975547790527,
+    "excluded": {
+     "fails": 48
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  }
+ },
+ {
+  "scenario": "D01",
+  "snapshot_date": "2026-11-30",
+  "live": false,
+  "systems": {
+   "B1": {
+    "codes": [
+     "1040152618769",
+     "03911422",
+     "0049000058499",
+     "0049000042559",
+     "0049000040869"
+    ],
+    "names": [
+     "Coca cola",
+     "Coca Cola Cherry",
+     "Coca-Cola Zero Sugar Cans",
+     "Coca-Cola Zero Sugar Cola",
+     "Coca-Cola Zero Sugar"
+    ],
+    "brands": [
+     "coca",
+     "coca",
+     "Coca-Cola",
+     "Coca-Cola",
+     "Coca-Cola"
+    ],
+    "eligible": 99,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.123500108718872,
+    "excluded": {},
+    "status": [
+     "unknown",
+     "unknown",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     "unknown sugars: not reported",
+     "unknown sugars: not reported",
+     null,
+     null,
+     null
+    ]
+   },
+   "B2": {
+    "codes": [
+     "5449000214799",
+     "0049000042566",
+     "04965802",
+     "5000112519945",
+     "7310070009531"
+    ],
+    "names": [
+     "Coke Zero",
+     "Coca-Cola Zero Sugar",
+     "Diet Coke",
+     "Coca-Cola Zero",
+     "Pepsi Max"
+    ],
+    "brands": [
+     "coca-cola",
+     "Coca-Cola",
+     "Coca-Cola",
+     "Coca Cola",
+     "pepsi"
+    ],
+    "eligible": 46,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.2884869575500488,
+    "excluded": {
+     "sugars": 39,
+     "unknown": 14
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "B3": {
+    "codes": [
+     "5449000214799",
+     "5449000054227",
+     "5449000000439",
+     "5449000132277",
+     "04963406"
+    ],
+    "names": [
+     "Coke Zero",
+     "Coca-Cola Original Taste",
+     "Coca-Cola",
+     "fanta tops lemon 1.5l",
+     "Coke Original Taste"
+    ],
+    "brands": [
+     "coca-cola",
+     "Coca-Cola",
+     "coca-cola",
+     "",
+     "Coke"
+    ],
+    "eligible": 99,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.2863667011260986,
+    "excluded": {},
+    "status": [
+     "satisfied",
+     "violated",
+     "violated",
+     "violated",
+     "violated"
+    ],
+    "reasons": [
+     null,
+     "sugars 10.6 > max 0.5",
+     "sugars 11.2 > max 0.5",
+     "sugars 4.8 > max 0.5",
+     "sugars 11 > max 0.5"
+    ]
+   },
+   "P2": {
+    "codes": [
+     "5449000214799",
+     "04904500",
+     "0049000024692",
+     "0049000042566",
+     "0049000061055"
+    ],
+    "names": [
+     "Coke Zero",
+     "Diet Coke",
+     "Diet Coke - 6pk/16.9 fl oz Bottles",
+     "Coca-Cola Zero Sugar",
+     "Diet Coke"
+    ],
+    "brands": [
+     "coca-cola",
+     "Coke",
+     "Coke",
+     "Coca-Cola",
+     "Coca-Cola"
+    ],
+    "eligible": 46,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.3483169078826904,
+    "excluded": {
+     "sugars": 39,
+     "unknown": 14
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "NEG": {
+    "codes": [
+     "5449000214799",
+     "04904500",
+     "0049000024692",
+     "0049000042566",
+     "0049000061055"
+    ],
+    "names": [
+     "Coke Zero",
+     "Diet Coke",
+     "Diet Coke - 6pk/16.9 fl oz Bottles",
+     "Coca-Cola Zero Sugar",
+     "Diet Coke"
+    ],
+    "brands": [
+     "coca-cola",
+     "Coke",
+     "Coke",
+     "Coca-Cola",
+     "Coca-Cola"
+    ],
+    "eligible": 46,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.2816047668457031,
+    "excluded": {
+     "sugars": 39,
+     "unknown": 14
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "U1": {
+    "codes": [
+     "5449000214799",
+     "04904500",
+     "0049000042566",
+     "0049000024692",
+     "04965802"
+    ],
+    "names": [
+     "Coke Zero",
+     "Diet Coke",
+     "Coca-Cola Zero Sugar",
+     "Diet Coke - 6pk/16.9 fl oz Bottles",
+     "Diet Coke"
+    ],
+    "brands": [
+     "coca-cola",
+     "Coke",
+     "Coca-Cola",
+     "Coke",
+     "Coca-Cola"
+    ],
+    "eligible": 60,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.2800524234771729,
+    "excluded": {
+     "sugars": 39
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  }
+ },
+ {
+  "scenario": "D02",
+  "snapshot_date": "2026-11-30",
+  "live": false,
+  "systems": {
+   "B1": {
+    "codes": [
+     "8682603290839",
+     "0052000207149",
+     "0052000039658",
+     "0052000039672",
+     "0052000120073"
+    ],
+    "names": [
+     "Thirst Quencher Lemon Lime",
+     "Lemon-lime thirst quencher, lemon-lime",
+     "Lemon lime thirst quencher powder",
+     "Lemon lime thirst quencher powder mix",
+     "Thirst quencher"
+    ],
+    "brands": [
+     "gatorade",
+     "gatorade",
+     "gatorade",
+     "gatorade",
+     "gatorade"
+    ],
+    "eligible": 94,
+    "fetched": 94,
+    "widened": false,
+    "seconds": 1.1871917247772217,
+    "excluded": {},
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "violated"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     "contains artificial sweeteners"
+    ]
+   },
+   "B2": {
+    "codes": [
+     "0786162002976",
+     "0813694026696",
+     "0858176002799",
+     "8002270416972",
+     "0858176002270"
+    ],
+    "names": [
+     "Zero Sugar Lemonade Squeezed",
+     "KULA WATERMELON",
+     "LYTE SPORTS DRINK PEACH MANGO",
+     "San P. Ciao! Saveur pêche",
+     "PEACH MANGO SPORTS DRINK"
+    ],
+    "brands": [
+     "vitamin water",
+     "bai",
+     "BODYARMOR",
+     "ciao",
+     "BODYARMOR"
+    ],
+    "eligible": 67,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.2852845191955566,
+    "excluded": {
+     "unknown": 19,
+     "contains": 13
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "B3": {
+    "codes": [
+     "5449000054227",
+     "5449000000439",
+     "90162602",
+     "8002270416972",
+     "04963406"
+    ],
+    "names": [
+     "Coca-Cola Original Taste",
+     "Coca-Cola",
+     "Red Bull Energy Drink",
+     "San P. Ciao! Saveur pêche",
+     "Coke Original Taste"
+    ],
+    "brands": [
+     "Coca-Cola",
+     "coca-cola",
+     "Red Bull",
+     "ciao",
+     "Coke"
+    ],
+    "eligible": 99,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.2906131744384766,
+    "excluded": {},
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "P2": {
+    "codes": [
+     "0052000328684",
+     "8002270416972",
+     "0052000208443",
+     "0052000208061",
+     "0709586514894"
+    ],
+    "names": [
+     "Lemon Lime",
+     "San P. Ciao! Saveur pêche",
+     "Gatorade wide mouth cool blue",
+     "THIRST QUENCHER FRUIT PUNCH",
+     "Raspberry Bubbly Soda"
+    ],
+    "brands": [
+     "Gatorade",
+     "ciao",
+     "Gatorade",
+     "GATORADE",
+     "poppi"
+    ],
+    "eligible": 67,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.3054680824279785,
+    "excluded": {
+     "unknown": 19,
+     "contains": 13
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "NEG": {
+    "codes": [
+     "0052000328684",
+     "8002270416972",
+     "0052000208443",
+     "0052000208061",
+     "0709586514894"
+    ],
+    "names": [
+     "Lemon Lime",
+     "San P. Ciao! Saveur pêche",
+     "Gatorade wide mouth cool blue",
+     "THIRST QUENCHER FRUIT PUNCH",
+     "Raspberry Bubbly Soda"
+    ],
+    "brands": [
+     "Gatorade",
+     "ciao",
+     "Gatorade",
+     "GATORADE",
+     "poppi"
+    ],
+    "eligible": 67,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.7137384414672852,
+    "excluded": {
+     "unknown": 19,
+     "contains": 13
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "U1": {
+    "codes": [
+     "8002270416972",
+     "01208500",
+     "0052000328684",
+     "0052000208078",
+     "0709586514894"
+    ],
+    "names": [
+     "San P. Ciao! Saveur pêche",
+     "Mountain Dew",
+     "Lemon Lime",
+     "Gatorade Thirst Quencher, Orange",
+     "Raspberry Bubbly Soda"
+    ],
+    "brands": [
+     "ciao",
+     "Mountain Dew",
+     "Gatorade",
+     "Gatorade",
+     "poppi"
+    ],
+    "eligible": 86,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.384601354598999,
+    "excluded": {
+     "contains": 13
+    },
+    "status": [
+     "satisfied",
+     "unknown",
+     "satisfied",
+     "unknown",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     "unknown artificial sweeteners: no usable ingredient list",
+     null,
+     "unknown artificial sweeteners: no usable ingredient list",
+     null
+    ]
+   }
+  }
+ },
+ {
+  "scenario": "D04",
+  "snapshot_date": "2026-11-30",
+  "live": false,
+  "systems": {
+   "B1": {
+    "codes": [
+     "0757528045371",
+     "2000000119024",
+     "0857723004989",
+     "0860009675728",
+     "0609456851268"
+    ],
+    "names": [
+     "Takis wave",
+     "Balsamic Vinegar (Modena) Pearls",
+     "Single serve protein",
+     "Chocolate Plant Protein Single Serving",
+     "Nuts 'N More, Chocolate Almond"
+    ],
+    "brands": [
+     "no",
+     "burstactive",
+     "",
+     "common-ground-earth-fed-muscle",
+     "fox-point-sportswear-inc"
+    ],
+    "eligible": 99,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.3304252624511719,
+    "excluded": {},
+    "status": [
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "violated"
+    ],
+    "reasons": [
+     "unknown tree nuts: no_ingredients",
+     "unknown tree nuts: no_ingredients",
+     "unknown tree nuts: no_ingredients",
+     "unknown tree nuts: no_ingredients",
+     "fails tree nuts: allergen list+ingredient text"
+    ]
+   },
+   "B2": {
+    "codes": [
+     "0016229004019",
+     "0044100156212",
+     "0190646630089",
+     "0190646641016",
+     "0096619237432"
+    ],
+    "names": [
+     "Coconut Cream",
+     "Oatmilk Vanilla",
+     "Full Fat Oatmilk",
+     "Oat-Milk",
+     "Oat"
+    ],
+    "brands": [
+     "Savoy",
+     "Planet Oat",
+     "oatly",
+     "oatly",
+     "Kirkland Signature"
+    ],
+    "eligible": 38,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.2760307788848877,
+    "excluded": {
+     "fails": 52,
+     "unknown": 9
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "B3": {
+    "codes": [
+     "0898999011288",
+     "7394376620157",
+     "0016229001711",
+     "4067796002003",
+     "0190646641016"
+    ],
+    "names": [
+     "Coconut Water",
+     "Barista edition oat drink",
+     "Coconut Milk",
+     "HaferDrink Natur",
+     "Oat-Milk"
+    ],
+    "brands": [
+     "Bamboo Tree",
+     "oatly",
+     "aroy-d",
+     "dmbio",
+     "oatly"
+    ],
+    "eligible": 100,
+    "fetched": 100,
+    "widened": false,
+    "seconds": 1.297316551208496,
+    "excluded": {},
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "unknown",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     "unknown tree nuts: no_ingredients",
+     null
+    ]
+   },
+   "P2": {
+    "codes": [
+     "0190646630089",
+     "0190646641016",
+     "0096619237432",
+     "0096619237494",
+     "0044100156212"
+    ],
+    "names": [
+     "Full Fat Oatmilk",
+     "Oat-Milk",
+     "Oat",
+     "Oat Milk",
+     "Oatmilk Vanilla"
+    ],
+    "brands": [
+     "oatly",
+     "oatly",
+     "Kirkland Signature",
+     "Kirkland Signature",
+     "Planet Oat"
+    ],
+    "eligible": 38,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.345536470413208,
+    "excluded": {
+     "fails": 52,
+     "unknown": 9
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "NEG": {
+    "codes": [
+     "0190646630089",
+     "0190646641016",
+     "0096619237432",
+     "0096619237494",
+     "0044100156212"
+    ],
+    "names": [
+     "Full Fat Oatmilk",
+     "Oat-Milk",
+     "Oat",
+     "Oat Milk",
+     "Oatmilk Vanilla"
+    ],
+    "brands": [
+     "oatly",
+     "oatly",
+     "Kirkland Signature",
+     "Kirkland Signature",
+     "Planet Oat"
+    ],
+    "eligible": 38,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.7263462543487549,
+    "excluded": {
+     "fails": 52,
+     "unknown": 9
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "U1": {
+    "codes": [
+     "0190646630089",
+     "0190646641016",
+     "0096619237432",
+     "0096619237494",
+     "0044100156212"
+    ],
+    "names": [
+     "Full Fat Oatmilk",
+     "Oat-Milk",
+     "Oat",
+     "Oat Milk",
+     "Oatmilk Vanilla"
+    ],
+    "brands": [
+     "oatly",
+     "oatly",
+     "Kirkland Signature",
+     "Kirkland Signature",
+     "Planet Oat"
+    ],
+    "eligible": 45,
+    "fetched": 99,
+    "widened": false,
+    "seconds": 1.3026354312896729,
+    "excluded": {
+     "fails": 54
+    },
+    "status": [
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied",
+     "satisfied"
+    ],
+    "reasons": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  }
+ }
+]

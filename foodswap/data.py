@@ -80,7 +80,7 @@ def download():
         revision = HfApi().dataset_info(DATASET).sha
         print(f"Downloading food.parquet (about 8 GB) at revision {revision}")
         hf_hub_download(DATASET, "food.parquet", repo_type="dataset", revision=revision, local_dir=RAW_DIR)
-        (RAW_DIR / "REVISION").write_text(revision + "\n")
+        (RAW_DIR / "REVISION").write_text(revision + "\n", encoding="utf-8")
 
     TAXONOMY_DIR.mkdir(exist_ok=True)
     for name in TAXONOMIES:
@@ -105,13 +105,13 @@ def write_manifest():
     revision_file = RAW_DIR / "REVISION"
     manifest = {
         "dataset": DATASET,
-        "revision": revision_file.read_text().strip() if revision_file.exists() else None,
+        "revision": revision_file.read_text(encoding="utf-8").strip() if revision_file.exists() else None,
         "sha256": sha256(PARQUET),
         "rows": rows,
         "us_rows": us_rows,
         "checked": datetime.date.today().isoformat(),
     }
-    (RAW_DIR / "MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    (RAW_DIR / "MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(manifest, indent=2))
 
     if rows < MIN_ROWS or us_rows < MIN_US_ROWS:
@@ -202,10 +202,10 @@ def build():
         "nutrients": nutrients,
         "with_english_ingredients": int(df.ingredients_text.notna().sum()),
         "sample_products": len(sample),
-        "source_sha256": json.loads((RAW_DIR / "MANIFEST.json").read_text())["sha256"],
+        "source_sha256": json.loads((RAW_DIR / "MANIFEST.json").read_text(encoding="utf-8"))["sha256"],
         "built": datetime.date.today().isoformat(),
     }
-    (CORPUS_DIR / "build.json").write_text(json.dumps(summary, indent=2) + "\n")
+    (CORPUS_DIR / "build.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))
 
 
@@ -316,7 +316,7 @@ def comparison_categories(df, depth):
 
 
 def load_taxonomy(name):
-    return json.loads((TAXONOMY_DIR / f"{name}.json").read_text())
+    return json.loads((TAXONOMY_DIR / f"{name}.json").read_text(encoding="utf-8"))
 
 
 COMMANDS = {"download": download, "build": build}

@@ -38,7 +38,9 @@ EVAL_DIR = Path("eval")
 K = 5
 RUN_SYSTEMS = ["B1", "B2", "B3", "P2", "NEG", "U1"]
 GAMMAS = [0.25, 0.5, 0.75]
-TUNING = {f"P2g{int(g * 100)}": replace(SYSTEMS["P2"], name=f"P2g{int(g * 100)}", gamma=g) for g in GAMMAS if g != 0.5}
+# Dev tuning variants: P2 at every gamma other than its own (the frozen default in SystemConfig).
+TUNING = {f"P2g{int(g * 100)}": replace(SYSTEMS["P2"], name=f"P2g{int(g * 100)}", gamma=g)
+          for g in GAMMAS if g != SYSTEMS["P2"].gamma}
 BOOTSTRAP = 10_000
 MIN_N_FOR_CI = 4
 EXCLUSION_OK = {"satisfied", "n/a"}
@@ -450,7 +452,7 @@ def tune(split="dev", grader=None):
     runs = load_runs(split)
     scores = {}
     for g in GAMMAS:
-        system = "P2" if g == 0.5 else f"P2g{int(g * 100)}"
+        system = "P2" if g == SYSTEMS["P2"].gamma else f"P2g{int(g * 100)}"
         scores[g] = per_scenario(runs, gains, system)[2].mean()
         print(f"gamma {g}: nDCG@5 {scores[g]:.3f}")
     best = max(GAMMAS, key=lambda g: (round(scores[g], 6), g == 0.5))

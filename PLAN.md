@@ -16,7 +16,7 @@ The first draft planned to build everything on an 18K product snapshot from the 
 | Nutrients | all | all | 6: calories, sugar, saturated fat, sodium, fiber, protein. No total fat or carbohydrates in the live data. |
 | Retrieval | BM25 + OpenAI embeddings + RRF | bm25s + local embeddings + reference similarity, RRF | OFF's own search order + ingredient overlap with the reference product, merged with RRF. No embeddings. |
 | Allergen rule | missing data means rejected | same | same, using the existing `allergens.py` unchanged |
-| Score | αR + βC + γN | (1−γ)R + γN | (1−γ)R + γN, γ = 0.5 until dev tuning (T8) |
+| Score | αR + βC + γN | (1−γ)R + γN | (1−γ)R + γN, γ = 0.75 (tuned on dev, frozen at eval-v1) |
 | Diversity | MMR | pack size collapse | pack size collapse |
 | Systems graded | B1, B2, P1, P2 | B1, B2, P1, P2 | B1, B2, **B3**, P2. P1 dropped (identical to B2), B3 added (D-023). |
 | Evaluation | 32 scenarios, top 10, kappa | 20 scenarios, top 5, kappa, bootstrap CIs | 20 scenarios, top 5, kappa, bootstrap CIs, all on **dated snapshots** of the live results. Harness built; grading not started. |
@@ -135,10 +135,10 @@ The rest of the protocol:
 | T5 | Snapshot replay | B | **done** | `test_replay_gives_exactly_the_recorded_results` and the dev run: replay equals the recorded run. |
 | T6 | Evaluation harness | D | **done** | `score` writes `eval/results/{split}.md`; `test_evaluate.py` checks nDCG, kappa and the bootstrap by hand. |
 | T7 | Scenarios | D | **done, pending review** | `dev.jsonl` written; `heldout.jsonl` written but git-ignored until the `eval-v1` tag. D should review the `expect` notes before the freeze. |
-| T8 | Tune γ on dev, then freeze | B, A | **ready** | One grader fills `eval/sheets/dev/sheet.csv` → `eval/grades/dev/{name}.csv`; `evaluate tune --split dev`; fill in `eval/prereg.md`; set `SystemConfig.gamma`; remove the held out line from `.gitignore`; commit; `git tag eval-v1`. |
-| T9 | Held out run and grading | A, D | **ready** | `evaluate run --split heldout` → `sheets` → two graders → `score` → adjudicate → `score` again. |
+| T8 | Tune γ on dev, then freeze | B, A | **frozen, not yet committed** (γ = 0.75; prereg filled, `SystemConfig.gamma` set, held-out un-ignored) | One grader fills `eval/sheets/dev/sheet.csv` → `eval/grades/dev/{name}.csv`; `evaluate tune --split dev`; fill in `eval/prereg.md`; set `SystemConfig.gamma`; remove the held out line from `.gitignore`; commit; `git tag eval-v1`. |
+| T9 | Held out run and grading | A, D | **sheet ready** (188 items, `eval/sheets/heldout/sheet.csv`, γ = 0.75) | Two graders, each alone → `eval/grades/heldout/{name}.csv` → `score --split heldout` → adjudicate → `score` again. |
 | T10 | Explanation tests | C | **done** | `test_explain.py`: banned words, and every number in an explanation matches the record, on hand built rows, the offline pipeline and every snapshot. |
-| T11 | Demo prep | all | **open** | Script, 3 rehearsals, a recorded backup video. If OFF is down, run a scenario from a snapshot with `Engine(source="eval/snapshots/dev/C02.json")`. |
+| T11 | Demo prep | all | **script drafted** (`docs/demo-script.md`) | Script, 3 rehearsals, a recorded backup video. If OFF is down, run a scenario from a snapshot with `Engine(source="eval/snapshots/dev/C02.json")`. |
 | T12 | Report and slides | C, D | **open** | Methods, results with CIs, breakdown by type, limitations (section 8). |
 
 **Nice to have, only if ahead:**
