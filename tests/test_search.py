@@ -1,6 +1,11 @@
 import numpy as np
+import pytest
 
-from foodswap.search import rrf, top
+# The dump based search needs requirements-dump.txt; skip it in the app-only environment.
+pytest.importorskip("bm25s")
+pytest.importorskip("duckdb")
+
+from foodswap.search import rrf, top  # noqa: E402
 
 
 def test_top_keeps_only_eligible_products_best_first():

@@ -42,7 +42,7 @@ class ParsedRequest:
 @dataclass(frozen=True)
 class SystemConfig:
     name: str
-    query: str = "parsed"  # "parsed", "raw" (B1) or "keep_negated" (NEG)
+    query: str = "parsed"  # "parsed", "raw" (B1), "off_filters" (B3) or "keep_negated" (NEG)
     keyword: bool = True
     dense: bool = True
     reference: bool = True  # third RRF list: embedding similarity to the reference product

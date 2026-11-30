@@ -3,11 +3,16 @@
 Nothing is stored on disk. Responses are kept in memory for an hour so repeated searches don't
 hit the service again.
 
+For evaluation, every call can go through a source other than the live service: a Recorder
+fetches live and keeps every response, and a Replay answers only from a saved snapshot file
+(see save_snapshot and Replay), so results can be recomputed without the network.
+
 The search index has no full nutrition table. Per 100 g (or 100 ml) values for energy, sugars,
 saturated fat, salt, protein and fiber come from each record's Nutri-Score data, so total fat
 and carbohydrates are not available.
 """
 
+import datetime
 import functools
 import json
 import re
@@ -37,22 +42,90 @@ class Unavailable(Exception):
     """The search service could not be reached or refused the request."""
 
 
-def search(text="", categories=(), page_size=100, popular=False, any_word=False):
+class SnapshotMiss(Unavailable):
+    """A replayed snapshot has no response for this request (the code asked for something new)."""
+
+
+class Live:
+    """The live search service, with the one hour in-memory cache."""
+
+    def fetch(self, query, page_size, sort_by):
+        return _fetch(query, page_size, sort_by, _bucket())
+
+
+class Recorder:
+    """Fetches from another source and keeps every response, in call order, for save_snapshot."""
+
+    def __init__(self, inner=None):
+        self.inner = inner or LIVE
+        self.calls = {}
+
+    def fetch(self, query, page_size, sort_by):
+        # A repeated request gets the first response, so replaying the snapshot gives exactly these results.
+        key = _key(query, page_size, sort_by)
+        if key not in self.calls:
+            self.calls[key] = self.inner.fetch(query, page_size, sort_by)
+        return self.calls[key]
+
+
+class Replay:
+    """Answers only from a snapshot written by save_snapshot; never touches the network."""
+
+    def __init__(self, path_or_snapshot):
+        if isinstance(path_or_snapshot, dict):
+            snapshot = path_or_snapshot
+        else:
+            with open(path_or_snapshot, encoding="utf-8") as f:
+                snapshot = json.load(f)
+        self.date = snapshot.get("date")
+        self.calls = {_key(c["query"], c["page_size"], c["sort_by"]): tuple(c["hits"]) for c in snapshot["calls"]}
+
+    def fetch(self, query, page_size, sort_by):
+        try:
+            return self.calls[_key(query, page_size, sort_by)]
+        except KeyError:
+            raise SnapshotMiss(f"The snapshot has no response for {query!r} (page size {page_size}).") from None
+
+
+def _key(query, page_size, sort_by):
+    return query, int(page_size), sort_by or None
+
+
+def save_snapshot(recorder, path, **extra):
+    """Write every response the recorder saw, with today's date, as JSON."""
+    snapshot = {
+        "date": datetime.date.today().isoformat(),
+        **extra,
+        "calls": [{"query": q, "page_size": n, "sort_by": s, "hits": list(hits)}
+                  for (q, n, s), hits in recorder.calls.items()],
+    }
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(snapshot, f, ensure_ascii=False, indent=1)
+    return snapshot
+
+
+LIVE = Live()
+
+
+def search(text="", categories=(), page_size=100, popular=False, any_word=False, exclude=(), source=None):
     """US products matching free text and/or category tags, as a DataFrame with COLUMNS.
 
     Free text words must all match, unless any_word (plain keyword search, ranked by relevance).
+    exclude: extra (field, tag) pairs the service itself filters out, such as ("allergens", "en:milk");
+    only the B3 baseline uses them.
     """
     words = (" OR " if any_word else " ").join(re.findall(r"[a-z0-9]+", text.lower()))
     if any_word and words:
         words = f"({words})"
     filters = [f'categories:"{c}"' for c in categories] + [f'countries:"{COUNTRY}"']
+    filters += [f'NOT {field}:"{tag}"' for field, tag in exclude]
     query = " ".join(part for part in [words, " AND ".join(filters)] if part)
-    hits = _fetch(query, page_size, "-unique_scans_n" if popular or not words else None, _bucket())
+    hits = (source or LIVE).fetch(query, page_size, "-unique_scans_n" if popular or not words else None)
     return to_frame(hits)
 
 
-def by_code(code):
-    frame = to_frame(_fetch(f'code:"{re.sub(r"[^0-9]", "", code)}"', 1, None, _bucket()))
+def by_code(code, source=None):
+    frame = to_frame((source or LIVE).fetch(f'code:"{re.sub(r"[^0-9]", "", code)}"', 1, None))
     return None if frame.empty else frame.iloc[0]
 
 

@@ -168,3 +168,25 @@ Each entry records the context, the decision and its consequences. Entries D-001
 ### D-021 · Documentation structure
 
 - **Decision.** Fifteen planning documents. After Nov 10 only [09-evaluation.md](09-evaluation.md), [10-plan.md](10-plan.md) and this log stay live; the others change only through a logged decision. Tasks may be mirrored into GitHub issues using the IDs in [10](10-plan.md).
+
+### D-022 · Live Open Food Facts data; PLAN.md supersedes 10-plan
+
+- **Decision.**
+  - The app queries `search.openfoodfacts.org` on every request (US products only) and stores nothing on disk; responses are cached in memory for an hour.
+  - Nutrients are the six in each record's Nutri-Score data: calories, sugar, saturated fat, sodium, fiber, protein.
+  - Retrieval is the service's own order fused (RRF) with ingredient overlap with the reference. No embeddings.
+  - [PLAN.md](../PLAN.md) replaces [10-plan.md](10-plan.md); where they disagree, PLAN.md wins.
+- **Consequences.** Results drift as records are edited, so the evaluation runs on dated snapshots (`eval/snapshots/`, replayed with `Engine(source=path)`). P1 becomes identical to B2.
+
+### D-023 · Graded systems: B1, B2, B3, P2; P1 dropped; dump pipeline kept
+
+- **Decision.**
+  - P1 is not graded: without an embedding list it returns exactly B2's results. It stays in `SYSTEMS` for the record.
+  - B3 (Open Food Facts search with only the filters the service can apply itself: allergen, trace and ingredient tags) is added to the graded pool, since it costs one query.
+  - `data.py` and `search.py` (the dump pipeline) stay as tested reference code. Their dependencies move to `requirements-dump.txt`, so the app installs without torch.
+- **Consequences.** Graded pool per scenario is the union of four top 5 lists (six on dev, where P2 at γ = 0.25 and 0.75 are added for tuning).
+
+### D-024 · Pilot fallbacks: protein goals dropped for cereals
+
+- **Decision.** The coverage pilot (`eval/pilot.md`) found protein missing for 46–89% of each cereal pool in the live data (80% around Honey Nut Cheerios) (the Nutri-Score data omits it for most sugary cereals). Cereal scenarios therefore use no protein goals or limits. Three references were switched (a zero sugar yogurt picked by name search, a cereal reporting 0 g saturated fat, crackers that all contain wheat). Every reference is now pinned by barcode.
+- **Consequences.** "More protein" for cereals is listed as a limitation. Round 1 of the pilot is kept in `eval/pilot-round1.md`.

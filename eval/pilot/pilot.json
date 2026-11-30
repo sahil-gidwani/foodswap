@@ -1,0 +1,736 @@
+[
+ {
+  "id": "C01",
+  "category": "cereal",
+  "reference_query": "honey nut cheerios",
+  "request": "a similar cereal with less sugar and no peanuts",
+  "types": [
+   "allergen",
+   "goal"
+  ],
+  "reference_code": "0016000169685",
+  "note": "round 2: dropped 'more protein' (protein missing for 80% of cereals)",
+  "reference_name": "Honey Nut Cheerios",
+  "category_tag": "en:extruded-cereals",
+  "fetched": 95,
+  "eligible": 76,
+  "widened": false,
+  "improving": 59,
+  "per_goal": {
+   "sugars": 59
+  },
+  "unknown": {
+   "peanuts": 0.14736842105263157
+  },
+  "missing": {
+   "energy_kcal": 0.11578947368421053,
+   "sugars": 0.11578947368421053,
+   "saturated_fat": 0.11578947368421053,
+   "sodium": 0.11578947368421053,
+   "fiber": 0.1368421052631579,
+   "proteins": 0.8
+  },
+  "passes": true
+ },
+ {
+  "id": "C02",
+  "category": "cereal",
+  "reference_query": "frosted flakes",
+  "request": "less sugar and more fiber",
+  "types": [
+   "goal"
+  ],
+  "reference_code": "0041192100437",
+  "reference_name": "Frosted Flakes",
+  "category_tag": "en:breakfast-cereals",
+  "fetched": 100,
+  "eligible": 100,
+  "widened": false,
+  "improving": 89,
+  "per_goal": {
+   "sugars": 93,
+   "fiber": 95
+  },
+  "unknown": {},
+  "missing": {
+   "energy_kcal": 0.08,
+   "sugars": 0.01,
+   "saturated_fat": 0.08,
+   "sodium": 0.01,
+   "fiber": 0.01,
+   "proteins": 0.66
+  },
+  "passes": true
+ },
+ {
+  "id": "C03",
+  "category": "cereal",
+  "reference_query": "froot loops",
+  "request": "under 6 g sugar",
+  "types": [
+   "limit"
+  ],
+  "reference_code": "0041192100338",
+  "reference_name": "Froot Loops",
+  "category_tag": "en:breakfast-biscuit",
+  "fetched": 84,
+  "eligible": 21,
+  "widened": false,
+  "improving": 21,
+  "per_goal": {},
+  "unknown": {},
+  "missing": {
+   "energy_kcal": 0.13095238095238096,
+   "sugars": 0.13095238095238096,
+   "saturated_fat": 0.13095238095238096,
+   "sodium": 0.13095238095238096,
+   "fiber": 0.13095238095238096,
+   "proteins": 0.8928571428571429
+  },
+  "passes": true
+ },
+ {
+  "id": "C04",
+  "category": "cereal",
+  "reference_query": "raisin bran",
+  "request": "no tree nuts, no milk, less sodium",
+  "types": [
+   "allergen",
+   "goal"
+  ],
+  "reference_code": "0041192102110",
+  "reference_name": "Raisin Bran",
+  "category_tag": "en:cereal-flakes",
+  "fetched": 99,
+  "eligible": 64,
+  "widened": false,
+  "improving": 42,
+  "per_goal": {
+   "sodium": 42
+  },
+  "unknown": {
+   "tree_nuts": 0.15151515151515152,
+   "milk": 0.18181818181818182
+  },
+  "missing": {
+   "energy_kcal": 0.25252525252525254,
+   "sugars": 0.10101010101010101,
+   "saturated_fat": 0.25252525252525254,
+   "sodium": 0.10101010101010101,
+   "fiber": 0.10101010101010101,
+   "proteins": 0.46464646464646464
+  },
+  "passes": true
+ },
+ {
+  "id": "C05",
+  "category": "cereal",
+  "reference_query": "cheerios",
+  "request": "without high fructose corn syrup, less saturated fat",
+  "types": [
+   "ingredient",
+   "goal"
+  ],
+  "reference_code": "0016000275263",
+  "note": "round 2: switched reference (Cinnamon Toast Crunch reports 0 g saturated fat)",
+  "reference_name": "Cheerios",
+  "category_tag": "en:extruded-cereals",
+  "fetched": 95,
+  "eligible": 79,
+  "widened": false,
+  "improving": 64,
+  "per_goal": {
+   "saturated_fat": 64
+  },
+  "unknown": {},
+  "missing": {
+   "energy_kcal": 0.1368421052631579,
+   "sugars": 0.12631578947368421,
+   "saturated_fat": 0.1368421052631579,
+   "sodium": 0.12631578947368421,
+   "fiber": 0.14736842105263157,
+   "proteins": 0.8
+  },
+  "passes": true
+ },
+ {
+  "id": "C06",
+  "category": "cereal",
+  "reference_query": "special k original",
+  "request": "under 400 mg sodium, no soy",
+  "types": [
+   "limit",
+   "allergen"
+  ],
+  "reference_code": "0032000016170",
+  "note": "round 2: protein limit replaced by a sodium limit (protein missing for most cereals)",
+  "reference_name": "Special K original",
+  "category_tag": "en:breakfast-cereals",
+  "fetched": 100,
+  "eligible": 39,
+  "widened": false,
+  "improving": 39,
+  "per_goal": {},
+  "unknown": {
+   "soybeans": 0.15
+  },
+  "missing": {
+   "energy_kcal": 0.08,
+   "sugars": 0.01,
+   "saturated_fat": 0.08,
+   "sodium": 0.01,
+   "fiber": 0.01,
+   "proteins": 0.66
+  },
+  "passes": true
+ },
+ {
+  "id": "Y01",
+  "category": "yogurt",
+  "reference_query": "chobani vanilla chocolate chunk greek yogurt",
+  "request": "less sugar, more protein",
+  "types": [
+   "goal"
+  ],
+  "reference_code": "0894700010458",
+  "note": "round 2: switched reference (name search picked a zero sugar yogurt)",
+  "reference_name": "Chobani, greek low-fat yogurt, vanilla chocolate chunk blended",
+  "category_tag": "en:greek-style-yogurts",
+  "fetched": 100,
+  "eligible": 100,
+  "widened": false,
+  "improving": 73,
+  "per_goal": {
+   "sugars": 87,
+   "proteins": 77
+  },
+  "unknown": {},
+  "missing": {
+   "energy_kcal": 0.05,
+   "sugars": 0.04,
+   "saturated_fat": 0.05,
+   "sodium": 0.04,
+   "fiber": 0.1,
+   "proteins": 0.05
+  },
+  "passes": true
+ },
+ {
+  "id": "Y02",
+  "category": "yogurt",
+  "reference_query": "yoplait original strawberry",
+  "request": "under 10 g sugar, without gelatin",
+  "types": [
+   "limit",
+   "ingredient"
+  ],
+  "reference_code": "0070470403915",
+  "reference_name": "Yoplait original low fat yogurt",
+  "category_tag": "en:yogurts",
+  "fetched": 100,
+  "eligible": 43,
+  "widened": false,
+  "improving": 43,
+  "per_goal": {},
+  "unknown": {},
+  "missing": {
+   "energy_kcal": 0.14,
+   "sugars": 0.13,
+   "saturated_fat": 0.14,
+   "sodium": 0.13,
+   "fiber": 0.25,
+   "proteins": 0.17
+  },
+  "passes": true
+ },
+ {
+  "id": "Y03",
+  "category": "yogurt",
+  "reference_query": "activia strawberry",
+  "request": "no artificial sweeteners, less sugar",
+  "types": [
+   "ingredient",
+   "goal"
+  ],
+  "reference_code": "0036632035769",
+  "reference_name": "Activia",
+  "category_tag": "en:yogurts",
+  "fetched": 100,
+  "eligible": 47,
+  "widened": false,
+  "improving": 33,
+  "per_goal": {
+   "sugars": 33
+  },
+  "unknown": {},
+  "missing": {
+   "energy_kcal": 0.14,
+   "sugars": 0.13,
+   "saturated_fat": 0.14,
+   "sodium": 0.13,
+   "fiber": 0.25,
+   "proteins": 0.17
+  },
+  "passes": true
+ },
+ {
+  "id": "Y04",
+  "category": "yogurt",
+  "reference_query": "oikos triple zero vanilla",
+  "request": "without sucralose, more protein",
+  "types": [
+   "ingredient",
+   "goal"
+  ],
+  "reference_code": "0036632019448",
+  "reference_name": "Oikos Triple Zero Blended Greek Yogurt Vanilla",
+  "category_tag": "en:greek-style-yogurts",
+  "fetched": 99,
+  "eligible": 58,
+  "widened": false,
+  "improving": 12,
+  "per_goal": {
+   "proteins": 12
+  },
+  "unknown": {},
+  "missing": {
+   "energy_kcal": 0.050505050505050504,
+   "sugars": 0.04040404040404041,
+   "saturated_fat": 0.050505050505050504,
+   "sodium": 0.04040404040404041,
+   "fiber": 0.10101010101010101,
+   "proteins": 0.050505050505050504
+  },
+  "passes": true
+ },
+ {
+  "id": "Y05",
+  "category": "yogurt",
+  "reference_query": "yoplait go-gurt",
+  "request": "less sugar, no carrageenan",
+  "types": [
+   "ingredient",
+   "goal"
+  ],
+  "reference_code": "0070470137674",
+  "reference_name": "Yoplait Simply Go-Gurt Strawberry Yogurt 8 Count",
+  "category_tag": "en:yogurts",
+  "fetched": 100,
+  "eligible": 49,
+  "widened": false,
+  "improving": 44,
+  "per_goal": {
+   "sugars": 44
+  },
+  "unknown": {},
+  "missing": {
+   "energy_kcal": 0.14,
+   "sugars": 0.13,
+   "saturated_fat": 0.14,
+   "sodium": 0.13,
+   "fiber": 0.25,
+   "proteins": 0.17
+  },
+  "passes": true
+ },
+ {
+  "id": "Y06",
+  "category": "yogurt",
+  "reference_query": "dannon light and fit vanilla",
+  "request": "no aspartame, under 100 calories",
+  "types": [
+   "ingredient",
+   "limit"
+  ],
+  "reference_code": "0036632006271",
+  "reference_name": "Dannon, light&fit, nonfat yogurt, cherry vanilla",
+  "category_tag": "en:yogurts",
+  "fetched": 100,
+  "eligible": 37,
+  "widened": false,
+  "improving": 37,
+  "per_goal": {},
+  "unknown": {},
+  "missing": {
+   "energy_kcal": 0.14,
+   "sugars": 0.13,
+   "saturated_fat": 0.14,
+   "sodium": 0.13,
+   "fiber": 0.25,
+   "proteins": 0.17
+  },
+  "passes": true
+ },
+ {
+  "id": "S01",
+  "category": "snacks",
+  "reference_query": "doritos nacho cheese",
+  "request": "no milk, less sodium",
+  "types": [
+   "allergen",
+   "goal"
+  ],
+  "reference_code": "0028400516464",
+  "reference_name": "Nacho Cheese Flavored Doritos",
+  "category_tag": "en:corn-chips",
+  "fetched": 99,
+  "eligible": 48,
+  "widened": false,
+  "improving": 36,
+  "per_goal": {
+   "sodium": 36
+  },
+  "unknown": {
+   "milk": 0.15151515151515152
+  },
+  "missing": {
+   "energy_kcal": 0.0707070707070707,
+   "sugars": 0.0707070707070707,
+   "saturated_fat": 0.0707070707070707,
+   "sodium": 0.0707070707070707,
+   "fiber": 0.10101010101010101,
+   "proteins": 0.7676767676767676
+  },
+  "passes": true
+ },
+ {
+  "id": "S02",
+  "category": "snacks",
+  "reference_query": "lays classic potato chips",
+  "request": "less saturated fat, less sodium",
+  "types": [
+   "goal"
+  ],
+  "reference_code": "0028400043939",
+  "reference_name": "Lays classic potato chips",
+  "category_tag": "en:potato-crisps",
+  "fetched": 100,
+  "eligible": 100,
+  "widened": false,
+  "improving": 48,
+  "per_goal": {
+   "saturated_fat": 59,
+   "sodium": 68
+  },
+  "unknown": {},
+  "missing": {
+   "energy_kcal": 0.07,
+   "sugars": 0.07,
+   "saturated_fat": 0.07,
+   "sodium": 0.07,
+   "fiber": 0.13,
+   "proteins": 0.84
+  },
+  "passes": true
+ },
+ {
+  "id": "S03",
+  "category": "snacks",
+  "reference_query": "tostitos original restaurant style tortilla chips",
+  "request": "no wheat, under 500 mg sodium",
+  "types": [
+   "allergen",
+   "limit"
+  ],
+  "reference_code": "0028400063999",
+  "note": "round 2: switched reference (almost every cracker contains wheat)",
+  "reference_name": "Tostitos Original Restaurant Style Tortilla Chips",
+  "category_tag": "en:corn-chips",
+  "fetched": 100,
+  "eligible": 39,
+  "widened": false,
+  "improving": 39,
+  "per_goal": {},
+  "unknown": {
+   "wheat": 0.18
+  },
+  "missing": {
+   "energy_kcal": 0.07,
+   "sugars": 0.07,
+   "saturated_fat": 0.07,
+   "sodium": 0.07,
+   "fiber": 0.1,
+   "proteins": 0.77
+  },
+  "passes": true
+ },
+ {
+  "id": "S04",
+  "category": "snacks",
+  "reference_query": "goldfish cheddar crackers",
+  "request": "no palm oil, more fiber",
+  "types": [
+   "ingredient",
+   "goal"
+  ],
+  "reference_code": "0014100085478",
+  "reference_name": "Goldfish Cheddar",
+  "category_tag": "en:crackers-appetizers",
+  "fetched": 99,
+  "eligible": 72,
+  "widened": false,
+  "improving": 46,
+  "per_goal": {
+   "fiber": 46
+  },
+  "unknown": {},
+  "missing": {
+   "energy_kcal": 0.050505050505050504,
+   "sugars": 0.050505050505050504,
+   "saturated_fat": 0.050505050505050504,
+   "sodium": 0.050505050505050504,
+   "fiber": 0.06060606060606061,
+   "proteins": 0.8686868686868687
+  },
+  "passes": true
+ },
+ {
+  "id": "S05",
+  "category": "snacks",
+  "reference_query": "ritz crackers",
+  "request": "no sesame, no soy, less saturated fat",
+  "types": [
+   "allergen",
+   "goal"
+  ],
+  "reference_code": "0044000031114",
+  "reference_name": "Ritz Crackers the original",
+  "category_tag": "en:crackers-appetizers",
+  "fetched": 98,
+  "eligible": 47,
+  "widened": false,
+  "improving": 42,
+  "per_goal": {
+   "saturated_fat": 42
+  },
+  "unknown": {
+   "sesame": 0.061224489795918366,
+   "soybeans": 0.030612244897959183
+  },
+  "missing": {
+   "energy_kcal": 0.05102040816326531,
+   "sugars": 0.05102040816326531,
+   "saturated_fat": 0.05102040816326531,
+   "sodium": 0.05102040816326531,
+   "fiber": 0.061224489795918366,
+   "proteins": 0.8673469387755102
+  },
+  "passes": true
+ },
+ {
+  "id": "S06",
+  "category": "snacks",
+  "reference_query": "pringles original",
+  "request": "no milk, no wheat, more fiber",
+  "types": [
+   "allergen",
+   "goal"
+  ],
+  "reference_code": "0038000845208",
+  "reference_name": "Pringles, potato crisps, original, original",
+  "category_tag": "en:potato-crips",
+  "fetched": 100,
+  "eligible": 28,
+  "widened": true,
+  "improving": 15,
+  "per_goal": {
+   "fiber": 15
+  },
+  "unknown": {
+   "milk": 0.13,
+   "wheat": 0.15
+  },
+  "missing": {
+   "energy_kcal": 0.15,
+   "sugars": 0.09,
+   "saturated_fat": 0.15,
+   "sodium": 0.09,
+   "fiber": 0.14,
+   "proteins": 0.85
+  },
+  "passes": true
+ },
+ {
+  "id": "D01",
+  "category": "beverages",
+  "reference_query": "coca-cola",
+  "request": "no sugar",
+  "types": [
+   "limit",
+   "goal"
+  ],
+  "reference_code": "5449000000996",
+  "reference_name": "Coca-Cola",
+  "category_tag": "en:colas",
+  "fetched": 99,
+  "eligible": 47,
+  "widened": false,
+  "improving": 47,
+  "per_goal": {
+   "sugars": 47
+  },
+  "unknown": {},
+  "missing": {
+   "energy_kcal": 0.13131313131313133,
+   "sugars": 0.13131313131313133,
+   "saturated_fat": 0.13131313131313133,
+   "sodium": 0.13131313131313133,
+   "fiber": 0.6363636363636364,
+   "proteins": 0.13131313131313133
+  },
+  "passes": true
+ },
+ {
+  "id": "D02",
+  "category": "beverages",
+  "reference_query": "gatorade lemon lime",
+  "request": "less sugar, no artificial sweeteners",
+  "types": [
+   "ingredient",
+   "goal"
+  ],
+  "reference_code": "0052000135152",
+  "reference_name": "Gatorade Thirst Quencher Lemon-Lime",
+  "category_tag": "en:sweetened-beverages",
+  "fetched": 99,
+  "eligible": 67,
+  "widened": false,
+  "improving": 20,
+  "per_goal": {
+   "sugars": 20
+  },
+  "unknown": {},
+  "missing": {
+   "energy_kcal": 0.09090909090909091,
+   "sugars": 0.09090909090909091,
+   "saturated_fat": 0.09090909090909091,
+   "sodium": 0.09090909090909091,
+   "fiber": 0.5050505050505051,
+   "proteins": 0.09090909090909091
+  },
+  "passes": true
+ },
+ {
+  "id": "D03",
+  "category": "beverages",
+  "reference_query": "tropicana orange juice",
+  "request": "less sugar, fewer calories",
+  "types": [
+   "goal"
+  ],
+  "reference_code": "0048500202814",
+  "reference_name": "No pulp 100% reduced acid orange juice with calcium & vitamin a & c",
+  "category_tag": "en:plant-based-beverages",
+  "fetched": 99,
+  "eligible": 99,
+  "widened": false,
+  "improving": 54,
+  "per_goal": {
+   "sugars": 65,
+   "energy_kcal": 57
+  },
+  "unknown": {},
+  "missing": {
+   "energy_kcal": 0.08080808080808081,
+   "sugars": 0.08080808080808081,
+   "saturated_fat": 0.08080808080808081,
+   "sodium": 0.08080808080808081,
+   "fiber": 0.20202020202020202,
+   "proteins": 0.08080808080808081
+  },
+  "passes": true
+ },
+ {
+  "id": "D04",
+  "category": "beverages",
+  "reference_query": "silk almond milk",
+  "request": "no tree nuts, no soy, more protein",
+  "types": [
+   "allergen",
+   "goal"
+  ],
+  "reference_code": "0025293004092",
+  "reference_name": "Dark Chocolate Almond Milk, Single Serve Bottles",
+  "category_tag": "en:plant-based-milk-alternatives",
+  "fetched": 99,
+  "eligible": 38,
+  "widened": false,
+  "improving": 22,
+  "per_goal": {
+   "proteins": 22
+  },
+  "unknown": {
+   "tree_nuts": 0.09090909090909091,
+   "soybeans": 0.1414141414141414
+  },
+  "missing": {
+   "energy_kcal": 0.08080808080808081,
+   "sugars": 0.08080808080808081,
+   "saturated_fat": 0.08080808080808081,
+   "sodium": 0.08080808080808081,
+   "fiber": 0.12121212121212122,
+   "proteins": 0.08080808080808081
+  },
+  "passes": true
+ },
+ {
+  "id": "D05",
+  "category": "beverages",
+  "reference_query": "snapple peach tea",
+  "request": "under 5 g sugar, without sucralose",
+  "types": [
+   "limit",
+   "ingredient"
+  ],
+  "reference_code": "0076183202074",
+  "reference_name": "Diet snapple peach tea",
+  "category_tag": "en:iced-teas",
+  "fetched": 99,
+  "eligible": 22,
+  "widened": false,
+  "improving": 22,
+  "per_goal": {},
+  "unknown": {},
+  "missing": {
+   "energy_kcal": 0.21212121212121213,
+   "sugars": 0.21212121212121213,
+   "saturated_fat": 0.21212121212121213,
+   "sodium": 0.21212121212121213,
+   "fiber": 0.5353535353535354,
+   "proteins": 0.21212121212121213
+  },
+  "passes": true
+ },
+ {
+  "id": "D06",
+  "category": "beverages",
+  "reference_query": "starbucks frappuccino mocha",
+  "request": "no milk, less sugar",
+  "types": [
+   "allergen",
+   "goal"
+  ],
+  "reference_code": "0012000044786",
+  "reference_name": "Starbucks, frappuccino, chilled coffee drink, mocha coconut",
+  "category_tag": "en:beverages",
+  "fetched": 98,
+  "eligible": 42,
+  "widened": false,
+  "improving": 37,
+  "per_goal": {
+   "sugars": 37
+  },
+  "unknown": {
+   "milk": 0.3979591836734694
+  },
+  "missing": {
+   "energy_kcal": 0.21428571428571427,
+   "sugars": 0.21428571428571427,
+   "saturated_fat": 0.22448979591836735,
+   "sodium": 0.19387755102040816,
+   "fiber": 0.3673469387755102,
+   "proteins": 0.21428571428571427
+  },
+  "passes": true
+ }
+]

@@ -1,0 +1,24 @@
+{"id": "C01", "category": "cereal", "reference_query": "honey nut cheerios", "request": "a similar cereal with less sugar, more protein, and no peanuts", "types": ["allergen", "goal"]}
+{"id": "C02", "category": "cereal", "reference_query": "frosted flakes", "request": "less sugar and more fiber", "types": ["goal"]}
+{"id": "C03", "category": "cereal", "reference_query": "froot loops", "request": "under 6 g sugar", "types": ["limit"]}
+{"id": "C04", "category": "cereal", "reference_query": "raisin bran", "request": "no tree nuts, no milk, less sodium", "types": ["allergen", "goal"]}
+{"id": "C05", "category": "cereal", "reference_query": "cinnamon toast crunch", "request": "without high fructose corn syrup, less saturated fat", "types": ["ingredient", "goal"]}
+{"id": "C06", "category": "cereal", "reference_query": "special k original", "request": "at least 10 g protein, no soy", "types": ["limit", "allergen"]}
+{"id": "Y01", "category": "yogurt", "reference_query": "chobani vanilla greek yogurt", "request": "less sugar, more protein", "types": ["goal"]}
+{"id": "Y02", "category": "yogurt", "reference_query": "yoplait original strawberry", "request": "under 10 g sugar, without gelatin", "types": ["limit", "ingredient"]}
+{"id": "Y03", "category": "yogurt", "reference_query": "activia strawberry", "request": "no artificial sweeteners, less sugar", "types": ["ingredient", "goal"]}
+{"id": "Y04", "category": "yogurt", "reference_query": "oikos triple zero vanilla", "request": "without sucralose, more protein", "types": ["ingredient", "goal"]}
+{"id": "Y05", "category": "yogurt", "reference_query": "yoplait go-gurt", "request": "less sugar, no carrageenan", "types": ["ingredient", "goal"]}
+{"id": "Y06", "category": "yogurt", "reference_query": "dannon light and fit vanilla", "request": "no aspartame, under 100 calories", "types": ["ingredient", "limit"]}
+{"id": "S01", "category": "snacks", "reference_query": "doritos nacho cheese", "request": "no milk, less sodium", "types": ["allergen", "goal"]}
+{"id": "S02", "category": "snacks", "reference_query": "lays classic potato chips", "request": "less saturated fat, less sodium", "types": ["goal"]}
+{"id": "S03", "category": "snacks", "reference_query": "cheez-it original", "request": "no wheat, under 500 mg sodium", "types": ["allergen", "limit"]}
+{"id": "S04", "category": "snacks", "reference_query": "goldfish cheddar crackers", "request": "no palm oil, more fiber", "types": ["ingredient", "goal"]}
+{"id": "S05", "category": "snacks", "reference_query": "ritz crackers", "request": "no sesame, no soy, less saturated fat", "types": ["allergen", "goal"]}
+{"id": "S06", "category": "snacks", "reference_query": "pringles original", "request": "no milk, no wheat, more fiber", "types": ["allergen", "goal"]}
+{"id": "D01", "category": "beverages", "reference_query": "coca-cola", "request": "no sugar", "types": ["limit", "goal"]}
+{"id": "D02", "category": "beverages", "reference_query": "gatorade lemon lime", "request": "less sugar, no artificial sweeteners", "types": ["ingredient", "goal"]}
+{"id": "D03", "category": "beverages", "reference_query": "tropicana orange juice", "request": "less sugar, fewer calories", "types": ["goal"]}
+{"id": "D04", "category": "beverages", "reference_query": "silk almond milk", "request": "no tree nuts, no soy, more protein", "types": ["allergen", "goal"]}
+{"id": "D05", "category": "beverages", "reference_query": "snapple peach tea", "request": "under 5 g sugar, without sucralose", "types": ["limit", "ingredient"]}
+{"id": "D06", "category": "beverages", "reference_query": "starbucks frappuccino mocha", "request": "no milk, less sugar", "types": ["allergen", "goal"]}
