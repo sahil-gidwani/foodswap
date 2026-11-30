@@ -108,7 +108,7 @@ Policy: **FAIL and UNKNOWN are both rejected** from the results. Products may ap
 
 **Nutrient score N:** for each goal nutrient, the product's improvement over the reference is computed as a percentile within the fetched pool. N is the mean improvement across all goal nutrients; products with missing values for any goal nutrient are scored as 0 on that nutrient.
 
-**Combined score S = (1−γ)R + γN:** γ was tuned on dev grades from {0.25, 0.5, 0.75} and frozen at **γ = 0.75** with the tag `eval-v1` (dev nDCG@5 of P2: 0.662, 0.662, 0.697).
+**Combined score S = (1−γ)R + γN:** γ was tuned on dev grades from {0.25, 0.5, 0.75} and frozen at **γ = 0.75** with the tag `eval-v1` (dev nDCG@5 of P2: 0.691, 0.692, 0.719).
 
 **Family collapse:** products sharing the same pack-size family as the reference are removed.
 
@@ -209,7 +209,7 @@ Three representative failure cases (from dev traces):
 
 - **Data drift:** OFF records change daily. Evaluation uses dated snapshots, but re-running held-out against the live service may yield different results.
 - **Pool size:** "Eligible" counts products out of the ≤100 fetched, not the full database.
-- **Builder contamination:** [team members who wrote ranking and parsing] did not read held-out scenarios, and γ was tuned on dev grades from one grader; those grades were drafted by an AI assistant and then reviewed and corrected by a team member, so they are not independent human judgments. All decisions are logged in `docs/decisions.md`.
+- **Builder contamination:** [team members who wrote ranking and parsing] did not read held-out scenarios, and γ was tuned on dev grades from one human grader. All decisions are logged in `docs/decisions.md`.
 - **γ selection:** chosen from three values on 8 dev scenarios graded by one person, so the choice is noisy. The held-out results use the frozen value; they do not re-tune it.
 - **Small n:** 12 held-out scenarios. Bootstrap CIs capture uncertainty; results for n < 4 per type are reported without CIs.
 

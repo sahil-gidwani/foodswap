@@ -135,7 +135,7 @@ The rest of the protocol:
 | T5 | Snapshot replay | B | **done** | `test_replay_gives_exactly_the_recorded_results` and the dev run: replay equals the recorded run. |
 | T6 | Evaluation harness | D | **done** | `score` writes `eval/results/{split}.md`; `test_evaluate.py` checks nDCG, kappa and the bootstrap by hand. |
 | T7 | Scenarios | D | **done** | `dev.jsonl` and `heldout.jsonl` (12 scenarios: allergen 7, goal 9, limit 4, ingredient 4) committed with the `eval-v1` tag. |
-| T8 | Tune γ on dev, then freeze | B, A | **done** | γ = 0.75 (dev nDCG@5 of P2: 0.662 / 0.662 / 0.697 at 0.25 / 0.5 / 0.75; decided by C02, S04 and D03 only). Dev grades drafted with AI assistance and reviewed by one grader, as stated in `eval/prereg.md`. Tagged `eval-v1` = `b9ffb0f`. |
+| T8 | Tune γ on dev, then freeze | B, A | **done** | γ = 0.75 (dev nDCG@5 of P2: 0.691 / 0.692 / 0.719 at 0.25 / 0.5 / 0.75; decided by C02, S04 and D03 only). Dev graded by one human grader (`eval/grades/dev/mrunalini2.csv`); an earlier AI-drafted set was replaced and also gave 0.75. Tagged `eval-v1` = `b9ffb0f`. |
 | T9 | Held out run and grading | A, D | **waiting for graders** (sheet: 188 items; blank copies in `eval/grades/heldout/grader1.csv` and `grader2.csv`, to be renamed) | Two graders, each alone → `eval/grades/heldout/{name}.csv` → `score --split heldout` → adjudicate → `score` again. |
 | T10 | Explanation tests | C | **done** | `test_explain.py`: banned words, and every number in an explanation matches the record, on hand built rows, the offline pipeline and every snapshot. |
 | T11 | Demo prep | all | **script drafted** (`docs/demo-script.md`) | Script, 3 rehearsals, a recorded backup video. If OFF is down, run a scenario from a snapshot with `Engine(source="eval/snapshots/dev/C02.json")`. |
@@ -175,7 +175,7 @@ Still open (only the team can decide):
 * **Records can be wrong.** For example, a sweetened cereal listed at 0 g sugar, or Cinnamon Toast Crunch at 0 g saturated fat. We show records as they are, mark reported zeros as possibly rounded, and keep the disclaimer on every view.
 * **Name search can pick an odd reference.** "chobani vanilla greek yogurt" resolved to a zero sugar variant. The app lets the user choose; the evaluation pins barcodes.
 * **Strict filters can leave no real substitute.** On dev, D06 (Frappuccino, "no milk") returns only sodas and water from every filtered system: the filter is right, but no non-dairy coffee drink was in the pool. A similarity cutoff or a "no close substitute" message would be more honest.
-* **γ rests on little evidence.** It was chosen on 8 dev scenarios graded by one person (AI-drafted, then reviewed), and only 3 scenarios differ between the γ values.
+* **γ rests on little evidence.** It was chosen on 8 dev scenarios graded by one person, and only 3 scenarios differ between the γ values.
 * **OFF's own filters miss things.** On dev, B3 (OFF's filters only) still returned 1 violating and 6 uncheckable products in 40.
 
 ---
