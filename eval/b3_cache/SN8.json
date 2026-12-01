@@ -1,0 +1,506 @@
+{
+ "query": "categories:\"en:crackers-appetizers\" AND countries:\"en:united-states\"",
+ "fetched": "2026-12-01",
+ "hits": [
+  {
+   "code": "3245550078704",
+   "product_name": "Snack popp\u00e9 saveur paprika",
+   "_score": null
+  },
+  {
+   "code": "0044000031138",
+   "product_name": "fresh stacks the original",
+   "_score": null
+  },
+  {
+   "code": "0096619336753",
+   "product_name": "Peanut Butter Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0879890002995",
+   "product_name": "Crunchmaster Multi-Grain 6-Seed Crunchy Baked Rice Crackers",
+   "_score": null
+  },
+  {
+   "code": "0044000050986",
+   "product_name": "original made with sea salt",
+   "_score": null
+  },
+  {
+   "code": "0856069005957",
+   "product_name": "Almond Flour Crackers - Fine Ground Sea Salt",
+   "_score": null
+  },
+  {
+   "code": "0044000069230",
+   "product_name": "Wheat Thins original",
+   "_score": null
+  },
+  {
+   "code": "0014100085478",
+   "product_name": "Goldfish Cheddar",
+   "_score": null
+  },
+  {
+   "code": "0049508250302",
+   "product_name": "Pretzel Crisps Original Organic",
+   "_score": null
+  },
+  {
+   "code": "0028400147392",
+   "product_name": "Harvest Cheddar",
+   "_score": null
+  },
+  {
+   "code": "0071146008274",
+   "product_name": "Harvest Snaps Lightly Salted Crispy Baked Veggie Snacks",
+   "_score": null
+  },
+  {
+   "code": "0044000000578",
+   "product_name": "Premium Original Galletas de Soda",
+   "_score": null
+  },
+  {
+   "code": "5060198820052",
+   "product_name": "Peter's Yard Original Sourdough Crackers",
+   "_score": null
+  },
+  {
+   "code": "11117780",
+   "product_name": "Dark chocolate covered pretzels with peppermint pieces, peppermint",
+   "_score": null
+  },
+  {
+   "code": "0024100106851",
+   "product_name": "Original Baked Snack Crackers",
+   "_score": null
+  },
+  {
+   "code": "0044000031114",
+   "product_name": "Ritz Crackers the original",
+   "_score": null
+  },
+  {
+   "code": "0044000051006",
+   "product_name": "Hint Of Salt",
+   "_score": null
+  },
+  {
+   "code": "0030100100577",
+   "product_name": "Original",
+   "_score": null
+  },
+  {
+   "code": "0028400147415",
+   "product_name": "Original",
+   "_score": null
+  },
+  {
+   "code": "0055653670247",
+   "product_name": "Breton Original",
+   "_score": null
+  },
+  {
+   "code": "0044000051693",
+   "product_name": "original made with sea salt",
+   "_score": null
+  },
+  {
+   "code": "9310034002415",
+   "product_name": "Original Crackers",
+   "_score": null
+  },
+  {
+   "code": "0850064476002",
+   "product_name": "Original Crackers",
+   "_score": null
+  },
+  {
+   "code": "0044000042417",
+   "product_name": "Ritz Crackers the original",
+   "_score": null
+  },
+  {
+   "code": "3800205875000",
+   "product_name": "Bruschette Chips Spinach & cheese",
+   "_score": null
+  },
+  {
+   "code": "0044000069223",
+   "product_name": "Wheat Thins hint of salt",
+   "_score": null
+  },
+  {
+   "code": "0855712008017",
+   "product_name": "Seasoned Pretzel Twists",
+   "_score": null
+  },
+  {
+   "code": "8600939506936",
+   "product_name": "Smoki Original Fresh Baked Peanuts",
+   "_score": null
+  },
+  {
+   "code": "0024100122615",
+   "product_name": "Original",
+   "_score": null
+  },
+  {
+   "code": "00654111",
+   "product_name": "Trail Mix Crackers",
+   "_score": null
+  },
+  {
+   "code": "0856069005209",
+   "product_name": "Fine ground sea salt almond flour crackers, sea salt",
+   "_score": null
+  },
+  {
+   "code": "0044000044718",
+   "product_name": "RICE SNACKS",
+   "_score": null
+  },
+  {
+   "code": "0049508006008",
+   "product_name": "Pretzel Crisps Original Deli Style",
+   "_score": null
+  },
+  {
+   "code": "0028400002561",
+   "product_name": "Cheetos Puffs",
+   "_score": null
+  },
+  {
+   "code": "0028400047685",
+   "product_name": "Tiny Twists Original",
+   "_score": null
+  },
+  {
+   "code": "0856069005131",
+   "product_name": "Almond Flour Crackers Fine Ground Sea Salt",
+   "_score": null
+  },
+  {
+   "code": "0879890002407",
+   "product_name": "MULTI-GRAIN 5-SEED CRUNCHY BAKED RICE CRACKERS",
+   "_score": null
+  },
+  {
+   "code": "0024100440702",
+   "product_name": "Original",
+   "_score": null
+  },
+  {
+   "code": "0041570052785",
+   "product_name": "Nut Thins Hint of Sea Salt",
+   "_score": null
+  },
+  {
+   "code": "0044000045753",
+   "product_name": "fresh stacks the original",
+   "_score": null
+  },
+  {
+   "code": "0879890001950",
+   "product_name": "Crunchmaster Multi-Seed Original Crunchy, Baked Rice Crackers",
+   "_score": null
+  },
+  {
+   "code": "0014100085508",
+   "product_name": "Goldfish Baked Snack Crackers, Original",
+   "_score": null
+  },
+  {
+   "code": "0044000069216",
+   "product_name": "Wheat Thins original",
+   "_score": null
+  },
+  {
+   "code": "0044000045463",
+   "product_name": "GOOD THINS sea salt Corn & Rice Snacks",
+   "_score": null
+  },
+  {
+   "code": "3800200450967",
+   "product_name": "Bruschetta",
+   "_score": null
+  },
+  {
+   "code": "00947985",
+   "product_name": "Multigrain Pita Bite Crackers with Flax Seeds",
+   "_score": null
+  },
+  {
+   "code": "0066721028426",
+   "product_name": "Wheat Thins original",
+   "_score": null
+  },
+  {
+   "code": "0855712008116",
+   "product_name": "Dot's Homestyle Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0014100085485",
+   "product_name": "Flavor Blasted Xtra Cheddar Baked Snack Crackers",
+   "_score": null
+  },
+  {
+   "code": "00907019",
+   "product_name": "Pita Bite Crackers",
+   "_score": null
+  },
+  {
+   "code": "0066721007438",
+   "product_name": "triscuit seasoned with cracked pepper and olive oil",
+   "_score": null
+  },
+  {
+   "code": "0044000051013",
+   "product_name": "rosemary & olive oil",
+   "_score": null
+  },
+  {
+   "code": "0014100085393",
+   "product_name": "Goldfish COLORS SOURCED FROM PLANTS CHEDDAR",
+   "_score": null
+  },
+  {
+   "code": "0077975087312",
+   "product_name": "Gluten Free Pretzel Sticks",
+   "_score": null
+  },
+  {
+   "code": "5000137488905",
+   "product_name": "Ritz Cheese Flavour",
+   "_score": null
+  },
+  {
+   "code": "0059290573220",
+   "product_name": "TABLE WATER CRACKERS",
+   "_score": null
+  },
+  {
+   "code": "4099100064254",
+   "product_name": "Pretzel Slims Original",
+   "_score": null
+  },
+  {
+   "code": "0044000051723",
+   "product_name": "thin crisps original",
+   "_score": null
+  },
+  {
+   "code": "0044000050993",
+   "product_name": "Crackers, cracked pepper & olive oil",
+   "_score": null
+  },
+  {
+   "code": "0856069005148",
+   "product_name": "Almond Flour Crackers Sun-Dried Tomato & Basil",
+   "_score": null
+  },
+  {
+   "code": "0014100096016",
+   "product_name": "Goldfish Flavor Blasted Xtra Cheddar",
+   "_score": null
+  },
+  {
+   "code": "0014100054672",
+   "product_name": "Cheddar Baked Snack Crackers",
+   "_score": null
+  },
+  {
+   "code": "0024100789382",
+   "product_name": "White Cheddar Baked Snack Crackers",
+   "_score": null
+  },
+  {
+   "code": "00006910",
+   "product_name": "Peanut Butter Filled Pretzel Nuggets",
+   "_score": null
+  },
+  {
+   "code": "0024100122035",
+   "product_name": "Cheez-It",
+   "_score": null
+  },
+  {
+   "code": "0850064476040",
+   "product_name": "Super Seed Everything Crackers",
+   "_score": null
+  },
+  {
+   "code": "0605870000152",
+   "product_name": "Original Finn Crisp",
+   "_score": null
+  },
+  {
+   "code": "0076410901626",
+   "product_name": "Toasty sandwich crackers",
+   "_score": null
+  },
+  {
+   "code": "0030100784586",
+   "product_name": "Pita Sea Salt",
+   "_score": null
+  },
+  {
+   "code": "0077975082102",
+   "product_name": "Mini Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0856069005742",
+   "product_name": "Seed Flour Crackers Original",
+   "_score": null
+  },
+  {
+   "code": "0024100127023",
+   "product_name": "GLUTEN FREE ORIGINAL BAKED SNACK CRACKERS",
+   "_score": null
+  },
+  {
+   "code": "0044000071660",
+   "product_name": "Roasted Garlic",
+   "_score": null
+  },
+  {
+   "code": "0850031719248",
+   "product_name": "ORIGINAL SEASONED PRETZEL TWISTS",
+   "_score": null
+  },
+  {
+   "code": "0044000051341",
+   "product_name": "Fire Roasted Tomato And Olive Oil",
+   "_score": null
+  },
+  {
+   "code": "0856069005582",
+   "product_name": "Veggie Flour Pita Crackers Himalayan Salt",
+   "_score": null
+  },
+  {
+   "code": "4099100063448",
+   "product_name": "Golden Round Crackers",
+   "_score": null
+  },
+  {
+   "code": "0049508001409",
+   "product_name": "Pretzel Crisps Original",
+   "_score": null
+  },
+  {
+   "code": "0760295004212",
+   "product_name": "Stellar Pretzel Braids Maui Monk",
+   "_score": null
+  },
+  {
+   "code": "0044000047764",
+   "product_name": "original",
+   "_score": null
+  },
+  {
+   "code": "0044000069186",
+   "product_name": "100% Whole Grain Wheat Thins original",
+   "_score": null
+  },
+  {
+   "code": "0077975080061",
+   "product_name": "MINI PRETZELS",
+   "_score": null
+  },
+  {
+   "code": "0030100132196",
+   "product_name": "Export Sodas",
+   "_score": null
+  },
+  {
+   "code": "00559027",
+   "product_name": "Seeds & Grains Crispbread Norwegian Crackers",
+   "_score": null
+  },
+  {
+   "code": "4099100117288",
+   "product_name": "Pita Crackers Sea Salt",
+   "_score": null
+  },
+  {
+   "code": "0066721007483",
+   "product_name": "Rosemary & Olive Oil",
+   "_score": null
+  },
+  {
+   "code": "7622210233721",
+   "product_name": "Ritz Breaks Original 6x38g",
+   "_score": null
+  },
+  {
+   "code": "0030100100683",
+   "product_name": "Multigrain Crackers",
+   "_score": null
+  },
+  {
+   "code": "00945998",
+   "product_name": "Everything but the Bagel Seasoned Bite Sized Crackers",
+   "_score": null
+  },
+  {
+   "code": "0044000077143",
+   "product_name": "original made with sea salt",
+   "_score": null
+  },
+  {
+   "code": "0024100115099",
+   "product_name": "baked snack crackers",
+   "_score": null
+  },
+  {
+   "code": "0853665005268",
+   "product_name": "Super Seed Everything Crackers",
+   "_score": null
+  },
+  {
+   "code": "00761567",
+   "product_name": "Multigrain Crackers with Sunflower and Flax Seeds",
+   "_score": null
+  },
+  {
+   "code": "4099100031706",
+   "product_name": "Pretzels filled with Peanut Butter",
+   "_score": null
+  },
+  {
+   "code": "0850031719859",
+   "product_name": "PARMESAN GARLIC SEASONED PRETZEL TWISTS",
+   "_score": null
+  },
+  {
+   "code": "0858906004840",
+   "product_name": "Space balls",
+   "_score": null
+  },
+  {
+   "code": "0044000051662",
+   "product_name": "garden herb",
+   "_score": null
+  },
+  {
+   "code": "4099100063776",
+   "product_name": "Graham crackers",
+   "_score": null
+  },
+  {
+   "code": "0811657030360",
+   "product_name": "Classic Sea SALT",
+   "_score": null
+  },
+  {
+   "code": "4099100238969",
+   "product_name": "Turtles Baked Extra Cheddar Snack Crackers",
+   "_score": null
+  }
+ ]
+}

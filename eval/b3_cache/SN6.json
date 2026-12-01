@@ -1,0 +1,381 @@
+{
+ "query": "categories:\"en:sandwich-biscuits\" AND countries:\"en:united-states\"",
+ "fetched": "2026-12-01",
+ "hits": [
+  {
+   "code": "7622210021502",
+   "product_name": "Oreo Original",
+   "_score": null
+  },
+  {
+   "code": "0044000060251",
+   "product_name": "Chocolate Sandwich Cookies",
+   "_score": null
+  },
+  {
+   "code": "0819898010370",
+   "product_name": "Classic creme sandwhich cookies",
+   "_score": null
+  },
+  {
+   "code": "0810021671611",
+   "product_name": "Nut Butter Stuffed Sandwich Cookies Cocoa & Cashew Butter",
+   "_score": null
+  },
+  {
+   "code": "0044000074579",
+   "product_name": "Chocolate Sandwich Cookies",
+   "_score": null
+  },
+  {
+   "code": "0044000020170",
+   "product_name": "OREO mini",
+   "_score": null
+  },
+  {
+   "code": "0810021671604",
+   "product_name": "Nut Butter Stuffed Sandwich Cookies",
+   "_score": null
+  },
+  {
+   "code": "0044000015923",
+   "product_name": "OREO minis",
+   "_score": null
+  },
+  {
+   "code": "0044000047009",
+   "product_name": "OREO Cookie",
+   "_score": null
+  },
+  {
+   "code": "0019320015403",
+   "product_name": "Oreo Cookies Plain, 2-Pack",
+   "_score": null
+  },
+  {
+   "code": "0044000006808",
+   "product_name": "mini",
+   "_score": null
+  },
+  {
+   "code": "0082011570727",
+   "product_name": "samoas",
+   "_score": null
+  },
+  {
+   "code": "0819898010394",
+   "product_name": "Double classic cr\u00e8me",
+   "_score": null
+  },
+  {
+   "code": "0044000058692",
+   "product_name": "Mega Stuf",
+   "_score": null
+  },
+  {
+   "code": "0044000072995",
+   "product_name": "Oreo Double Stuf Gluten Free Chocolate Sandwich Cookies",
+   "_score": null
+  },
+  {
+   "code": "7802215502514",
+   "product_name": "DINDON",
+   "_score": null
+  },
+  {
+   "code": "7622300754136",
+   "product_name": "DAIRY MILK OREO",
+   "_score": null
+  },
+  {
+   "code": "0044000077082",
+   "product_name": "Golden Gluten Free Oreo",
+   "_score": null
+  },
+  {
+   "code": "8000500126936",
+   "product_name": "Ferrero Rocher",
+   "_score": null
+  },
+  {
+   "code": "0819898010813",
+   "product_name": "Golden Creme Sandwich Cookies",
+   "_score": null
+  },
+  {
+   "code": "0044000067809",
+   "product_name": "Gluten Free",
+   "_score": null
+  },
+  {
+   "code": "0044000081522",
+   "product_name": "S'mores Oreos",
+   "_score": null
+  },
+  {
+   "code": "4800016113055",
+   "product_name": "dewberry (b) bluebeeries 33g",
+   "_score": null
+  },
+  {
+   "code": "4099100063622",
+   "product_name": "Chocolate Sandwich Cookies with Vanilla Filling",
+   "_score": null
+  },
+  {
+   "code": "0044000033279",
+   "product_name": "Oreo",
+   "_score": null
+  },
+  {
+   "code": "0044000082833",
+   "product_name": "Peanut Butter Sandwich Cookies",
+   "_score": null
+  },
+  {
+   "code": "0044000081423",
+   "product_name": "Oreo Loaded",
+   "_score": null
+  },
+  {
+   "code": "0050702520757",
+   "product_name": "Mini Sandwich Creme Cookies",
+   "_score": null
+  },
+  {
+   "code": "0850044112722",
+   "product_name": "Chocolate Mint Sandwich Cookies",
+   "_score": null
+  },
+  {
+   "code": "7622201431594",
+   "product_name": "Oreo Cream Biscuit",
+   "_score": null
+  },
+  {
+   "code": "0099482523787",
+   "product_name": "Gluten Free Chocolate Sandwich Cremes",
+   "_score": null
+  },
+  {
+   "code": "0082011570680",
+   "product_name": "Oatmeal sandwich cookies with peanut butter filling",
+   "_score": null
+  },
+  {
+   "code": "0044000042578",
+   "product_name": "Nabisco oreo thins cookies oreo 1x10.1 oz",
+   "_score": null
+  },
+  {
+   "code": "0044000067557",
+   "product_name": "Oreo",
+   "_score": null
+  },
+  {
+   "code": "0044000085315",
+   "product_name": "OREO STUF OF LEGENDS Chocolate Sandwich Cookies",
+   "_score": null
+  },
+  {
+   "code": "4316268711753",
+   "product_name": "Ohio Cream Cookies",
+   "_score": null
+  },
+  {
+   "code": "0044000073213",
+   "product_name": "Oreo red colored creme winter edition",
+   "_score": null
+  },
+  {
+   "code": "00645829",
+   "product_name": "Aussie style chocolate creme sandwich cookies",
+   "_score": null
+  },
+  {
+   "code": "7622300425050",
+   "product_name": "Biscuits Cacaot\u00e9s fourr\u00e9s go\u00fbt vanille",
+   "_score": null
+  },
+  {
+   "code": "0052548522360",
+   "product_name": "Lemon creme",
+   "_score": null
+  },
+  {
+   "code": "7622202249051",
+   "product_name": "OREO DOUBLE CREME COOKIE SANDWICH",
+   "_score": null
+  },
+  {
+   "code": "0757645021357",
+   "product_name": "Newman O\u2019s hint-O-mint",
+   "_score": null
+  },
+  {
+   "code": "7622210437006",
+   "product_name": "Dairy Milk with Oreo Chocolate Bar",
+   "_score": null
+  },
+  {
+   "code": "7622300440640",
+   "product_name": "Oreo mini biscuits vanilla",
+   "_score": null
+  },
+  {
+   "code": "7622210626028",
+   "product_name": "Oreo Cookies, Cool Mint",
+   "_score": null
+  },
+  {
+   "code": "7622300691301",
+   "product_name": "Oreo cookies milk chocolate covered",
+   "_score": null
+  },
+  {
+   "code": "0066721011831",
+   "product_name": "Oreo mini",
+   "_score": null
+  },
+  {
+   "code": "0076410906324",
+   "product_name": "Nekton Fudge",
+   "_score": null
+  },
+  {
+   "code": "00211109",
+   "product_name": "Mini BN",
+   "_score": null
+  },
+  {
+   "code": "0044000037420",
+   "product_name": "Chocolate sandwich cookies",
+   "_score": null
+  },
+  {
+   "code": "0044000077624",
+   "product_name": "Oreo Gluten Free",
+   "_score": null
+  },
+  {
+   "code": "0044000064648",
+   "product_name": "Oreo mini",
+   "_score": null
+  },
+  {
+   "code": "7622210635105",
+   "product_name": "OREO",
+   "_score": null
+  },
+  {
+   "code": "7622201779160",
+   "product_name": "oreo",
+   "_score": null
+  },
+  {
+   "code": "0850010010168",
+   "product_name": "S'MORES SANDWICH COOKIES",
+   "_score": null
+  },
+  {
+   "code": "4061459102680",
+   "product_name": "Key Lime Cr\u00e8me Oreos",
+   "_score": null
+  },
+  {
+   "code": "0737880061622",
+   "product_name": "Lemon Pie sandwich cookies",
+   "_score": null
+  },
+  {
+   "code": "0038259103487",
+   "product_name": "Chocolate sandwich",
+   "_score": null
+  },
+  {
+   "code": "0011110095107",
+   "product_name": "Chocolate Sandwich Cookies",
+   "_score": null
+  },
+  {
+   "code": "92000111108625500139",
+   "product_name": "Chocolate Sandwich Cookies",
+   "_score": null
+  },
+  {
+   "code": "7622210452641",
+   "product_name": "Oreo cookies white chocolate covered",
+   "_score": null
+  },
+  {
+   "code": "0044000024901",
+   "product_name": "Nabisco oreo cookies convenience pack 1x5.5 oz",
+   "_score": null
+  },
+  {
+   "code": "15535054",
+   "product_name": "Chocolate Sandwich Cookies",
+   "_score": null
+  },
+  {
+   "code": "0047416231376",
+   "product_name": "Chocolate Sandwich Cookies",
+   "_score": null
+  },
+  {
+   "code": "0044000072148",
+   "product_name": "Firework OREO",
+   "_score": null
+  },
+  {
+   "code": "00817646",
+   "product_name": "Danish Oat Sandwich Cookies",
+   "_score": null
+  },
+  {
+   "code": "4069365271377",
+   "product_name": "Layered cookies original chocolate",
+   "_score": null
+  },
+  {
+   "code": "0086106152027",
+   "product_name": "Key Lime",
+   "_score": null
+  },
+  {
+   "code": "0036800475984",
+   "product_name": "Chocolate sandwich cookies",
+   "_score": null
+  },
+  {
+   "code": "0044000085087",
+   "product_name": "Cookie Dough Flavor Creme Oreo",
+   "_score": null
+  },
+  {
+   "code": "0819019021087",
+   "product_name": "Dark Chocolate Sandwich",
+   "_score": null
+  },
+  {
+   "code": "6037600011703",
+   "product_name": "Oreo",
+   "_score": null
+  },
+  {
+   "code": "0027800064773",
+   "product_name": "E.L. Fudge Elfwich Original",
+   "_score": null
+  },
+  {
+   "code": "0031990040028",
+   "product_name": "Minu BN",
+   "_score": null
+  },
+  {
+   "code": "2000000154226",
+   "product_name": "Oreo - Zero Sugar",
+   "_score": null
+  }
+ ]
+}

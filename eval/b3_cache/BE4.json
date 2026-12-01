@@ -1,0 +1,349 @@
+{
+ "query": "categories:\"en:yogurt-drinks\" AND countries:\"en:united-states\" AND NOT allergens:\"en:gluten\" AND NOT traces:\"en:gluten\"",
+ "fetched": "2026-12-01",
+ "hits": [
+  {
+   "code": "6111243592093",
+   "product_name": "Max Pro 36g",
+   "_score": null
+  },
+  {
+   "code": "0818290017734",
+   "product_name": "Mixed Berry Vanilla Protein Shake",
+   "_score": null
+  },
+  {
+   "code": "0818290017710",
+   "product_name": "Strawberries & Cream",
+   "_score": null
+  },
+  {
+   "code": "8402001046391",
+   "product_name": "La Casera Fresa Morango",
+   "_score": null
+  },
+  {
+   "code": "0036632042859",
+   "product_name": "Oikos Pro Peach Flavored Dairy Drink",
+   "_score": null
+  },
+  {
+   "code": "0818290011800",
+   "product_name": "Mixed Berry Greek Yogurt drink",
+   "_score": null
+  },
+  {
+   "code": "0818290015228",
+   "product_name": "Peaches & Cream",
+   "_score": null
+  },
+  {
+   "code": "0818290011794",
+   "product_name": "Chobani Strawberry Banana Greek Yogurt Drink",
+   "_score": null
+  },
+  {
+   "code": "0818290017741",
+   "product_name": "Chobani Protein Vanilla",
+   "_score": null
+  },
+  {
+   "code": "0699235001007",
+   "product_name": "Live & Active Probiotic Drink",
+   "_score": null
+  },
+  {
+   "code": "0036632041036",
+   "product_name": "MUSCLE + DIGESTIVE HEALTH SUPPORT",
+   "_score": null
+  },
+  {
+   "code": "5055940100537",
+   "product_name": "Cholesterol lowering yogurt drink with added plant stanols and raspberry flavour",
+   "_score": null
+  },
+  {
+   "code": "0818290015631",
+   "product_name": "Vanilla Ice Cream",
+   "_score": null
+  },
+  {
+   "code": "0818290015624",
+   "product_name": "Strawberries & Cream",
+   "_score": null
+  },
+  {
+   "code": "0818290011756",
+   "product_name": "Greek Yogurt Peach",
+   "_score": null
+  },
+  {
+   "code": "0628678704077",
+   "product_name": "Sheep Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0070470230719",
+   "product_name": "Blueberry",
+   "_score": null
+  },
+  {
+   "code": "4061459115161",
+   "product_name": "Greek Yogurt Strawberry Banana",
+   "_score": null
+  },
+  {
+   "code": "7501020561142",
+   "product_name": "durazno",
+   "_score": null
+  },
+  {
+   "code": "0859982007022",
+   "product_name": "Drinkable Greek Yogurt Strawberry Banana",
+   "_score": null
+  },
+  {
+   "code": "0898248001695",
+   "product_name": "Vanilla smoothie",
+   "_score": null
+  },
+  {
+   "code": "4061459115178",
+   "product_name": "Greek Yogurt with Probiotics",
+   "_score": null
+  },
+  {
+   "code": "0814558020584",
+   "product_name": "Probiotic Cashewmilk Yogurt - Strawberry",
+   "_score": null
+  },
+  {
+   "code": "0898248001367",
+   "product_name": "Probiotic Drinkable Nonfat Yogurt - Raspberry",
+   "_score": null
+  },
+  {
+   "code": "0818290019646",
+   "product_name": "Apple Pie \u00e0 la Mode",
+   "_score": null
+  },
+  {
+   "code": "0859982007039",
+   "product_name": "Drinkable Greek Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0859982007299",
+   "product_name": "Drinkable yogurt",
+   "_score": null
+  },
+  {
+   "code": "7501020572414",
+   "product_name": "Yoghurt Griego Bebible Deslactosado Con Fresa Bajo En Grasa Reducido En Az\u00facar",
+   "_score": null
+  },
+  {
+   "code": "0840426100157",
+   "product_name": "Strawberry Low Fat Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0056800911756",
+   "_score": null
+  },
+  {
+   "code": "4025500308025",
+   "product_name": "AYRAN Joghurt, Wasser & Salz & Minze",
+   "_score": null
+  },
+  {
+   "code": "5900643052075",
+   "product_name": "flavored yogurt with seeds",
+   "_score": null
+  },
+  {
+   "code": "0859982007053",
+   "product_name": "Mango Greek Yogurt Drink",
+   "_score": null
+  },
+  {
+   "code": "0036632029577",
+   "product_name": "Activia Dailies Blueberry",
+   "_score": null
+  },
+  {
+   "code": "4070757229470",
+   "_score": null
+  },
+  {
+   "code": "0898248001701",
+   "product_name": "mixed berries smoothie",
+   "_score": null
+  },
+  {
+   "code": "00731546",
+   "product_name": "Organic Reduced Fat Yogurt",
+   "_score": null
+  },
+  {
+   "code": "00928571",
+   "product_name": "Organic lowfat yogurt strawberry smoothie",
+   "_score": null
+  },
+  {
+   "code": "0034361786167",
+   "product_name": "Actimel x6 shots",
+   "_score": null
+  },
+  {
+   "code": "0818290011770",
+   "product_name": "Greek Yogurt Mango",
+   "_score": null
+  },
+  {
+   "code": "8851717907838",
+   "product_name": "Proyo Strawberry",
+   "_score": null
+  },
+  {
+   "code": "0042743125510",
+   "product_name": "Sabrico yogurt drink",
+   "_score": null
+  },
+  {
+   "code": "0017077108140",
+   "product_name": "Strawberry and Peach",
+   "_score": null
+  },
+  {
+   "code": "0036632035981",
+   "product_name": "Probiotic Yogurt Drink Strawberry Banana",
+   "_score": null
+  },
+  {
+   "code": "0898248001312",
+   "product_name": "Siggi's plain drinkable yogurt",
+   "_score": null
+  },
+  {
+   "code": "0818290015648",
+   "product_name": "30 gram protein mixed berry vanilla",
+   "_score": null
+  },
+  {
+   "code": "0639713991970",
+   "product_name": "Plain Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0070470187440",
+   "product_name": "GoGurt",
+   "_score": null
+  },
+  {
+   "code": "0056800843705",
+   "product_name": "Danone",
+   "_score": null
+  },
+  {
+   "code": "0796252300509",
+   "product_name": "Rose lassi",
+   "_score": null
+  },
+  {
+   "code": "8936218190375",
+   "product_name": "Fruit Drinking Yoguty",
+   "_score": null
+  },
+  {
+   "code": "0688267597619",
+   "product_name": "Greek nonfat yogurt plain",
+   "_score": null
+  },
+  {
+   "code": "0796252300189",
+   "product_name": "Yogurt drink",
+   "_score": null
+  },
+  {
+   "code": "0099482526320",
+   "product_name": "Kefir cultured milk mixed berry",
+   "_score": null
+  },
+  {
+   "code": "0052159704599",
+   "product_name": "Stonyfield",
+   "_score": null
+  },
+  {
+   "code": "0070470137780",
+   "product_name": "Go-Gurt Strawberry Low Fat Kids' Yogurt Tubes",
+   "_score": null
+  },
+  {
+   "code": "0857468003001",
+   "product_name": "Probiotic drinkable lowfat yogurt",
+   "_score": null
+  },
+  {
+   "code": "0746104140135",
+   "product_name": "Ronnybrook, Drinkable Yogurt, Blackberry",
+   "_score": null
+  },
+  {
+   "code": "0866587000211",
+   "product_name": "Organic yogurt",
+   "_score": null
+  },
+  {
+   "code": "0070470233345",
+   "product_name": ":ratio PRO\u2022FIBER",
+   "_score": null
+  },
+  {
+   "code": "0856648000106",
+   "product_name": "Natural Drinkable Yogurt Plain Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0853021005062",
+   "product_name": "Pudding",
+   "_score": null
+  },
+  {
+   "code": "73637592",
+   "product_name": "Strawberry-Banana",
+   "_score": null
+  },
+  {
+   "code": "0819393021505",
+   "product_name": "Yogurt Smoothie",
+   "_score": null
+  },
+  {
+   "code": "8801128283717",
+   "product_name": "Probiotics Will Strawberry Zero Sugar Added",
+   "_score": null
+  },
+  {
+   "code": "9501101070110",
+   "product_name": "Yochi",
+   "_score": null
+  },
+  {
+   "code": "05170036",
+   "product_name": "YOP Strawberry",
+   "_score": null
+  },
+  {
+   "code": "8778588652752",
+   "product_name": "Probiotics Original",
+   "_score": null
+  },
+  {
+   "code": "6222014300486",
+   "product_name": "Mango In The Bottom",
+   "_score": null
+  }
+ ]
+}

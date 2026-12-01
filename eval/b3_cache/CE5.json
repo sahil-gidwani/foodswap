@@ -1,0 +1,506 @@
+{
+ "query": "categories:\"en:mueslis\" AND countries:\"en:united-states\"",
+ "fetched": "2026-12-01",
+ "hits": [
+  {
+   "code": "0096619194261",
+   "product_name": "Ancient Grains Probiotic Granola",
+   "_score": null
+  },
+  {
+   "code": "0810589032312",
+   "product_name": "Organic Original Salty-sweet Granola",
+   "_score": null
+  },
+  {
+   "code": "0058449770565",
+   "product_name": "Pumpkin Seed + Flax Granola",
+   "_score": null
+  },
+  {
+   "code": "0030000436073",
+   "product_name": "SIMPLY GRANOLA OATS, HONEY, RAISINS & ALMONDS",
+   "_score": null
+  },
+  {
+   "code": "0855140002175",
+   "product_name": "ORIGINAL ANCIENT GRAIN GRANOLA",
+   "_score": null
+  },
+  {
+   "code": "0602652171864",
+   "product_name": "Oats & Honey With Toasted Coconut",
+   "_score": null
+  },
+  {
+   "code": "0687456225432",
+   "product_name": "Granola Minis, Chocolate Chip & Mixed Berry",
+   "_score": null
+  },
+  {
+   "code": "4335619267442",
+   "product_name": "Premium Granola Super Berry",
+   "_score": null
+  },
+  {
+   "code": "4056489255499",
+   "product_name": "Schoko M\u00fcsli",
+   "_score": null
+  },
+  {
+   "code": "8017596144133",
+   "product_name": "Muesli alla Frutta",
+   "_score": null
+  },
+  {
+   "code": "0884623101654",
+   "product_name": "CACAO & CASHEW BUTTER CRUNCH",
+   "_score": null
+  },
+  {
+   "code": "0039978501035",
+   "product_name": "Old Country Style Muesli",
+   "_score": null
+  },
+  {
+   "code": "0021908133171",
+   "product_name": "Blueberry Vanilla Granola",
+   "_score": null
+  },
+  {
+   "code": "4335619231016",
+   "product_name": "M\u00fcsli with fruits, nuts & seeds",
+   "_score": null
+  },
+  {
+   "code": "0855140002168",
+   "product_name": "BLUEBERRY HEMP ANCIENT GRAIN GRANOLA",
+   "_score": null
+  },
+  {
+   "code": "0016000437791",
+   "product_name": "Granola Protein Oats & Honey",
+   "_score": null
+  },
+  {
+   "code": "0021908133218",
+   "product_name": "Oats and Honey Granola",
+   "_score": null
+  },
+  {
+   "code": "0884912126115",
+   "product_name": "great grains raisins, dates & pecans cereal",
+   "_score": null
+  },
+  {
+   "code": "0856416000710",
+   "product_name": "Vanilla Almond Crisp",
+   "_score": null
+  },
+  {
+   "code": "0078742288116",
+   "product_name": "Honey Almond Granola",
+   "_score": null
+  },
+  {
+   "code": "0810589031247",
+   "product_name": "Vanilla Chocolate Chip Ancient Grain Granola",
+   "_score": null
+  },
+  {
+   "code": "0884912014283",
+   "product_name": "Honey Bunches of Oats with Almonds Cereal",
+   "_score": null
+  },
+  {
+   "code": "0030000572436",
+   "product_name": "SIMPLY GRANOLA OATS, HONEY, RAISINS & ALMONDS",
+   "_score": null
+  },
+  {
+   "code": "0039978001733",
+   "product_name": "Homestyle Granola Maple Sea Salt",
+   "_score": null
+  },
+  {
+   "code": "0058449771807",
+   "product_name": "Love Crunch Dark Chocolate & Red Berries",
+   "_score": null
+  },
+  {
+   "code": "4335619260597",
+   "product_name": "Premium Granola z ananasem",
+   "_score": null
+  },
+  {
+   "code": "5000328042855",
+   "product_name": "Granola Mango & Passionfruit",
+   "_score": null
+  },
+  {
+   "code": "6111254876038",
+   "product_name": "Muesli",
+   "_score": null
+  },
+  {
+   "code": "0055712025728",
+   "product_name": "Muesli",
+   "_score": null
+  },
+  {
+   "code": "4335619334342",
+   "product_name": "Muesli Croccante Frutta e Frutta Secca",
+   "_score": null
+  },
+  {
+   "code": "0018627116882",
+   "product_name": "Blueberry almond granola",
+   "_score": null
+  },
+  {
+   "code": "0810589031964",
+   "product_name": "cookie granola",
+   "_score": null
+  },
+  {
+   "code": "4099100066630",
+   "product_name": "COCONUT CHIA GRANOLA CEREAL",
+   "_score": null
+  },
+  {
+   "code": "4061462987472",
+   "product_name": "Dark Chocolate & Sea Salt Granola",
+   "_score": null
+  },
+  {
+   "code": "0810589032398",
+   "product_name": "Cookie Granola",
+   "_score": null
+  },
+  {
+   "code": "00573832",
+   "product_name": "Almond Butter Granola",
+   "_score": null
+  },
+  {
+   "code": "4335619148420",
+   "product_name": "Knusper Beeren Hafer-M\u00fcsli Choviva",
+   "_score": null
+  },
+  {
+   "code": "8710398535108",
+   "product_name": "Cruesli Protein Mango & Passion Fruit",
+   "_score": null
+  },
+  {
+   "code": "0793573481511",
+   "product_name": "Michele's Granola Original",
+   "_score": null
+  },
+  {
+   "code": "0855140002663",
+   "product_name": "ORIGINAL ANCIENT GRAIN GRANOLA",
+   "_score": null
+  },
+  {
+   "code": "0810104461429",
+   "product_name": "Peanut butter granola",
+   "_score": null
+  },
+  {
+   "code": "0016000235991",
+   "product_name": "Protein fiber",
+   "_score": null
+  },
+  {
+   "code": "4099100112641",
+   "product_name": "Crunchy Granola",
+   "_score": null
+  },
+  {
+   "code": "0021908133157",
+   "product_name": "COCONUT CASHEW GRANOLA",
+   "_score": null
+  },
+  {
+   "code": "0855140002687",
+   "product_name": "Chocolate Sea Salt Ancient Grain Granola",
+   "_score": null
+  },
+  {
+   "code": "0856088003736",
+   "product_name": "Rise & Shine Mix Strawberry Banana Nut",
+   "_score": null
+  },
+  {
+   "code": "4068263069666",
+   "product_name": "Muesli Crunchy",
+   "_score": null
+  },
+  {
+   "code": "0856416000703",
+   "product_name": "Triple Berry Crunch Granola",
+   "_score": null
+  },
+  {
+   "code": "0039978003669",
+   "product_name": "Muesli",
+   "_score": null
+  },
+  {
+   "code": "0039978011039",
+   "product_name": "OLD COUNTRY STYLE MUESLI WHOLE GRAIN HOT OR COLD CEREAL",
+   "_score": null
+  },
+  {
+   "code": "4099100029536",
+   "product_name": "Coconut cacao super foods granola",
+   "_score": null
+  },
+  {
+   "code": "0058449771036",
+   "product_name": "Smart Bran Cereal",
+   "_score": null
+  },
+  {
+   "code": "0039978031730",
+   "product_name": "Homestyle Granola Cranberry Almond",
+   "_score": null
+  },
+  {
+   "code": "0810589031216",
+   "product_name": "Vanilla Chocolate Chip Ancient Grain Granola",
+   "_score": null
+  },
+  {
+   "code": "5063445787429",
+   "product_name": "Berry & Yoghurt Granola",
+   "_score": null
+  },
+  {
+   "code": "0030000571620",
+   "product_name": "Protein Granola",
+   "_score": null
+  },
+  {
+   "code": "20071929",
+   "product_name": "Muesli crunchy aveia & coco",
+   "_score": null
+  },
+  {
+   "code": "0018627116820",
+   "product_name": "Granola blueberry almond",
+   "_score": null
+  },
+  {
+   "code": "5900749610339",
+   "product_name": "Crunchy muesli",
+   "_score": null
+  },
+  {
+   "code": "0602652251023",
+   "product_name": "healthy grains granola Peanut Butter",
+   "_score": null
+  },
+  {
+   "code": "00565806",
+   "product_name": "Muesli",
+   "_score": null
+  },
+  {
+   "code": "0058449211488",
+   "product_name": "Pumpkin Seed + Flax Granola",
+   "_score": null
+  },
+  {
+   "code": "0810589031933",
+   "product_name": "Original Salty-Sweet Granola",
+   "_score": null
+  },
+  {
+   "code": "9310055107342",
+   "product_name": "High Protein Granola Apple Crumble Flavour",
+   "_score": null
+  },
+  {
+   "code": "0099482448721",
+   "product_name": "365 everyday value, whole foods market, organic oat & honey granola",
+   "_score": null
+  },
+  {
+   "code": "8445291773066",
+   "product_name": "Granola cranberries & pumpkin seeds",
+   "_score": null
+  },
+  {
+   "code": "00578028",
+   "product_name": "Organic Toasted Coconut Granola",
+   "_score": null
+  },
+  {
+   "code": "00486910",
+   "product_name": "Organic Raisin Bran Clusters Cereal",
+   "_score": null
+  },
+  {
+   "code": "0697658692222",
+   "product_name": "Organic Superseed Granola Honey & Oats",
+   "_score": null
+  },
+  {
+   "code": "0884912003416",
+   "product_name": "Honey Bunches of Oats Granola Honey Roasted",
+   "_score": null
+  },
+  {
+   "code": "9326666610454",
+   "product_name": "High Protein Granola choc almond",
+   "_score": null
+  },
+  {
+   "code": "0884912485311",
+   "product_name": "Honey Almond Granola",
+   "_score": null
+  },
+  {
+   "code": "8590421070765",
+   "product_name": "M\u00fcsli 30% Seeds",
+   "_score": null
+  },
+  {
+   "code": "0018627116806",
+   "product_name": "Gut health granola",
+   "_score": null
+  },
+  {
+   "code": "0058449182092",
+   "product_name": "Love Crunch Premium Organic Granola Chocolate & Red Berries",
+   "_score": null
+  },
+  {
+   "code": "0602652171857",
+   "product_name": "Vanilla Blueberry Granola with Flax Seeds",
+   "_score": null
+  },
+  {
+   "code": "0884623102453",
+   "product_name": "Peanut Butter",
+   "_score": null
+  },
+  {
+   "code": "0099482479657",
+   "product_name": "Maple Almond Butter Granola",
+   "_score": null
+  },
+  {
+   "code": "0855140002151",
+   "product_name": "Pumpkin Cinnamon Ancient Grain Granola",
+   "_score": null
+  },
+  {
+   "code": "0856416000017",
+   "product_name": "Fruit & Nut Medley Wildly Delicious Granola",
+   "_score": null
+  },
+  {
+   "code": "0111121777877",
+   "product_name": "Muesli",
+   "_score": null
+  },
+  {
+   "code": "4305615663821",
+   "product_name": "Dinkel Crunchy",
+   "_score": null
+  },
+  {
+   "code": "0884623486195",
+   "product_name": "Maple Pecan Crumble",
+   "_score": null
+  },
+  {
+   "code": "0675625358067",
+   "product_name": "Sprouted Vanilla Chia Granola",
+   "_score": null
+  },
+  {
+   "code": "0855140002144",
+   "product_name": "Cranberry Pecan Great Grain Granola",
+   "_score": null
+  },
+  {
+   "code": "0021908142852",
+   "product_name": "Cookies 'n' Cr\u00e8me Cookie Granola",
+   "_score": null
+  },
+  {
+   "code": "0016000233195",
+   "product_name": "Protein Granola Cinnamon Roll",
+   "_score": null
+  },
+  {
+   "code": "0850053830099",
+   "product_name": "Rise & Shine Granola Strawberry Banana",
+   "_score": null
+  },
+  {
+   "code": "0058449203100",
+   "product_name": "Love Crunch Premium Organic Granola Dark Chocolate & Peanut Butter",
+   "_score": null
+  },
+  {
+   "code": "4099100112658",
+   "product_name": "Oats & Dark Chocolate Crunchy Granola",
+   "_score": null
+  },
+  {
+   "code": "0058449162070",
+   "product_name": "Love Crunch Dark Chocolate & Peanut Butter Granola",
+   "_score": null
+  },
+  {
+   "code": "4099100339994",
+   "product_name": "Coconut Chia Granola Cereal",
+   "_score": null
+  },
+  {
+   "code": "0078742346458",
+   "product_name": "Naturally Flavored Maple Pecan Granola",
+   "_score": null
+  },
+  {
+   "code": "0021908133119",
+   "product_name": "Fruit and Nut Granola",
+   "_score": null
+  },
+  {
+   "code": "0011110138835",
+   "product_name": "Muesli",
+   "_score": null
+  },
+  {
+   "code": "0078742001371",
+   "product_name": "Naturally Flavored Fruit & Nut Granola",
+   "_score": null
+  },
+  {
+   "code": "0810589032855",
+   "product_name": "Ancient Grain Granola",
+   "_score": null
+  },
+  {
+   "code": "4008391042179",
+   "product_name": "Sonnenm\u00fcsli",
+   "_score": null
+  },
+  {
+   "code": "8032974018400",
+   "product_name": "Muesli croccante con Cioccolato Fondente e Nocciole",
+   "_score": null
+  },
+  {
+   "code": "4099100112344",
+   "product_name": "Cinnamon Raisin Granola Cereal",
+   "_score": null
+  }
+ ]
+}

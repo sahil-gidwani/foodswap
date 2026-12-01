@@ -1,0 +1,296 @@
+{
+ "query": "categories:\"en:lemon-juice\" AND countries:\"en:united-states\"",
+ "fetched": "2026-12-01",
+ "hits": [
+  {
+   "code": "0014800582284",
+   "product_name": "100% Lemon Juice",
+   "_score": null
+  },
+  {
+   "code": "0014800582239",
+   "product_name": "100% Lemon Juice",
+   "_score": null
+  },
+  {
+   "code": "0078742369662",
+   "product_name": "Lemon 100% Juice",
+   "_score": null
+  },
+  {
+   "code": "4099100214710",
+   "product_name": "100% Lemon Juice From Concentrate, Lemon",
+   "_score": null
+  },
+  {
+   "code": "0025000136658",
+   "product_name": "100% Orange Juice",
+   "_score": null
+  },
+  {
+   "code": "0041409000055",
+   "product_name": "Reconstituted lemon juice",
+   "_score": null
+  },
+  {
+   "code": "0810036561075",
+   "product_name": "Lemon juice",
+   "_score": null
+  },
+  {
+   "code": "0042608470946",
+   "product_name": "Pure lemon juice",
+   "_score": null
+  },
+  {
+   "code": "0810533009940",
+   "product_name": "100% Organic Lemon Juice",
+   "_score": null
+  },
+  {
+   "code": "0033844004040",
+   "product_name": "Lemon juice",
+   "_score": null
+  },
+  {
+   "code": "0041190076864",
+   "product_name": "Lemon juice",
+   "_score": null
+  },
+  {
+   "code": "0036192122152",
+   "product_name": "Organic Pure Lemon Juice",
+   "_score": null
+  },
+  {
+   "code": "0011110702050",
+   "product_name": "100% Juice Lemon",
+   "_score": null
+  },
+  {
+   "code": "0011110702074",
+   "product_name": "100% juice",
+   "_score": null
+  },
+  {
+   "code": "0036800254220",
+   "product_name": "Lemon juice",
+   "_score": null
+  },
+  {
+   "code": "0842379165474",
+   "product_name": "100% lemon juice",
+   "_score": null
+  },
+  {
+   "code": "0099482424220",
+   "product_name": "Lemon Juice",
+   "_score": null
+  },
+  {
+   "code": "0041735019554",
+   "product_name": "Lemon Juice",
+   "_score": null
+  },
+  {
+   "code": "0075879001502",
+   "product_name": "Pompeii lemon juice",
+   "_score": null
+  },
+  {
+   "code": "0041268112128",
+   "product_name": "100% Juice",
+   "_score": null
+  },
+  {
+   "code": "4058172627842",
+   "product_name": "Zitronen saft",
+   "_score": null
+  },
+  {
+   "code": "0783963001757",
+   "product_name": "Lemon Juice",
+   "_score": null
+  },
+  {
+   "code": "0072368021577",
+   "product_name": "100% Lemon Juice",
+   "_score": null
+  },
+  {
+   "code": "0036192122169",
+   "product_name": "Pure Lime Juice",
+   "_score": null
+  },
+  {
+   "code": "0810979001584",
+   "product_name": "Crystallized Lemon",
+   "_score": null
+  },
+  {
+   "code": "0036800146372",
+   "product_name": "Lemon Juice",
+   "_score": null
+  },
+  {
+   "code": "00770774",
+   "product_name": "100% Sicilian Lemon Juice",
+   "_score": null
+  },
+  {
+   "code": "0787359252051",
+   "product_name": "Lemon juice 100%",
+   "_score": null
+  },
+  {
+   "code": "0085239146989",
+   "product_name": "100% lemon juice, lemon",
+   "_score": null
+  },
+  {
+   "code": "0042608125754",
+   "product_name": "Organic pure lemon",
+   "_score": null
+  },
+  {
+   "code": "0036192122671",
+   "product_name": "Organic Pure Lemon Juice",
+   "_score": null
+  },
+  {
+   "code": "0041303003022",
+   "product_name": "Lemon Juice",
+   "_score": null
+  },
+  {
+   "code": "0014800582215",
+   "product_name": "Realemon 100% Lemon Juice",
+   "_score": null
+  },
+  {
+   "code": "0075450006100",
+   "product_name": "Reconstituted 100% Lemon Juice With Added Ingredients",
+   "_score": null
+  },
+  {
+   "code": "0194346117956",
+   "product_name": "Lemon Juice",
+   "_score": null
+  },
+  {
+   "code": "0725341333333",
+   "product_name": "Pure Lemon Juice",
+   "_score": null
+  },
+  {
+   "code": "0089397111759",
+   "product_name": "Juice",
+   "_score": null
+  },
+  {
+   "code": "0023545211045",
+   "product_name": "Lemon juice",
+   "_score": null
+  },
+  {
+   "code": "0073405140091",
+   "product_name": "Lemon juice",
+   "_score": null
+  },
+  {
+   "code": "0035826069467",
+   "product_name": "Juice From Concentrate",
+   "_score": null
+  },
+  {
+   "code": "0622261076558",
+   "product_name": "100% Lemon Juice",
+   "_score": null
+  },
+  {
+   "code": "0041380003809",
+   "product_name": "100% Juice Lemon Juice",
+   "_score": null
+  },
+  {
+   "code": "0070305004072",
+   "product_name": "Howard's, Lemon Juice",
+   "_score": null
+  },
+  {
+   "code": "0077636610521",
+   "product_name": "Lemon juice",
+   "_score": null
+  },
+  {
+   "code": "0050700059297",
+   "product_name": "Juice, Lemon",
+   "_score": null
+  },
+  {
+   "code": "0075450226614",
+   "product_name": "Lemon",
+   "_score": null
+  },
+  {
+   "code": "0074175417833",
+   "product_name": "Lemon Juice From Concentrate",
+   "_score": null
+  },
+  {
+   "code": "0041318130515",
+   "product_name": "Lemon juice",
+   "_score": null
+  },
+  {
+   "code": "0041415029200",
+   "product_name": "Lemon juice",
+   "_score": null
+  },
+  {
+   "code": "0760695003303",
+   "product_name": "Lemon Juice From Concentrate",
+   "_score": null
+  },
+  {
+   "code": "0052851662326",
+   "product_name": "Lemon Juice From Concentrate",
+   "_score": null
+  },
+  {
+   "code": "0011150018470",
+   "product_name": "100% Lemon Juice",
+   "_score": null
+  },
+  {
+   "code": "0713733712293",
+   "product_name": "100% Juice",
+   "_score": null
+  },
+  {
+   "code": "0072036713360",
+   "product_name": "Lemon Juice",
+   "_score": null
+  },
+  {
+   "code": "0052287003618",
+   "product_name": "Lime Juice",
+   "_score": null
+  },
+  {
+   "code": "0072368880167",
+   "product_name": "Juice",
+   "_score": null
+  },
+  {
+   "code": "87507485",
+   "product_name": "Lemon Juice",
+   "_score": null
+  },
+  {
+   "code": "7340083494116",
+   "product_name": "Pressad citron",
+   "_score": null
+  }
+ ]
+}

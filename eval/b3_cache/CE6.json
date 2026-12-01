@@ -1,0 +1,506 @@
+{
+ "query": "categories:\"en:cereal-flakes\" AND countries:\"en:united-states\" AND NOT allergens:\"en:gluten\" AND NOT traces:\"en:gluten\"",
+ "fetched": "2026-12-01",
+ "hits": [
+  {
+   "code": "0628678617803",
+   "product_name": "Cinnamon Crisps",
+   "_score": null
+  },
+  {
+   "code": "0675625371189",
+   "product_name": "Sprouted Rolled Oats",
+   "_score": null
+  },
+  {
+   "code": "4068706688041",
+   "product_name": "Petits Flocons d'Avoine",
+   "_score": null
+  },
+  {
+   "code": "0030000010402",
+   "product_name": "Old Fashioned Oats",
+   "_score": null
+  },
+  {
+   "code": "0030000410004",
+   "product_name": "Old Fashioned 100% Whole Grain Rolled Oats",
+   "_score": null
+  },
+  {
+   "code": "0030000011805",
+   "product_name": "Quick 1-Minute Oats",
+   "_score": null
+  },
+  {
+   "code": "0030000012000",
+   "product_name": "Quick 1-Minute Oats",
+   "_score": null
+  },
+  {
+   "code": "0018627116158",
+   "product_name": "organic blueberry clusters",
+   "_score": null
+  },
+  {
+   "code": "4099100207149",
+   "product_name": "Rolled Oats Old Fashioned",
+   "_score": null
+  },
+  {
+   "code": "0039978049520",
+   "product_name": "Old Fashioned Rolled Oats Whole Grain",
+   "_score": null
+  },
+  {
+   "code": "0078742371047",
+   "product_name": "Old Fashioned Oats",
+   "_score": null
+  },
+  {
+   "code": "0078742371054",
+   "product_name": "Quick Oats 100% Whole Grain",
+   "_score": null
+  },
+  {
+   "code": "0039978033758",
+   "product_name": "Old Fashioned Rolled Oats",
+   "_score": null
+  },
+  {
+   "code": "5200132754818",
+   "product_name": "Thin & Crunchy Corn Flakes Classic Taste",
+   "_score": null
+  },
+  {
+   "code": "0038000269752",
+   "product_name": "Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "4099100207156",
+   "product_name": "Oatmeal",
+   "_score": null
+  },
+  {
+   "code": "0030000567319",
+   "product_name": "Instant Oatmeal Original",
+   "_score": null
+  },
+  {
+   "code": "4068263041808",
+   "product_name": "Copos de avena integral bio",
+   "_score": null
+  },
+  {
+   "code": "00504485",
+   "product_name": "Steel Cut Organic Oats",
+   "_score": null
+  },
+  {
+   "code": "0810090751450",
+   "product_name": "chocolate peanut butter banana",
+   "_score": null
+  },
+  {
+   "code": "0039978033765",
+   "product_name": "Quick Cooking Rolled Oats",
+   "_score": null
+  },
+  {
+   "code": "0030000320938",
+   "product_name": "Quaker Oats Steel Cut Quick 3-Minute Oats",
+   "_score": null
+  },
+  {
+   "code": "8001091004658",
+   "product_name": "",
+   "_score": null
+  },
+  {
+   "code": "0039978013873",
+   "product_name": "Old Fashioned Rolled Oats",
+   "_score": null
+  },
+  {
+   "code": "0039978039538",
+   "product_name": "Quick Cooking Rolled Oats Whole Grain",
+   "_score": null
+  },
+  {
+   "code": "0038000916106",
+   "product_name": "Frosted Flakes of Corn",
+   "_score": null
+  },
+  {
+   "code": "5000108034575",
+   "product_name": "QUAKER OATS & FRUIT",
+   "_score": null
+  },
+  {
+   "code": "4335619281073",
+   "product_name": "Havervlokken fijn / fins",
+   "_score": null
+  },
+  {
+   "code": "0039978051554",
+   "product_name": "Extra Thick Rolled Oats Whole Grain",
+   "_score": null
+  },
+  {
+   "code": "0030000315828",
+   "product_name": "QUAKER OATS QUICK 1-MINUTE OATS",
+   "_score": null
+  },
+  {
+   "code": "00720731",
+   "product_name": "Organic Rolled Oats with Ancient Grains & Seeds",
+   "_score": null
+  },
+  {
+   "code": "0675625371073",
+   "product_name": "Sprouted Rolled Oats",
+   "_score": null
+  },
+  {
+   "code": "0038000635700",
+   "product_name": "Frosted Flakes",
+   "_score": null
+  },
+  {
+   "code": "0810589032411",
+   "product_name": "Maple Cinnamon Roll Instant Oatmeal",
+   "_score": null
+  },
+  {
+   "code": "0039978004802",
+   "product_name": "Protein Oats",
+   "_score": null
+  },
+  {
+   "code": "0038000271021",
+   "product_name": "Kellogg's Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "0039978039545",
+   "product_name": "Organic Extra Thick Rolled Oats Whole Grain",
+   "_score": null
+  },
+  {
+   "code": "8721398329093",
+   "product_name": "Crunchy Loops Original",
+   "_score": null
+  },
+  {
+   "code": "0038000001109",
+   "product_name": "Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "0042400016922",
+   "product_name": "Quick Oats",
+   "_score": null
+  },
+  {
+   "code": "0030000567296",
+   "product_name": "INSTANT OATMEAL APPLES & CINNAMON",
+   "_score": null
+  },
+  {
+   "code": "0038000991400",
+   "product_name": "corn flakes",
+   "_score": null
+  },
+  {
+   "code": "0039978041401",
+   "product_name": "Steel Cut Oats",
+   "_score": null
+  },
+  {
+   "code": "0039978039521",
+   "product_name": "Organic Old Fashioned Rolled Oats Whole Grain",
+   "_score": null
+  },
+  {
+   "code": "0011110092700",
+   "product_name": "Frosted Flakes cereal",
+   "_score": null
+  },
+  {
+   "code": "0011110766540",
+   "product_name": "OLD FASHIONED OATS",
+   "_score": null
+  },
+  {
+   "code": "00789776",
+   "product_name": "VERY BERRY GRANOLA",
+   "_score": null
+  },
+  {
+   "code": "0030000569757",
+   "product_name": "Instant Oatmeal Flavor Variety",
+   "_score": null
+  },
+  {
+   "code": "0030000315033",
+   "product_name": "Instant Oatmeal Apples & Cinnamon",
+   "_score": null
+  },
+  {
+   "code": "0039978029539",
+   "product_name": "Organic quick cooking rolled oats imp",
+   "_score": null
+  },
+  {
+   "code": "0030000579961",
+   "product_name": "Fiber Instant Oatmeal",
+   "_score": null
+  },
+  {
+   "code": "4000540000207",
+   "product_name": "K\u00f6lln flocken",
+   "_score": null
+  },
+  {
+   "code": "0038100212290",
+   "product_name": "Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "0058449450573",
+   "product_name": "Gluten Free Homestyle Instant Oatmeal imp",
+   "_score": null
+  },
+  {
+   "code": "0058449182092",
+   "product_name": "Love Crunch Premium Organic Granola Chocolate & Red Berries",
+   "_score": null
+  },
+  {
+   "code": "4099100077780",
+   "product_name": "Instant Oatmeal Maple & Brown Sugar",
+   "_score": null
+  },
+  {
+   "code": "0058449779001",
+   "product_name": "Mesa Sunrise Cereal, Judd",
+   "_score": null
+  },
+  {
+   "code": "0051497327361",
+   "product_name": "Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "0069535667058",
+   "product_name": "Quick Oats",
+   "_score": null
+  },
+  {
+   "code": "0078742013718",
+   "product_name": "Old Fashioned Oats",
+   "_score": null
+  },
+  {
+   "code": "0030000319567",
+   "product_name": "Instant Oatmeal Apples & Cinnamon",
+   "_score": null
+  },
+  {
+   "code": "0058449770947",
+   "product_name": "Honey'D Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "5057780031606",
+   "product_name": "Oat Flakes",
+   "_score": null
+  },
+  {
+   "code": "5400141235104",
+   "product_name": "Flocons d'avoine bio",
+   "_score": null
+  },
+  {
+   "code": "0058449602187",
+   "product_name": "Honey'D Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "0039978041432",
+   "product_name": "Oat Bran Hot Cereal",
+   "_score": null
+  },
+  {
+   "code": "0099482550981",
+   "product_name": "Organic Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "0039978039576",
+   "product_name": "Steel Cut Oats",
+   "_score": null
+  },
+  {
+   "code": "0705599018770",
+   "product_name": "PEAK OATMEAL MAPLE & BROWN SUGAR",
+   "_score": null
+  },
+  {
+   "code": "4099100078374",
+   "product_name": "Millville rolled oats",
+   "_score": null
+  },
+  {
+   "code": "0030000570500",
+   "product_name": "Instant Oatmeal Peaches & Cream",
+   "_score": null
+  },
+  {
+   "code": "0038000281907",
+   "product_name": "Frosted Flakes",
+   "_score": null
+  },
+  {
+   "code": "0030000322567",
+   "product_name": "Quick 1-Minute Oats",
+   "_score": null
+  },
+  {
+   "code": "0030000315040",
+   "product_name": "Instant Oatmeal Maple & Brown Sugar",
+   "_score": null
+  },
+  {
+   "code": "0077890648445",
+   "product_name": "Oats Old Fashioned",
+   "_score": null
+  },
+  {
+   "code": "0038000231452",
+   "product_name": "Corn flakes",
+   "_score": null
+  },
+  {
+   "code": "0705599018756",
+   "product_name": "Peak Oatmeal Berries & Cream",
+   "_score": null
+  },
+  {
+   "code": "0038000248733",
+   "product_name": "Frosted Flakes",
+   "_score": null
+  },
+  {
+   "code": "0011110766557",
+   "product_name": "Old Fashioned Oats",
+   "_score": null
+  },
+  {
+   "code": "0058449600565",
+   "product_name": "Fruit Juice Corn Flakes Cereal",
+   "_score": null
+  },
+  {
+   "code": "0078742434087",
+   "product_name": "Quick Oats 100% Whole Grain",
+   "_score": null
+  },
+  {
+   "code": "0030000580080",
+   "product_name": "Protein Old Fashioned Rolled Oats",
+   "_score": null
+  },
+  {
+   "code": "4061459131406",
+   "product_name": "Instant Oatmeal Fruit & Cream",
+   "_score": null
+  },
+  {
+   "code": "0030000578544",
+   "product_name": "Quaker Protein Oatmeal",
+   "_score": null
+  },
+  {
+   "code": "7503019292174",
+   "product_name": "Avena organica",
+   "_score": null
+  },
+  {
+   "code": "0058449450610",
+   "product_name": "BROWN SUGAR MAPLE INSTANT OATMEAL",
+   "_score": null
+  },
+  {
+   "code": "0787572101723",
+   "product_name": "Organic Oatmeal",
+   "_score": null
+  },
+  {
+   "code": "5705830019691",
+   "product_name": "REMA 1000 GROVVALSEDE HAVREGRYN",
+   "_score": null
+  },
+  {
+   "code": "0675625372070",
+   "product_name": "Sprouted Quick Oats",
+   "_score": null
+  },
+  {
+   "code": "0011110028051",
+   "product_name": "100% Whole Grain Quick Cook Instant Oats",
+   "_score": null
+  },
+  {
+   "code": "0078742035512",
+   "product_name": "Fruit & Cream Variety Pack Instant Oatmeal",
+   "_score": null
+  },
+  {
+   "code": "0038000181771",
+   "product_name": "frosted flakes",
+   "_score": null
+  },
+  {
+   "code": "0850036825470",
+   "product_name": "Classic Overnight Oats",
+   "_score": null
+  },
+  {
+   "code": "4099100078411",
+   "product_name": "Rolled Oats",
+   "_score": null
+  },
+  {
+   "code": "0039978013866",
+   "product_name": "Extra Thick Rolled Oats",
+   "_score": null
+  },
+  {
+   "code": "00957649",
+   "product_name": "Rolled Oats",
+   "_score": null
+  },
+  {
+   "code": "0813330020040",
+   "product_name": "Traditional Corn Flakes Cereal imp",
+   "_score": null
+  },
+  {
+   "code": "0038000219634",
+   "product_name": "Frosted Flakes",
+   "_score": null
+  },
+  {
+   "code": "0039978004796",
+   "product_name": "Protein Oats",
+   "_score": null
+  },
+  {
+   "code": "8683200063031",
+   "product_name": "Glutensiz Yulaf Ezmesi",
+   "_score": null
+  }
+ ]
+}

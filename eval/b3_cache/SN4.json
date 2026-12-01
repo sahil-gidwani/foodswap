@@ -1,0 +1,505 @@
+{
+ "query": "categories:\"en:snacks\" AND countries:\"en:united-states\"",
+ "fetched": "2026-12-01",
+ "hits": [
+  {
+   "code": "7622210449283",
+   "product_name": "Prince",
+   "_score": null
+  },
+  {
+   "code": "7300400481588",
+   "product_name": "Fibres",
+   "_score": null
+  },
+  {
+   "code": "6111242100992",
+   "product_name": "Perly",
+   "_score": null
+  },
+  {
+   "code": "3256540000698",
+   "product_name": "Pains au lait",
+   "_score": null
+  },
+  {
+   "code": "3760049796384",
+   "product_name": "Tartines c\u00e9r\u00e9ales & graines 450g",
+   "_score": null
+  },
+  {
+   "code": "8000500310427",
+   "product_name": "Biscuits NUTELLA Biscuits Noisettes et Cacao x22 - 304g",
+   "_score": null
+  },
+  {
+   "code": "7622210601988",
+   "product_name": "Granola L'Original",
+   "_score": null
+  },
+  {
+   "code": "6111031005064",
+   "product_name": "Tonik",
+   "_score": null
+  },
+  {
+   "code": "3175681134904",
+   "product_name": "Sabl\u00e9 Nature sans sucres",
+   "_score": null
+  },
+  {
+   "code": "20005832",
+   "product_name": "Dark chocolate 50% Cocoa",
+   "_score": null
+  },
+  {
+   "code": "6111259347861",
+   "product_name": "Pauz",
+   "_score": null
+  },
+  {
+   "code": "8425197712024",
+   "product_name": "Chocolate con leche y almendras",
+   "_score": null
+  },
+  {
+   "code": "3175681072916",
+   "product_name": "Miel Ch\u00e2taigne graines de lin",
+   "_score": null
+  },
+  {
+   "code": "8000500037560",
+   "product_name": "bueno",
+   "_score": null
+  },
+  {
+   "code": "6111259341197",
+   "product_name": "Momo black",
+   "_score": null
+  },
+  {
+   "code": "7622210450098",
+   "product_name": "Prince go\u00fbt tout Choco au bl\u00e9 complet",
+   "_score": null
+  },
+  {
+   "code": "3245550078674",
+   "product_name": "SNACK POPP\u00c9",
+   "_score": null
+  },
+  {
+   "code": "6111252860077",
+   "product_name": "Trios",
+   "_score": null
+  },
+  {
+   "code": "3017760306492",
+   "product_name": "Prince petit dej",
+   "_score": null
+  },
+  {
+   "code": "3175680011480",
+   "product_name": "S\u00e9same",
+   "_score": null
+  },
+  {
+   "code": "6923818881323",
+   "product_name": "Petits fours financiers",
+   "_score": null
+  },
+  {
+   "code": "0016000264694",
+   "product_name": "Oats 'N Honey Granola Bars",
+   "_score": null
+  },
+  {
+   "code": "3168930007340",
+   "product_name": "B\u00e9n\u00e9nuts cacahu\u00e8tes grill\u00e9es & sal\u00e9es",
+   "_score": null
+  },
+  {
+   "code": "0832650006008",
+   "product_name": "Deglet Noor pitted dates",
+   "_score": null
+  },
+  {
+   "code": "20333737",
+   "product_name": "Roasted Cashew-Peanut-Mix Honey & Salt",
+   "_score": null
+  },
+  {
+   "code": "3497911123350",
+   "product_name": "Chips Pizza 125G Bret's",
+   "_score": null
+  },
+  {
+   "code": "8410076601445",
+   "product_name": "Nature valley crunchy",
+   "_score": null
+  },
+  {
+   "code": "7622202019265",
+   "product_name": "BREAKFAST Honey & Nut with choc chips",
+   "_score": null
+  },
+  {
+   "code": "4305615541693",
+   "product_name": "Mamas Babydream Stillsaft",
+   "_score": null
+  },
+  {
+   "code": "0810019600302",
+   "product_name": "crispy coconut rolls",
+   "_score": null
+  },
+  {
+   "code": "0857549004248",
+   "product_name": "heavenly hunks RIDICULOUSLY AMAZING ORGANIC OATMEAL DARK CHOCOLATE",
+   "_score": null
+  },
+  {
+   "code": "3245550078704",
+   "product_name": "Snack popp\u00e9 saveur paprika",
+   "_score": null
+  },
+  {
+   "code": "0857777004232",
+   "product_name": "Chocolate Sea Salt RXBAR",
+   "_score": null
+  },
+  {
+   "code": "0612322000202",
+   "product_name": "Fruit & Seed Oatcakes",
+   "_score": null
+  },
+  {
+   "code": "7622202271601",
+   "product_name": "Lapte alpin",
+   "_score": null
+  },
+  {
+   "code": "0044000004637",
+   "product_name": "Honey Maid Graham Crackers",
+   "_score": null
+  },
+  {
+   "code": "0028400090858",
+   "product_name": "Classic Potato Chips",
+   "_score": null
+  },
+  {
+   "code": "0028400040112",
+   "product_name": "Crunchy",
+   "_score": null
+  },
+  {
+   "code": "0096619656493",
+   "product_name": "Organic Tortilla Chips",
+   "_score": null
+  },
+  {
+   "code": "0810003781918",
+   "product_name": "Edamame",
+   "_score": null
+  },
+  {
+   "code": "5053990175888",
+   "product_name": "Pringles hot cheese",
+   "_score": null
+  },
+  {
+   "code": "3076820002064",
+   "product_name": "Pitted Ripe Olives",
+   "_score": null
+  },
+  {
+   "code": "0028400147408",
+   "product_name": "GARDEN SALSA FLAVORED Sun Chips",
+   "_score": null
+  },
+  {
+   "code": "7614500010617",
+   "product_name": "Dark Chocolate with Honey and Almond Nougat",
+   "_score": null
+  },
+  {
+   "code": "5018735224924",
+   "product_name": "Malt Lunchbox Loaves",
+   "_score": null
+  },
+  {
+   "code": "0856584004183",
+   "product_name": "Beef",
+   "_score": null
+  },
+  {
+   "code": "0044000031138",
+   "product_name": "fresh stacks the original",
+   "_score": null
+  },
+  {
+   "code": "0096619336753",
+   "product_name": "Peanut Butter Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0193908007292",
+   "product_name": "Protein Bars",
+   "_score": null
+  },
+  {
+   "code": "8032523532456",
+   "product_name": "",
+   "_score": null
+  },
+  {
+   "code": "0034856008187",
+   "product_name": "Fruit Snacks",
+   "_score": null
+  },
+  {
+   "code": "0180999001001",
+   "product_name": "Popcorn Himalayan Pink Salt",
+   "_score": null
+  },
+  {
+   "code": "0716270001660",
+   "product_name": "Ginger Crystallized In Dark Chocolate",
+   "_score": null
+  },
+  {
+   "code": "0047495112900",
+   "product_name": "Fig Bar Blueberry",
+   "_score": null
+  },
+  {
+   "code": "0846548085273",
+   "product_name": "YOGGIES",
+   "_score": null
+  },
+  {
+   "code": "0047495013054",
+   "product_name": "FIG BAR Raspberry",
+   "_score": null
+  },
+  {
+   "code": "0028400516464",
+   "product_name": "Nacho Cheese Flavored Doritos",
+   "_score": null
+  },
+  {
+   "code": "0850251004940",
+   "product_name": "ORIGINAL POPCORN",
+   "_score": null
+  },
+  {
+   "code": "0850068582013",
+   "product_name": "Dark Chocolate Pistachio Almond Cranberry Bites",
+   "_score": null
+  },
+  {
+   "code": "0879890002995",
+   "product_name": "Crunchmaster Multi-Grain 6-Seed Crunchy Baked Rice Crackers",
+   "_score": null
+  },
+  {
+   "code": "0850251004018",
+   "product_name": "Original Popcorn",
+   "_score": null
+  },
+  {
+   "code": "00614207",
+   "product_name": "Rolled Corn Tortilla Chips Chili & Lime Flavored",
+   "_score": null
+  },
+  {
+   "code": "5201004146762",
+   "_score": null
+  },
+  {
+   "code": "0096619222490",
+   "product_name": "Super Extra Large Peanuts",
+   "_score": null
+  },
+  {
+   "code": "0016000507661",
+   "product_name": "Peanut Butter Dark Chocolate",
+   "_score": null
+  },
+  {
+   "code": "0857777004195",
+   "product_name": "Blueberry RXBAR",
+   "_score": null
+  },
+  {
+   "code": "0044000050986",
+   "product_name": "original made with sea salt",
+   "_score": null
+  },
+  {
+   "code": "0077260062512",
+   "product_name": "Elegant collection a decadent 16 piece private reserve chocolate assortment, assortment",
+   "_score": null
+  },
+  {
+   "code": "0018627115656",
+   "product_name": "Peanut Butter Crunch",
+   "_score": null
+  },
+  {
+   "code": "0096619142453",
+   "product_name": "Fancy Whole Cashews with Sea Salt",
+   "_score": null
+  },
+  {
+   "code": "0857484006611",
+   "product_name": "dark chocolate coconut whips",
+   "_score": null
+  },
+  {
+   "code": "5034660520191",
+   "product_name": "Twirl Chocolate Bar",
+   "_score": null
+  },
+  {
+   "code": "0687456211091",
+   "product_name": "Organic Chewy Granola Bar",
+   "_score": null
+  },
+  {
+   "code": "0096619615162",
+   "product_name": "Kettle Brand Krinkle Cut Pink Salt Potato Chips",
+   "_score": null
+  },
+  {
+   "code": "0856069005957",
+   "product_name": "Almond Flour Crackers - Fine Ground Sea Salt",
+   "_score": null
+  },
+  {
+   "code": "0850036699187",
+   "product_name": "Sweet Potato Chips Sea Salt",
+   "_score": null
+  },
+  {
+   "code": "0044000069230",
+   "product_name": "Wheat Thins original",
+   "_score": null
+  },
+  {
+   "code": "5012501022097",
+   "product_name": "Milk chocolate with Whole almonds",
+   "_score": null
+  },
+  {
+   "code": "0014100085478",
+   "product_name": "Goldfish Cheddar",
+   "_score": null
+  },
+  {
+   "code": "0039047001152",
+   "product_name": "Shortbread Pure Butter",
+   "_score": null
+  },
+  {
+   "code": "0731216103987",
+   "product_name": "Aussie Bites",
+   "_score": null
+  },
+  {
+   "code": "0049508250302",
+   "product_name": "Pretzel Crisps Original Organic",
+   "_score": null
+  },
+  {
+   "code": "0850045947576",
+   "product_name": "Popcorn",
+   "_score": null
+  },
+  {
+   "code": "0028400147392",
+   "product_name": "Harvest Cheddar",
+   "_score": null
+  },
+  {
+   "code": "0071146008274",
+   "product_name": "Harvest Snaps Lightly Salted Crispy Baked Veggie Snacks",
+   "_score": null
+  },
+  {
+   "code": "0851769007003",
+   "product_name": "Grain Free Tortilla Chips",
+   "_score": null
+  },
+  {
+   "code": "0014100075233",
+   "product_name": "Goldfish Baked Snack Crackers Cheddar",
+   "_score": null
+  },
+  {
+   "code": "0044000031930",
+   "product_name": "Crunchy Breakfast Biscuits",
+   "_score": null
+  },
+  {
+   "code": "0708163260933",
+   "product_name": "Avocado Oil Classic Sea Salt Kettle Style Potato Chips",
+   "_score": null
+  },
+  {
+   "code": "0850053892493",
+   "product_name": "Crunchy Roasted Edamame Sea Salt",
+   "_score": null
+  },
+  {
+   "code": "0850000547568",
+   "product_name": "MINI FRUIT BARS",
+   "_score": null
+  },
+  {
+   "code": "0850004554029",
+   "product_name": "IQ Bar Chocolate Sea Salt",
+   "_score": null
+  },
+  {
+   "code": "0029000073258",
+   "product_name": "Dry Roasted Salted Peanuts",
+   "_score": null
+  },
+  {
+   "code": "0044000000578",
+   "product_name": "Premium Original Galletas de Soda",
+   "_score": null
+  },
+  {
+   "code": "7622202225512",
+   "product_name": "Original Oreo",
+   "_score": null
+  },
+  {
+   "code": "5060198820052",
+   "product_name": "Peter's Yard Original Sourdough Crackers",
+   "_score": null
+  },
+  {
+   "code": "8697439301925",
+   "product_name": "Dark Chocolate Wafers",
+   "_score": null
+  },
+  {
+   "code": "8000500418963",
+   "product_name": "kinder",
+   "_score": null
+  },
+  {
+   "code": "20005573",
+   "product_name": "Jaffa Cakes",
+   "_score": null
+  },
+  {
+   "code": "3023290208137",
+   "product_name": "Clafoutis aux Abricots",
+   "_score": null
+  }
+ ]
+}

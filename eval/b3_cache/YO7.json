@@ -1,0 +1,506 @@
+{
+ "query": "categories:\"en:yogurts\" AND countries:\"en:united-states\"",
+ "fetched": "2026-12-01",
+ "hits": [
+  {
+   "code": "6111242100206",
+   "product_name": "Le nature",
+   "_score": null
+  },
+  {
+   "code": "6111242100305",
+   "product_name": "jaouda Cremy",
+   "_score": null
+  },
+  {
+   "code": "6111032001003",
+   "product_name": "Assil vanille",
+   "_score": null
+  },
+  {
+   "code": "6111242103702",
+   "product_name": "Yaourt Grec Muesli",
+   "_score": null
+  },
+  {
+   "code": "6111242102781",
+   "product_name": "Tendre nature",
+   "_score": null
+  },
+  {
+   "code": "6111242100930",
+   "product_name": "\u0631\u0627\u064a\u0628\u064a \u062c\u0648\u062f\u0629",
+   "_score": null
+  },
+  {
+   "code": "6111242102002",
+   "product_name": "\u063a\u0644\u0627\u0644 \u0627\u0644\u0642\u0645\u062d",
+   "_score": null
+  },
+  {
+   "code": "6111032002208",
+   "product_name": "Activia C\u00e9r\u00e9ales",
+   "_score": null
+  },
+  {
+   "code": "0096619483556",
+   "product_name": "organic GREEK YOGURT plain",
+   "_score": null
+  },
+  {
+   "code": "0894700010137",
+   "product_name": "Greek Yogurt Nonfat Plain",
+   "_score": null
+  },
+  {
+   "code": "0689544083016",
+   "product_name": "Total 0% Milkfat",
+   "_score": null
+  },
+  {
+   "code": "3073781141429",
+   "product_name": "Kiri 7.5g protein creamy cheese with fresh yogurt greek style",
+   "_score": null
+  },
+  {
+   "code": "0017077102322",
+   "product_name": "Kefir",
+   "_score": null
+  },
+  {
+   "code": "5201054002094",
+   "product_name": "\u03a6\u0391\u0393\u0395 Total \u0393\u03b9\u03b1\u03bf\u03cd\u03c1\u03c4\u03b9 \u03a3\u03c4\u03c1\u03b1\u03b3\u03b3\u03b9\u03c3\u03c4\u03cc 2% 1kg",
+   "_score": null
+  },
+  {
+   "code": "6111243592093",
+   "product_name": "Max Pro 36g",
+   "_score": null
+  },
+  {
+   "code": "0818290017734",
+   "product_name": "Mixed Berry Vanilla Protein Shake",
+   "_score": null
+  },
+  {
+   "code": "0894700010014",
+   "product_name": "Greek Yogurt Nonfat Plain",
+   "_score": null
+  },
+  {
+   "code": "0036632019448",
+   "product_name": "Oikos Triple Zero Blended Greek Yogurt Vanilla",
+   "_score": null
+  },
+  {
+   "code": "0894700010144",
+   "product_name": "Greek Yogurt Vanilla",
+   "_score": null
+  },
+  {
+   "code": "0818290018571",
+   "product_name": "Greek Yogurt Vanilla Flavored",
+   "_score": null
+  },
+  {
+   "code": "0078742016856",
+   "product_name": "Greek Plain",
+   "_score": null
+  },
+  {
+   "code": "4335619353992",
+   "product_name": "SKYR NATUR",
+   "_score": null
+  },
+  {
+   "code": "0818290017710",
+   "product_name": "Strawberries & Cream",
+   "_score": null
+  },
+  {
+   "code": "9310653102626",
+   "product_name": "Greek Yogurt",
+   "_score": null
+  },
+  {
+   "code": "4002971296709",
+   "product_name": "High Protein Skyr",
+   "_score": null
+  },
+  {
+   "code": "4099100150889",
+   "product_name": "NONFAT GREEK YOGURT",
+   "_score": null
+  },
+  {
+   "code": "0036632042842",
+   "product_name": "Oikos Pro Strawberry Banana Cultured Dairy Drink",
+   "_score": null
+  },
+  {
+   "code": "0894700010267",
+   "product_name": "Greek Yogurt Strawberry Blended",
+   "_score": null
+  },
+  {
+   "code": "0894700010434",
+   "product_name": "Greek Yogurt Whole Milk Plain",
+   "_score": null
+  },
+  {
+   "code": "5036589255550",
+   "product_name": "Yoghurt",
+   "_score": null
+  },
+  {
+   "code": "4068261113491",
+   "product_name": "high protein quark",
+   "_score": null
+  },
+  {
+   "code": "0034361482953",
+   "product_name": "HiPro",
+   "_score": null
+  },
+  {
+   "code": "0898248001411",
+   "product_name": "simple ingredient skyr",
+   "_score": null
+  },
+  {
+   "code": "0034361690334",
+   "product_name": "Hipro saveur coco",
+   "_score": null
+  },
+  {
+   "code": "00038317",
+   "product_name": "Authentic Greek Yogurt Natural",
+   "_score": null
+  },
+  {
+   "code": "6191507251157",
+   "product_name": "Grecos",
+   "_score": null
+  },
+  {
+   "code": "0689544083023",
+   "product_name": "Total 2% Milkfat",
+   "_score": null
+  },
+  {
+   "code": "0034361729218",
+   "product_name": "HiPro Mangue",
+   "_score": null
+  },
+  {
+   "code": "0052159000011",
+   "product_name": "Plain Whole Milk Probiotic Yogurt",
+   "_score": null
+  },
+  {
+   "code": "8402001036606",
+   "product_name": "Yogurt 0,0 sabores",
+   "_score": null
+  },
+  {
+   "code": "0846548085280",
+   "product_name": "Probiotic Strawberry Yoggies",
+   "_score": null
+  },
+  {
+   "code": "0015000047757",
+   "product_name": "Yogurt blends snack",
+   "_score": null
+  },
+  {
+   "code": "0818290015198",
+   "product_name": "Lowfat Greek Yogurt Vanilla",
+   "_score": null
+  },
+  {
+   "code": "0818290015150",
+   "product_name": "Greek Strained Yogurt with Vanilla flavour",
+   "_score": null
+  },
+  {
+   "code": "0894700010045",
+   "product_name": "Greek Yogurt Strawberry",
+   "_score": null
+  },
+  {
+   "code": "0818290015167",
+   "product_name": "Raspberry Lemon Greek Yogurt",
+   "_score": null
+  },
+  {
+   "code": "7610848395140",
+   "product_name": "Jogurt Bifidus Nature",
+   "_score": null
+  },
+  {
+   "code": "0078354303559",
+   "product_name": "Whole Milk Greek Yogurt Plain",
+   "_score": null
+  },
+  {
+   "code": "0689544083009",
+   "product_name": "Total 5% Milkfat Greek Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0036632042637",
+   "product_name": "Vanilla Oikos Pro",
+   "_score": null
+  },
+  {
+   "code": "0036632020192",
+   "product_name": "OIKOS TRIPLE ZERO Strawberry Flavored",
+   "_score": null
+  },
+  {
+   "code": "3800228912621",
+   "product_name": "Yogurt",
+   "_score": null
+  },
+  {
+   "code": "5202353000590",
+   "product_name": "Fiber mix&go",
+   "_score": null
+  },
+  {
+   "code": "00957328",
+   "product_name": "Greek Nonfat Yogurt Plain",
+   "_score": null
+  },
+  {
+   "code": "0818290015365",
+   "product_name": "Mango Chobani",
+   "_score": null
+  },
+  {
+   "code": "0034361824364",
+   "product_name": "Hipro cr\u00e8me dessert saveur vanille",
+   "_score": null
+  },
+  {
+   "code": "0034361588136",
+   "product_name": "Hipro",
+   "_score": null
+  },
+  {
+   "code": "0052159000028",
+   "product_name": "Vanilla Whole Milk Yogurt",
+   "_score": null
+  },
+  {
+   "code": "4068706621345",
+   "product_name": "Yogur bio natural Aldi",
+   "_score": null
+  },
+  {
+   "code": "0036632039200",
+   "product_name": "Blended Vanilla",
+   "_score": null
+  },
+  {
+   "code": "0196633818553",
+   "product_name": "Greek Yogurt plain",
+   "_score": null
+  },
+  {
+   "code": "0017077103329",
+   "product_name": "KEFIR cultured lowfat milk",
+   "_score": null
+  },
+  {
+   "code": "0894700010052",
+   "product_name": "Greek Yogurt Blueberry on the Bottom",
+   "_score": null
+  },
+  {
+   "code": "0689544080008",
+   "product_name": "Total 0% Milkfat",
+   "_score": null
+  },
+  {
+   "code": "0036632008343",
+   "product_name": "Vanilla Flavored Greek Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0818290012395",
+   "product_name": "Cherry Berry",
+   "_score": null
+  },
+  {
+   "code": "5060360507538",
+   "product_name": "GetPRO",
+   "_score": null
+  },
+  {
+   "code": "4099100150896",
+   "product_name": "WHOLE MILK GREEK YOGURT PLAIN",
+   "_score": null
+  },
+  {
+   "code": "5201054019016",
+   "product_name": "Yogurt Total senza lattosio",
+   "_score": null
+  },
+  {
+   "code": "8402001040375",
+   "product_name": "Yogur probi\u00f3tico 0% Pera",
+   "_score": null
+  },
+  {
+   "code": "00789004",
+   "product_name": "STRAINED THICK & CREAMY GREEK YOGURT PLAIN",
+   "_score": null
+  },
+  {
+   "code": "0818290015907",
+   "product_name": "Lowfat Plain Greek Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0689544080602",
+   "product_name": "Total 5% Milkfat",
+   "_score": null
+  },
+  {
+   "code": "0078355570110",
+   "product_name": "Greek Yogurt",
+   "_score": null
+  },
+  {
+   "code": "8402001046391",
+   "product_name": "La Casera Fresa Morango",
+   "_score": null
+  },
+  {
+   "code": "0034361724633",
+   "product_name": "Hipro banane saveur beurre de cacahu\u00e8te",
+   "_score": null
+  },
+  {
+   "code": "7610900299072",
+   "product_name": "Onken Set Natural Yogurt",
+   "_score": null
+  },
+  {
+   "code": "8901262202220",
+   "product_name": "Dahi Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0078355570004",
+   "product_name": "Greek Style Yogurt",
+   "_score": null
+  },
+  {
+   "code": "3564700007280",
+   "product_name": "Yaourts brass\u00e9s nature au lait entier 16 x 125 g",
+   "_score": null
+  },
+  {
+   "code": "0898248001428",
+   "product_name": "simple ingredient skyr",
+   "_score": null
+  },
+  {
+   "code": "0034361235375",
+   "product_name": "Probiotiques c\u00e9r\u00e9ales muesli",
+   "_score": null
+  },
+  {
+   "code": "0194346193974",
+   "product_name": "Greek Yogurt Plain",
+   "_score": null
+  },
+  {
+   "code": "0705118401212",
+   "product_name": "Whole Milk Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0078355550006",
+   "product_name": "Greek Yogurt Plain Traditional",
+   "_score": null
+  },
+  {
+   "code": "0846548086522",
+   "product_name": "Probiotic Mixed Berry Yoggies",
+   "_score": null
+  },
+  {
+   "code": "0775075110298",
+   "product_name": "Greek Yogurt Plain Whole Milk",
+   "_score": null
+  },
+  {
+   "code": "0036632042859",
+   "product_name": "Oikos Pro Peach Flavored Dairy Drink",
+   "_score": null
+  },
+  {
+   "code": "0894700010021",
+   "product_name": "Greek Yogurt Vanilla",
+   "_score": null
+  },
+  {
+   "code": "0034360004545",
+   "product_name": "Yaourt Le Nature",
+   "_score": null
+  },
+  {
+   "code": "4335619299610",
+   "product_name": "Yogurt GRECO Naturale",
+   "_score": null
+  },
+  {
+   "code": "0818290019196",
+   "product_name": "Cookies & Cream",
+   "_score": null
+  },
+  {
+   "code": "0898248001077",
+   "product_name": "Vanilla",
+   "_score": null
+  },
+  {
+   "code": "0818290011800",
+   "product_name": "Mixed Berry Greek Yogurt drink",
+   "_score": null
+  },
+  {
+   "code": "0036632002822",
+   "product_name": "Plain Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0034361482892",
+   "product_name": "Hipro citron",
+   "_score": null
+  },
+  {
+   "code": "0818290015228",
+   "product_name": "Peaches & Cream",
+   "_score": null
+  },
+  {
+   "code": "0036632042590",
+   "product_name": "OIKOS PRO PLAIN",
+   "_score": null
+  },
+  {
+   "code": "0036632019530",
+   "product_name": "BLENDED GREEK YOGURT",
+   "_score": null
+  },
+  {
+   "code": "0898248001060",
+   "product_name": "MIXED BERRIES & A\u00c7AI",
+   "_score": null
+  }
+ ]
+}

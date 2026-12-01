@@ -1,0 +1,505 @@
+{
+ "query": "categories:\"en:corn-flakes\" AND countries:\"en:united-states\" AND NOT allergens:\"en:gluten\" AND NOT traces:\"en:gluten\"",
+ "fetched": "2026-12-01",
+ "hits": [
+  {
+   "code": "5200132754818",
+   "product_name": "Thin & Crunchy Corn Flakes Classic Taste",
+   "_score": null
+  },
+  {
+   "code": "0038000269752",
+   "product_name": "Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "0038000916106",
+   "product_name": "Frosted Flakes of Corn",
+   "_score": null
+  },
+  {
+   "code": "0038000635700",
+   "product_name": "Frosted Flakes",
+   "_score": null
+  },
+  {
+   "code": "0038000271021",
+   "product_name": "Kellogg's Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "0038000001109",
+   "product_name": "Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "0038000991400",
+   "product_name": "corn flakes",
+   "_score": null
+  },
+  {
+   "code": "0011110092700",
+   "product_name": "Frosted Flakes cereal",
+   "_score": null
+  },
+  {
+   "code": "0038100212290",
+   "product_name": "Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "0051497327361",
+   "product_name": "Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "0058449770947",
+   "product_name": "Honey'D Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "0038000281907",
+   "product_name": "Frosted Flakes",
+   "_score": null
+  },
+  {
+   "code": "0038000231452",
+   "product_name": "Corn flakes",
+   "_score": null
+  },
+  {
+   "code": "0058449600565",
+   "product_name": "Fruit Juice Corn Flakes Cereal",
+   "_score": null
+  },
+  {
+   "code": "0038000181771",
+   "product_name": "frosted flakes",
+   "_score": null
+  },
+  {
+   "code": "0813330020040",
+   "product_name": "Traditional Corn Flakes Cereal imp",
+   "_score": null
+  },
+  {
+   "code": "0038000219634",
+   "product_name": "Frosted Flakes",
+   "_score": null
+  },
+  {
+   "code": "0038000199066",
+   "product_name": "Frosted flakes of corn cereal",
+   "_score": null
+  },
+  {
+   "code": "0035406030009",
+   "product_name": "Corn Flakes Cereal",
+   "_score": null
+  },
+  {
+   "code": "0038000273384",
+   "product_name": "Frosted Flakes Strawberry Milkshake",
+   "_score": null
+  },
+  {
+   "code": "0688267070495",
+   "product_name": "Corn flakes toasted corn cereal",
+   "_score": null
+  },
+  {
+   "code": "0058449600572",
+   "product_name": "Fruit Juice Corn Flakes Cereal",
+   "_score": null
+  },
+  {
+   "code": "0011110878700",
+   "product_name": "Corn Flakes Toasted Cereal",
+   "_score": null
+  },
+  {
+   "code": "4099100053173",
+   "product_name": "Corn flakes",
+   "_score": null
+  },
+  {
+   "code": "6001306000002",
+   "product_name": "Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "0021130174768",
+   "product_name": "Signature select frosted flakes sweetened flakes of corn cereal",
+   "_score": null
+  },
+  {
+   "code": "0038000280290",
+   "product_name": "Corn Flakes Honey Flavor",
+   "_score": null
+  },
+  {
+   "code": "0038000199042",
+   "product_name": "Frosted flakes of corn cereal",
+   "_score": null
+  },
+  {
+   "code": "0038000015694",
+   "product_name": "Reduced Fat Milk",
+   "_score": null
+  },
+  {
+   "code": "06326605",
+   "product_name": "Frosted Flakes",
+   "_score": null
+  },
+  {
+   "code": "0042400151906",
+   "product_name": "Frosted Flakes, Sweetened Flakes Of Corn Cereal",
+   "_score": null
+  },
+  {
+   "code": "0842379158254",
+   "product_name": "frosted corn flakes cereal",
+   "_score": null
+  },
+  {
+   "code": "0041303099131",
+   "product_name": "Frosted Flakes",
+   "_score": null
+  },
+  {
+   "code": "01114212",
+   "product_name": "corn flakes",
+   "_score": null
+  },
+  {
+   "code": "0038000596445",
+   "product_name": "Corn flakes",
+   "_score": null
+  },
+  {
+   "code": "0884912299314",
+   "product_name": "Golden cereal",
+   "_score": null
+  },
+  {
+   "code": "0099482439002",
+   "product_name": "Organic Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "0038000001277",
+   "product_name": "Corn flakes cereal",
+   "_score": null
+  },
+  {
+   "code": "0038000596582",
+   "product_name": "Of corn cereal",
+   "_score": null
+  },
+  {
+   "code": "0038000179969",
+   "product_name": "Natural chocolate flavored cereal",
+   "_score": null
+  },
+  {
+   "code": "0041653012293",
+   "product_name": "Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "0038259101308",
+   "product_name": "Corn flake",
+   "_score": null
+  },
+  {
+   "code": "0071923761804",
+   "product_name": "Corn flakes",
+   "_score": null
+  },
+  {
+   "code": "0079825830475",
+   "product_name": "Sun-Blest Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "0041220653706",
+   "product_name": "Sugar Frosted Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "0038000576089",
+   "product_name": "Frosted Flakes",
+   "_score": null
+  },
+  {
+   "code": "0688267539268",
+   "product_name": "Frosted flakes",
+   "_score": null
+  },
+  {
+   "code": "0040032300075",
+   "product_name": "Cornflakes",
+   "_score": null
+  },
+  {
+   "code": "0884912440587",
+   "product_name": "Frosted Chocolate Cake Cereal(chocolate Mini Wheat)",
+   "_score": null
+  },
+  {
+   "code": "0023627050081",
+   "product_name": "Corn flakes",
+   "_score": null
+  },
+  {
+   "code": "0208155987928",
+   "_score": null
+  },
+  {
+   "code": "0071159076550",
+   "product_name": "Corn Nuts Chile Con Picante Limon Crunchy Corn Kernels",
+   "_score": null
+  },
+  {
+   "code": "0042187408750",
+   "product_name": "Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "0050700286433",
+   "product_name": "Corn Flakes Cereal",
+   "_score": null
+  },
+  {
+   "code": "0070617000557",
+   "product_name": "Organic Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "0759076114004",
+   "product_name": "Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "0038000283413",
+   "product_name": "Kelloggs frosted flakes",
+   "_score": null
+  },
+  {
+   "code": "0890023001142",
+   "product_name": "Cornflakes mixture",
+   "_score": null
+  },
+  {
+   "code": "0810036560207",
+   "product_name": "Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "0038000196560",
+   "product_name": "Frosted flakes",
+   "_score": null
+  },
+  {
+   "code": "6410405345080",
+   "product_name": "Corn flakes",
+   "_score": null
+  },
+  {
+   "code": "9200152755211",
+   "product_name": "Pillows Strawberry Flavour",
+   "_score": null
+  },
+  {
+   "code": "0070038595489",
+   "product_name": "Corn flakes",
+   "_score": null
+  },
+  {
+   "code": "0011110832986",
+   "product_name": "Simple truth organic, frosted flakes cereal, sweetened organic flakes of corn",
+   "_score": null
+  },
+  {
+   "code": "0492310003206",
+   "product_name": "Crispy toasted flakes cereal",
+   "_score": null
+  },
+  {
+   "code": "0742287005810",
+   "product_name": "Corn Flakes Cereales",
+   "_score": null
+  },
+  {
+   "code": "0078742121918",
+   "product_name": "Corn Flakes Cereal",
+   "_score": null
+  },
+  {
+   "code": "0023933102153",
+   "product_name": "Frosted Flakes, Corn Cereal",
+   "_score": null
+  },
+  {
+   "code": "0038000596551",
+   "product_name": "Corn flakes",
+   "_score": null
+  },
+  {
+   "code": "0675625375033",
+   "product_name": "Organic Gluten Free Sprouted Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "8436017433982",
+   "product_name": "Copos de ma\u00edz",
+   "_score": null
+  },
+  {
+   "code": "0021333060011",
+   "product_name": "corn flakes ceral",
+   "_score": null
+  },
+  {
+   "code": "0042187408903",
+   "product_name": "Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "0038000244926",
+   "product_name": "Cinnamon Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "4099100531800",
+   "product_name": "corn flakes",
+   "_score": null
+  },
+  {
+   "code": "77596352",
+   "product_name": "Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "0041268126378",
+   "product_name": "Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "0032251736131",
+   "product_name": "Frosted flakes",
+   "_score": null
+  },
+  {
+   "code": "0038000127502",
+   "product_name": "Kelloggs Frosted Flakes",
+   "_score": null
+  },
+  {
+   "code": "0766789512300",
+   "product_name": "Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "0073296034486",
+   "product_name": "Sugar frosted flakes",
+   "_score": null
+  },
+  {
+   "code": "17381042911780002997",
+   "product_name": "Frosted Flakes",
+   "_score": null
+  },
+  {
+   "code": "0078328031044",
+   "product_name": "Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "7897170830093",
+   "product_name": "Farinha de Milho Dicel 500g",
+   "_score": null
+  },
+  {
+   "code": "0071923771902",
+   "product_name": "Sugar frosted flakes",
+   "_score": null
+  },
+  {
+   "code": "0850016127013",
+   "product_name": "Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "0073296034271",
+   "product_name": "Corn flakes cereal",
+   "_score": null
+  },
+  {
+   "code": "0071923722850",
+   "product_name": "Corn flakes cereal",
+   "_score": null
+  },
+  {
+   "code": "0038000014680",
+   "product_name": "Frosted flakes breakfast cereal",
+   "_score": null
+  },
+  {
+   "code": "0713733817998",
+   "product_name": "Meijer, frosted flakes corn cereal",
+   "_score": null
+  },
+  {
+   "code": "0079893116501",
+   "product_name": "Organic frosted flakes cereal",
+   "_score": null
+  },
+  {
+   "code": "0078742358864",
+   "product_name": "Great value, corn flakes cereal",
+   "_score": null
+  },
+  {
+   "code": "0035826082886",
+   "product_name": "Frosted Flakes",
+   "_score": null
+  },
+  {
+   "code": "0070873010819",
+   "product_name": "Cornflakes",
+   "_score": null
+  },
+  {
+   "code": "0041220417278",
+   "product_name": "Corn Flakes",
+   "_score": null
+  },
+  {
+   "code": "0011110099709",
+   "product_name": "frosted flakes",
+   "_score": null
+  },
+  {
+   "code": "0050700561189",
+   "product_name": "Frosted Flakes",
+   "_score": null
+  },
+  {
+   "code": "01734164",
+   "product_name": "Corn Flakes Cereal",
+   "_score": null
+  },
+  {
+   "code": "69368257",
+   "product_name": "Frosted Flakes of corn",
+   "_score": null
+  },
+  {
+   "code": "0020601417243",
+   "product_name": "Organic frosted flakes",
+   "_score": null
+  }
+ ]
+}

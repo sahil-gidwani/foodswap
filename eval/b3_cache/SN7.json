@@ -1,0 +1,505 @@
+{
+ "query": "categories:\"en:chocolate-candies\" AND countries:\"en:united-states\" AND NOT allergens:\"en:milk\" AND NOT traces:\"en:milk\"",
+ "fetched": "2026-12-01",
+ "hits": [
+  {
+   "code": "0857484006611",
+   "product_name": "dark chocolate coconut whips",
+   "_score": null
+  },
+  {
+   "code": "0687456211091",
+   "product_name": "Organic Chewy Granola Bar",
+   "_score": null
+  },
+  {
+   "code": "5012501022097",
+   "product_name": "Milk chocolate with Whole almonds",
+   "_score": null
+  },
+  {
+   "code": "0797258004750",
+   "product_name": "Dark Belgian Chocolate",
+   "_score": null
+  },
+  {
+   "code": "0747599607219",
+   "product_name": "INTENSE DARK 72% CACAO DARK CHOCOLATE",
+   "_score": null
+  },
+  {
+   "code": "0857484006482",
+   "product_name": "Dark Chocolate Coconut Bar",
+   "_score": null
+  },
+  {
+   "code": "8901262070454",
+   "product_name": "Amul Dark Chocolate",
+   "_score": null
+  },
+  {
+   "code": "0850180006046",
+   "product_name": "SIMPLE DARK CHOCOLATE",
+   "_score": null
+  },
+  {
+   "code": "4823077638015",
+   "product_name": "Aerated Milk Chocolate",
+   "_score": null
+  },
+  {
+   "code": "0196633829788",
+   "product_name": "Mixed Nut Butter with Seeds",
+   "_score": null
+  },
+  {
+   "code": "0810090990606",
+   "product_name": "Organic Dark Chocolate Fig Truffles",
+   "_score": null
+  },
+  {
+   "code": "0858135003621",
+   "product_name": "Dark chocolate caramel peanut nougat bars",
+   "_score": null
+  },
+  {
+   "code": "6111251722635",
+   "_score": null
+  },
+  {
+   "code": "0819597010213",
+   "product_name": "100% Real Chocolate Morsels",
+   "_score": null
+  },
+  {
+   "code": "0858135003935",
+   "product_name": "dark chocolate variety pack",
+   "_score": null
+  },
+  {
+   "code": "8000500454091",
+   "product_name": "bueno DARK",
+   "_score": null
+  },
+  {
+   "code": "0850027880006",
+   "product_name": "Mr Beast Bar- Original Chocolate",
+   "_score": null
+  },
+  {
+   "code": "8901058022445",
+   "product_name": "KitKat Minis",
+   "_score": null
+  },
+  {
+   "code": "0196633860927",
+   "product_name": "Organic Peanut Butter",
+   "_score": null
+  },
+  {
+   "code": "8410109050523",
+   "product_name": "Chocolates 70% Cacao Dark Chocolate with Orange",
+   "_score": null
+  },
+  {
+   "code": "0874492001544",
+   "product_name": "pure dark 85% dark chocolate",
+   "_score": null
+  },
+  {
+   "code": "00488754",
+   "product_name": "77% Cacao Dark Chocolate Bar",
+   "_score": null
+  },
+  {
+   "code": "0857851005018",
+   "product_name": "Seed + Oat Bar",
+   "_score": null
+  },
+  {
+   "code": "7622201384661",
+   "product_name": "Heros",
+   "_score": null
+  },
+  {
+   "code": "3103224008597",
+   "product_name": "Chamallows Choco",
+   "_score": null
+  },
+  {
+   "code": "0691535521018",
+   "product_name": "Dark Chocolate Chocolate Chip",
+   "_score": null
+  },
+  {
+   "code": "05096180",
+   "product_name": "peanut m&m\u2019s",
+   "_score": null
+  },
+  {
+   "code": "7622210098917",
+   "product_name": "Dark Chocolate",
+   "_score": null
+  },
+  {
+   "code": "4021700905200",
+   "product_name": "nippon MINIS KLEINE PUFREISHAPPEN MIT SCHOKOLADE",
+   "_score": null
+  },
+  {
+   "code": "0716270001882",
+   "product_name": "Extreme Dark Chocolate 88%",
+   "_score": null
+  },
+  {
+   "code": "0850043074397",
+   "product_name": "Dark Chocolate baking chips",
+   "_score": null
+  },
+  {
+   "code": "5060685660413",
+   "product_name": "Raspberry & Red Fruit Chocolate",
+   "_score": null
+  },
+  {
+   "code": "4061462887710",
+   "product_name": "Dark Chocolate Blueberry A\u00e7a\u00ed Superberry Flavored Centers",
+   "_score": null
+  },
+  {
+   "code": "0898575001153",
+   "product_name": "Salted Caramel",
+   "_score": null
+  },
+  {
+   "code": "0691535529014",
+   "product_name": "Dark Chocolate Pretzel",
+   "_score": null
+  },
+  {
+   "code": "0855188003974",
+   "product_name": "Mini Dark Chocolate Peanut Butter Cups",
+   "_score": null
+  },
+  {
+   "code": "0078742219233",
+   "product_name": "Dark chocolate thins with almonds & sea salt",
+   "_score": null
+  },
+  {
+   "code": "0857484006307",
+   "product_name": "dark chocolate almond butter cups",
+   "_score": null
+  },
+  {
+   "code": "3800020491508",
+   "product_name": "Salted Caramel",
+   "_score": null
+  },
+  {
+   "code": "8690632712123",
+   "product_name": "",
+   "_score": null
+  },
+  {
+   "code": "00659246",
+   "product_name": "Chocolate date bar",
+   "_score": null
+  },
+  {
+   "code": "00795142",
+   "product_name": "Dark Chocolate Thins with Roasted Cocoa Nibs & Sea Salt",
+   "_score": null
+  },
+  {
+   "code": "00204675",
+   "product_name": "Pound Plus Bittersweet Chocolate with Almonds",
+   "_score": null
+  },
+  {
+   "code": "0096619129133",
+   "product_name": "Dark Chocolate Covered Mangoes",
+   "_score": null
+  },
+  {
+   "code": "0898575001696",
+   "product_name": "Organic Pure Dark Chocolate Bar 92% Cocoa",
+   "_score": null
+  },
+  {
+   "code": "0850043074304",
+   "product_name": "CREAMY COCONUT DARK CHOCOLATE BITES",
+   "_score": null
+  },
+  {
+   "code": "0716270001554",
+   "product_name": "Almonds & Sea Salt in Dark Chocolate",
+   "_score": null
+  },
+  {
+   "code": "0898575001337",
+   "product_name": "PURE DARK 70% COCOA",
+   "_score": null
+  },
+  {
+   "code": "0602652199776",
+   "product_name": "DARK CHOCOLATE ALMOND COCONUT WITH ALMONDS & COCONUT",
+   "_score": null
+  },
+  {
+   "code": "0850043074298",
+   "product_name": "Hazelnut Butter Dark Chocolate Bites",
+   "_score": null
+  },
+  {
+   "code": "00786843",
+   "product_name": "70% Peruvian Cacao Dark Chocolate Bar",
+   "_score": null
+  },
+  {
+   "code": "5034660519706",
+   "product_name": "Chocolate Cream Bar",
+   "_score": null
+  },
+  {
+   "code": "10417980",
+   "product_name": "Double Crisp",
+   "_score": null
+  },
+  {
+   "code": "0747599618284",
+   "product_name": "Cacao unsweetened chocolate premium baking bar",
+   "_score": null
+  },
+  {
+   "code": "0645781719293",
+   "product_name": "Jeremy's Chocolate",
+   "_score": null
+  },
+  {
+   "code": "7622201730376",
+   "product_name": "Liquorice AllSorts 350g",
+   "_score": null
+  },
+  {
+   "code": "0041260017223",
+   "product_name": "Dark Chocolate Mint",
+   "_score": null
+  },
+  {
+   "code": "4061461195939",
+   "product_name": "Cashew Clusters",
+   "_score": null
+  },
+  {
+   "code": "0851562008641",
+   "product_name": "Milk Chocolate Peanut Butter Cups",
+   "_score": null
+  },
+  {
+   "code": "0856072004459",
+   "product_name": "Cacao Crunch Organic Dark Chocolate",
+   "_score": null
+  },
+  {
+   "code": "4770179182666",
+   "product_name": "Cognac truffles",
+   "_score": null
+  },
+  {
+   "code": "00907255",
+   "product_name": "Dark Chocolate Bar with Almonds",
+   "_score": null
+  },
+  {
+   "code": "0854835004005",
+   "product_name": "Cacao-Nectar Bar",
+   "_score": null
+  },
+  {
+   "code": "0874492000790",
+   "product_name": "Pure Dark, 70% Dark Chocolate",
+   "_score": null
+  },
+  {
+   "code": "0041260017247",
+   "product_name": "No sugar added dark chocolate 70% Cacao",
+   "_score": null
+  },
+  {
+   "code": "00797146",
+   "product_name": "Single Origin Organic Dark Chocolate with Vanilla Bean",
+   "_score": null
+  },
+  {
+   "code": "0071818024809",
+   "product_name": "Extra Dark Chocolate",
+   "_score": null
+  },
+  {
+   "code": "0078742249735",
+   "product_name": "Cocoa premium swiss super dark chocolate bar",
+   "_score": null
+  },
+  {
+   "code": "0850180006206",
+   "product_name": "Vanilla Crunch Dark Chocolate",
+   "_score": null
+  },
+  {
+   "code": "0716270001707",
+   "product_name": "Chocolove Strong Dark Chocolate 70% Cocoa",
+   "_score": null
+  },
+  {
+   "code": "0856072004466",
+   "product_name": "Toffee Almond & Sea Salt Organic Dark Chocolate",
+   "_score": null
+  },
+  {
+   "code": "0884983000574",
+   "product_name": "Semi-Sweet Chocolate No Sugar Added Baking Chips",
+   "_score": null
+  },
+  {
+   "code": "0021908122847",
+   "product_name": "lemon bar",
+   "_score": null
+  },
+  {
+   "code": "0072470005281",
+   "product_name": "Assorted Minis",
+   "_score": null
+  },
+  {
+   "code": "0857484006710",
+   "product_name": "dark chocolate coconut minis",
+   "_score": null
+  },
+  {
+   "code": "0716270001714",
+   "product_name": "Almonds & Sea Salt in Strong Dark Chocolate",
+   "_score": null
+  },
+  {
+   "code": "4779021231156",
+   "product_name": "Exclusive",
+   "_score": null
+  },
+  {
+   "code": "4779021230913",
+   "product_name": "Exclusive selection chocolate, extra dark",
+   "_score": null
+  },
+  {
+   "code": "0743504999820",
+   "product_name": "Chocolate truffle",
+   "_score": null
+  },
+  {
+   "code": "0853522000726",
+   "product_name": "Dark Chocolate Bars",
+   "_score": null
+  },
+  {
+   "code": "0745998990215",
+   "product_name": "Organic Dark Chocolate",
+   "_score": null
+  },
+  {
+   "code": "0041570110720",
+   "product_name": "Oven Roasted Dk chocolate Dusted Almonds dark chocolate flavored",
+   "_score": null
+  },
+  {
+   "code": "0037014242379",
+   "product_name": "Dark Chocolate (Chimpanzee)",
+   "_score": null
+  },
+  {
+   "code": "8000300440881",
+   "product_name": "KitKat Official Chocolate Bar",
+   "_score": null
+  },
+  {
+   "code": "0813047020203",
+   "product_name": "CHOC CHIP MUFFIN",
+   "_score": null
+  },
+  {
+   "code": "0010700062253",
+   "product_name": "Heath Mini",
+   "_score": null
+  },
+  {
+   "code": "0021130016631",
+   "product_name": "85% Cacao Dark Chocolate",
+   "_score": null
+  },
+  {
+   "code": "0817670011089",
+   "product_name": "Dark Super Blackout Organic Chocolate",
+   "_score": null
+  },
+  {
+   "code": "0041260384523",
+   "product_name": "85% cacao dark chocolate swiss bar",
+   "_score": null
+  },
+  {
+   "code": "0034000944545",
+   "product_name": "PLANT BASED oat chocolate confection & peanut butter",
+   "_score": null
+  },
+  {
+   "code": "0858135003751",
+   "product_name": "dark chocolate covered almonds",
+   "_score": null
+  },
+  {
+   "code": "0852749004661",
+   "product_name": "Divine 85% Exquisitely Smooth Dark Chocolate",
+   "_score": null
+  },
+  {
+   "code": "8017596120137",
+   "product_name": "Cubetti di zenzero ricoperti di cioccolato fondente",
+   "_score": null
+  },
+  {
+   "code": "0691535520042",
+   "product_name": "Dark Chocolate Chip /  Chocolate Pretzel",
+   "_score": null
+  },
+  {
+   "code": "0859686004396",
+   "product_name": "Snacking Chocolate Dark Chocolate Almond With Sea Salt",
+   "_score": null
+  },
+  {
+   "code": "0817670010488",
+   "product_name": "SEA SALT Organic Dark Chocolate",
+   "_score": null
+  },
+  {
+   "code": "0855571005172",
+   "product_name": "Chocolate peanut butter cup",
+   "_score": null
+  },
+  {
+   "code": "0050428073780",
+   "product_name": "Dark chocolate, fruit and nut",
+   "_score": null
+  },
+  {
+   "code": "0708656001470",
+   "product_name": "Dark chocolate 85%",
+   "_score": null
+  },
+  {
+   "code": "0850180006756",
+   "product_name": "DARK CHOCOLATE GEMS",
+   "_score": null
+  }
+ ]
+}

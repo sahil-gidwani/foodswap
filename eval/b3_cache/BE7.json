@@ -1,0 +1,504 @@
+{
+ "query": "categories:\"en:beverages\" AND countries:\"en:united-states\"",
+ "fetched": "2026-12-01",
+ "hits": [
+  {
+   "code": "3274080005003",
+   "product_name": "isabelle",
+   "_score": null
+  },
+  {
+   "code": "6111035000430",
+   "product_name": "sidi ali",
+   "_score": null
+  },
+  {
+   "code": "6111035000058",
+   "product_name": "Eau min\u00e9rale naturelle",
+   "_score": null
+  },
+  {
+   "code": "5449000214799",
+   "product_name": "Coca-Cola sans sucres",
+   "_score": null
+  },
+  {
+   "code": "6111035002175",
+   "product_name": "Eau min\u00e9rale naturelle",
+   "_score": null
+  },
+  {
+   "code": "5449000000996",
+   "product_name": "Coca-Cola Original",
+   "_score": null
+  },
+  {
+   "code": "5449000054227",
+   "product_name": "Coca-Cola Original Taste",
+   "_score": null
+  },
+  {
+   "code": "6111252421568",
+   "product_name": "\u0627\u0643\u0648\u0627\u0641\u064a\u0646\u0627",
+   "_score": null
+  },
+  {
+   "code": "6111035502828",
+   "product_name": "Eau min\u00e9rale naturelle",
+   "_score": null
+  },
+  {
+   "code": "6111035003035",
+   "product_name": "Oulmes natural carbonated water",
+   "_score": null
+  },
+  {
+   "code": "42104964",
+   "product_name": "Ciel",
+   "_score": null
+  },
+  {
+   "code": "6111035000027",
+   "product_name": "Eau min\u00e9rale naturelle",
+   "_score": null
+  },
+  {
+   "code": "6111252421582",
+   "product_name": "\u0627\u0643\u0648\u0627\u0641\u064a\u0646\u0627",
+   "_score": null
+  },
+  {
+   "code": "5449000147417",
+   "product_name": "Cappy PULPY",
+   "_score": null
+  },
+  {
+   "code": "5449000000439",
+   "product_name": "Coca Cola Original Taste 1.5L",
+   "_score": null
+  },
+  {
+   "code": "6111128000163",
+   "product_name": "Ain Saiss Eau Minerale Naturelle",
+   "_score": null
+  },
+  {
+   "code": "5449000061515",
+   "product_name": "Ciel",
+   "_score": null
+  },
+  {
+   "code": "6111128000088",
+   "product_name": "ain saiss 50cl",
+   "_score": null
+  },
+  {
+   "code": "6111035003004",
+   "product_name": "Oulmes Eau Gazeuse",
+   "_score": null
+  },
+  {
+   "code": "6111251420166",
+   "product_name": "Eau",
+   "_score": null
+  },
+  {
+   "code": "6111128000460",
+   "product_name": "",
+   "_score": null
+  },
+  {
+   "code": "6111035001673",
+   "product_name": "A\u00efn Atlas 50cl",
+   "_score": null
+  },
+  {
+   "code": "5449000036872",
+   "product_name": "Hawai Tropical",
+   "_score": null
+  },
+  {
+   "code": "6111035001635",
+   "product_name": "Ain Atlas",
+   "_score": null
+  },
+  {
+   "code": "6111018903161",
+   "product_name": "Nescaf\u00e9 Classic",
+   "_score": null
+  },
+  {
+   "code": "6111035003523",
+   "product_name": "",
+   "_score": null
+  },
+  {
+   "code": "0078742040370",
+   "product_name": "Purified Drinking Water",
+   "_score": null
+  },
+  {
+   "code": "6111242100930",
+   "product_name": "\u0631\u0627\u064a\u0628\u064a \u062c\u0648\u062f\u0629",
+   "_score": null
+  },
+  {
+   "code": "0898999000503",
+   "product_name": "Coconut Water",
+   "_score": null
+  },
+  {
+   "code": "5449000206770",
+   "product_name": "Eau de table",
+   "_score": null
+  },
+  {
+   "code": "0898999000022",
+   "product_name": "Coconut Water",
+   "_score": null
+  },
+  {
+   "code": "90162602",
+   "product_name": "Red Bull Energy Drink",
+   "_score": null
+  },
+  {
+   "code": "0096619756803",
+   "product_name": "Purified Drinking Water",
+   "_score": null
+  },
+  {
+   "code": "7613035833272",
+   "product_name": "PERRIER eau min\u00e9rale naturelle gazeuse 1L",
+   "_score": null
+  },
+  {
+   "code": "42105220",
+   "product_name": "Coca Cola",
+   "_score": null
+  },
+  {
+   "code": "06827465",
+   "product_name": "Pure Life",
+   "_score": null
+  },
+  {
+   "code": "6111271800054",
+   "product_name": "\u0627\u0644\u0639\u064a\u0646",
+   "_score": null
+  },
+  {
+   "code": "6111252422008",
+   "product_name": "AQUAFINA",
+   "_score": null
+  },
+  {
+   "code": "6111035001383",
+   "product_name": "Eau minerale",
+   "_score": null
+  },
+  {
+   "code": "5449000132277",
+   "product_name": "fanta tops lemon 1.5l",
+   "_score": null
+  },
+  {
+   "code": "0078742051451",
+   "product_name": "PURIFIED WATER",
+   "_score": null
+  },
+  {
+   "code": "8002270416972",
+   "product_name": "SAN PELLEGRINO CIAO boisson gazeuse aromatis\u00e9e P\u00eache 33cl",
+   "_score": null
+  },
+  {
+   "code": "04963406",
+   "product_name": "Coke Original Taste",
+   "_score": null
+  },
+  {
+   "code": "0898999010007",
+   "product_name": "Coconut Water",
+   "_score": null
+  },
+  {
+   "code": "6111128000026",
+   "product_name": "Sidi Harazem",
+   "_score": null
+  },
+  {
+   "code": "0049000042566",
+   "product_name": "Coca-Cola Zero Sugar",
+   "_score": null
+  },
+  {
+   "code": "6111101001361",
+   "product_name": "Asta",
+   "_score": null
+  },
+  {
+   "code": "0811620021951",
+   "product_name": "Core Power High Protein Milk Shake Chocolate",
+   "_score": null
+  },
+  {
+   "code": "6111243860376",
+   "product_name": "Ice Passion",
+   "_score": null
+  },
+  {
+   "code": "7501059285118",
+   "product_name": "COFFEE MATE AVELLANA",
+   "_score": null
+  },
+  {
+   "code": "0070847012474",
+   "product_name": "Zero Ultra",
+   "_score": null
+  },
+  {
+   "code": "04965802",
+   "product_name": "Diet Coke",
+   "_score": null
+  },
+  {
+   "code": "4067796194807",
+   "product_name": "Hafer Drink Natur",
+   "_score": null
+  },
+  {
+   "code": "4270000981708",
+   "product_name": "Energie 1 Protein Shake",
+   "_score": null
+  },
+  {
+   "code": "4305615541693",
+   "product_name": "Mamas Babydream Stillsaft",
+   "_score": null
+  },
+  {
+   "code": "0898999011288",
+   "product_name": "Coconut Water",
+   "_score": null
+  },
+  {
+   "code": "0017077102322",
+   "product_name": "Kefir",
+   "_score": null
+  },
+  {
+   "code": "0857273008666",
+   "product_name": "Collagen Peptides",
+   "_score": null
+  },
+  {
+   "code": "0082657500638",
+   "product_name": "100% Natural Spring  Water",
+   "_score": null
+  },
+  {
+   "code": "4061459332896",
+   "product_name": "Almond No Sugars",
+   "_score": null
+  },
+  {
+   "code": "7394376620157",
+   "product_name": "Barista edition oat drink",
+   "_score": null
+  },
+  {
+   "code": "4099200414102",
+   "product_name": "Bio smoothie",
+   "_score": null
+  },
+  {
+   "code": "0083046000135",
+   "product_name": "100% Natural Spring Water",
+   "_score": null
+  },
+  {
+   "code": "6111243592093",
+   "product_name": "Max Pro 36g",
+   "_score": null
+  },
+  {
+   "code": "0818290017734",
+   "product_name": "Mixed Berry Vanilla Protein Shake",
+   "_score": null
+  },
+  {
+   "code": "8850389100684",
+   "product_name": "Mogu lychee",
+   "_score": null
+  },
+  {
+   "code": "8851613101378",
+   "product_name": "Coconut Milk",
+   "_score": null
+  },
+  {
+   "code": "0049000027624",
+   "product_name": "Purified Water",
+   "_score": null
+  },
+  {
+   "code": "01210806",
+   "product_name": "Purified Drinking Water",
+   "_score": null
+  },
+  {
+   "code": "0073430005044",
+   "product_name": "Zephyrhills",
+   "_score": null
+  },
+  {
+   "code": "0022592007014",
+   "product_name": "Bottled Spring Water",
+   "_score": null
+  },
+  {
+   "code": "0075720481279",
+   "product_name": "Light Mayonnaise",
+   "_score": null
+  },
+  {
+   "code": "0075720000814",
+   "product_name": "poland spring",
+   "_score": null
+  },
+  {
+   "code": "0025293600232",
+   "product_name": "Organic Unsweetened Soymilk",
+   "_score": null
+  },
+  {
+   "code": "0811620020169",
+   "product_name": "Whole ultra-filtered milk",
+   "_score": null
+  },
+  {
+   "code": "0748927059113",
+   "product_name": "Gold Standard 100% Whey Extreme Milk Chocolate",
+   "_score": null
+  },
+  {
+   "code": "07831504",
+   "product_name": "Dr Pepper",
+   "_score": null
+  },
+  {
+   "code": "0856312002795",
+   "product_name": "Chocolate Reduced Fat Ultra-filtered Milk",
+   "_score": null
+  },
+  {
+   "code": "0818290017710",
+   "product_name": "Strawberries & Cream",
+   "_score": null
+  },
+  {
+   "code": "0075140005024",
+   "product_name": "Alpine Spring Water",
+   "_score": null
+  },
+  {
+   "code": "0813636023356",
+   "product_name": "Organic Almondmilk Unsweetened",
+   "_score": null
+  },
+  {
+   "code": "0811130033727",
+   "product_name": "nufri chocolate milk shake",
+   "_score": null
+  },
+  {
+   "code": "0036632042842",
+   "product_name": "Oikos Pro Strawberry Banana Cultured Dairy Drink",
+   "_score": null
+  },
+  {
+   "code": "6194001800722",
+   "product_name": "Eau min\u00e9rale naturelle",
+   "_score": null
+  },
+  {
+   "code": "8850389111352",
+   "_score": null
+  },
+  {
+   "code": "0096619053988",
+   "product_name": "organic coconut water",
+   "_score": null
+  },
+  {
+   "code": "04913207",
+   "product_name": "Soda Lemon-lime",
+   "_score": null
+  },
+  {
+   "code": "0041570056707",
+   "product_name": "Almondmilk",
+   "_score": null
+  },
+  {
+   "code": "5060770730281",
+   "product_name": "Kombucha Mixed berry",
+   "_score": null
+  },
+  {
+   "code": "0811620022194",
+   "product_name": "Fairlife protein drink",
+   "_score": null
+  },
+  {
+   "code": "0049000040869",
+   "product_name": "Coca-Cola Zero Sugar",
+   "_score": null
+  },
+  {
+   "code": "0889392000313",
+   "product_name": "SPARKLING ORANGE",
+   "_score": null
+  },
+  {
+   "code": "8901262200196",
+   "product_name": "Amul Masti Spiced Buttermilk 200ml",
+   "_score": null
+  },
+  {
+   "code": "5034660021445",
+   "product_name": "Bournville Cocoa",
+   "_score": null
+  },
+  {
+   "code": "8435257074016",
+   "_score": null
+  },
+  {
+   "code": "0016229001711",
+   "product_name": "Coconut Milk",
+   "_score": null
+  },
+  {
+   "code": "0028000708801",
+   "product_name": "CHOCOLATE Nesquik",
+   "_score": null
+  },
+  {
+   "code": "4067796002003",
+   "product_name": "Haferdrink Natur",
+   "_score": null
+  },
+  {
+   "code": "0611269991000",
+   "product_name": "Energy Drink",
+   "_score": null
+  },
+  {
+   "code": "0049000061017",
+   "product_name": "Coca-Cola Original Taste",
+   "_score": null
+  }
+ ]
+}
