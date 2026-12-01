@@ -1,0 +1,7 @@
+{
+  "items": 814,
+  "raw_agreement": 0.8304668304668305,
+  "weighted_kappa": 0.8050696424207868,
+  "to_adjudicate": 191,
+  "adjudicated_by": "an AI assistant (Claude, via Claude Code), not a person, checking each item's full ingredient record against the project's allergen rules (docs/07); only exclusion conflicts and 0-vs-2 marks"
+}

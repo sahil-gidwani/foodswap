@@ -221,6 +221,3 @@ __marimo__/
 
 # Downloaded and generated data
 /data/
-
-# Held-out evaluation scenarios and sheets stay private until the freeze
-/eval/private/
