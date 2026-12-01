@@ -537,9 +537,10 @@ def score(split):
             settled = int((adj_rows["final mark"].str.strip().isin(["0", "1", "2"])
                            | adj_rows["final exclusion"].str.strip().ne("")).sum())
         fallback = agreement["to_adjudicate"] - settled
+        by = agreement.get("adjudicated_by", "a person")
         out += [f"Graders: {agreement['items']} pooled items; raw agreement {agreement['raw_agreement']:.2f}, "
                 f"quadratic-weighted Cohen's kappa {agreement['weighted_kappa']:.2f} (before adjudication). "
-                f"The graders disagreed on {agreement['to_adjudicate']} items: {settled} were adjudicated by a person, "
+                f"The graders disagreed on {agreement['to_adjudicate']} items: {settled} were adjudicated by {by}, "
                 f"{fallback} used the fallback rule (the lower mark; a disagreeing exclusion status counts as "
                 "'cannot tell', so the item earns no gain).", ""]
     out += ["## Graded metrics (mean over scenarios, 95% bootstrap interval)", "",

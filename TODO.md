@@ -1,6 +1,6 @@
 # FoodSwap: what is left
 
-Measured against the [proposal](docs/proposal.pdf). Last updated 2026-11-30.
+Measured against the [proposal](docs/proposal.pdf). Last updated 2026-12-01.
 
 ## Done on `main`
 
@@ -13,7 +13,7 @@ Measured against the [proposal](docs/proposal.pdf). Last updated 2026-11-30.
 - [x] Step 6, MMR diversity and pack-size collapse (`foodswap/rank.py`)
 - [x] Step 7, template explanations and the "why were other products excluded" list (`foodswap/explain.py`, `foodswap/recommend.py`)
 - [x] Streamlit UI with a plain keyword search comparison (`app.py`)
-- [x] Tests: 183 offline tests, including a faithfulness check of every explanation number and a banned-wording check
+- [x] Tests: 189 offline tests, including a faithfulness check of every explanation number and a banned-wording check
 
 ## 1. Run it on real data (do first; nothing has run on real products yet)
 
@@ -31,7 +31,7 @@ Measured against the [proposal](docs/proposal.pdf). Last updated 2026-11-30.
 
 ## 3. Evaluation (proposal section 6)
 
-Order: `python -m foodswap.evaluate` with `scenarios` (done), `run dev` (done), `sheets dev` (done), then grade, then `kappa dev`, adjudicate, `tune`, freeze (git tag), `run heldout`, `sheets heldout`, grade, `kappa heldout`, `score heldout`. The held-out files are in `eval/private/` (git-ignored).
+All steps of `python -m foodswap.evaluate` have run: `scenarios`, `run`/`sheets`/`kappa` on dev, `tune`, freeze (tag `eval-main-v1`), then `run`/`sheets`/`kappa`/`score` on held out. Final results: [eval/results_heldout.md](eval/results_heldout.md). The held-out scenarios and sheets are in `eval/private/` (git-ignored).
 
 - [x] Write 32 scenarios, 8 per category (cereals, yogurts, snacks, beverages): 12 dev and 20 held out. Keep the held-out file private.
 - [x] Baselines as settings of the existing pipeline:
@@ -43,11 +43,16 @@ Order: `python -m foodswap.evaluate` with `scenarios` (done), `run dev` (done), 
 - [x] Negation test: excluded words kept vs removed from the query (`query_text(..., keep_negated=True)` exists)
 - [x] Pool the top 10 of every system, shuffle, hide which system returned what
 - [x] Labeling page or sheet: substitutability 0/1/2 plus exclusion status
-- [ ] **(people)** Two team members label independently; adjudicate; weighted Cohen's κ. Graders should not be the people who wrote the ranking or parsing code.
-- [ ] Tune α, β, γ (code ready: `evaluate tune`; needs dev labels) (now 0.4 / 0.3 / 0.3) and MMR λ (now 0.7) on dev only, then freeze with a git tag
-- [ ] Metrics on held out (code ready: `evaluate score heldout`; needs held-out labels): Precision@5, nDCG@5, hard-constraint violations, scenarios with 5 eligible results, diversity, latency
-- [ ] Ablations with paired differences (runs exist; scored with the held-out labels): no semantic search, no nutrition ranking, no MMR
-- [x] No improvement claimed unless the confidence interval excludes zero
+- [x] Two graders label independently, blind to the systems: Claude Opus 5.5 and Claude Sonnet 5.5 (`foodswap/llm_grade.py`), not team members (a deviation to state in the report). Weighted κ 0.88 on dev, 0.81 on held out
+- [x] Adjudicate the held-out disagreements: the 59 that matter (56 exclusion conflicts, 3 marks at 0 vs 2) were settled by an AI assistant (Claude Code), not a person, from each product's full ingredient record and the rules in docs/07; the other 132 (marks one apart) keep the lower mark. Dev disagreements (63) all used the fallback rule. State both in the report
+- [x] Tune α, β, γ and MMR λ on dev only, then freeze with a git tag: chosen 0.2 / 0.2 / 0.6, λ 0.5 (from 0.4 / 0.3 / 0.3, λ 0.7) by the rule in D-028; tagged `eval-main-v1`
+- [x] Metrics on held out: Precision@5, nDCG@5, hard-constraint violations, scenarios with 5 eligible results, diversity, latency
+- [x] Ablations with paired differences: no semantic search, no nutrition ranking, no MMR
+- [x] No improvement claimed unless the confidence interval excludes zero and the Holm-corrected p is below 0.05
+
+### Held-out results in one line
+
+FoodSwap (P2) puts 0 products with an excluded allergen in its top 5 by its own check (plain keyword search: 42, Open Food Facts' search: 29), though graders found 1 it missed (an ingredient typo, "maly syrup", for a no-gluten request). It improves the requested nutrient in 54% of results (32% and 27%). Its substitute quality, nDCG@5 0.552, ties the filtered baselines (B2 0.564, P1 0.553) and trends above plain keyword search (0.377) and Open Food Facts' search (0.435); no difference is significant after Holm correction at 20 scenarios.
 
 ## 4. Deliverables
 
@@ -55,6 +60,11 @@ Order: `python -m foodswap.evaluate` with `scenarios` (done), `run dev` (done), 
 - [ ] 3–4 minute demo: baseline vs FoodSwap rankings, excluded and unverifiable products, held-out metrics
 - [ ] Slides and at least one rehearsal; a recorded backup in case the live demo fails
 - [ ] README quick start checked on a clean clone
+
+## Found during the evaluation (future work)
+
+- [ ] Allergen word matching misses misspellings ("maly syrup" for malt syrup passed a no-gluten check); fuzzy matching would catch it
+- [ ] The grading sheets cut ingredients at 300 characters, so graders answered "cannot tell" too often; show the full list next time
 
 ## Nice to have
 
