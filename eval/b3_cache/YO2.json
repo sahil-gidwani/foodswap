@@ -1,0 +1,506 @@
+{
+ "query": "categories:\"en:vanilla-yogurt\" AND countries:\"en:united-states\"",
+ "fetched": "2026-11-30",
+ "hits": [
+  {
+   "code": "0036632019448",
+   "product_name": "Oikos Triple Zero Blended Greek Yogurt Vanilla",
+   "_score": null
+  },
+  {
+   "code": "0894700010144",
+   "product_name": "Greek Yogurt Vanilla",
+   "_score": null
+  },
+  {
+   "code": "0818290015150",
+   "product_name": "Greek Strained Yogurt with Vanilla flavour",
+   "_score": null
+  },
+  {
+   "code": "0036632008343",
+   "product_name": "Vanilla Flavored Greek Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0036632032737",
+   "product_name": "Light & Fit Flavored Greek Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0078742019055",
+   "product_name": "Greek Vanilla",
+   "_score": null
+  },
+  {
+   "code": "0818290010476",
+   "product_name": "Greek Yogurt Vanilla",
+   "_score": null
+  },
+  {
+   "code": "4099100247923",
+   "product_name": "Vanilla Greek Lowfat Yogurt",
+   "_score": null
+  },
+  {
+   "code": "5201054058114",
+   "product_name": "Yogurt colato alla vaniglia",
+   "_score": null
+  },
+  {
+   "code": "0818290012791",
+   "product_name": "Greek Yogurt Vanilla",
+   "_score": null
+  },
+  {
+   "code": "0041415537644",
+   "product_name": "Greek Nonfat Yogurt Vanilla Flavored",
+   "_score": null
+  },
+  {
+   "code": "0070470222196",
+   "product_name": "Protein Vanilla Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0818290011473",
+   "product_name": "Less Sugar Madagascar Vanilla & Cinnamon Greek Yogurt",
+   "_score": null
+  },
+  {
+   "code": "4099100060676",
+   "product_name": "Super Zero Blended Nonfat Greek Yogurt Vanilla",
+   "_score": null
+  },
+  {
+   "code": "0036632032492",
+   "product_name": "GREEK vanilla",
+   "_score": null
+  },
+  {
+   "code": "0052159702939",
+   "product_name": "Organic Greek Vanilla Bean Whole Milk Yogurt",
+   "_score": null
+  },
+  {
+   "code": "00930819",
+   "product_name": "Greek Nonfat Yogurt Vanilla Flavored",
+   "_score": null
+  },
+  {
+   "code": "0046675000792",
+   "product_name": "YoCrunch milk chocolate m&m's vanilla",
+   "_score": null
+  },
+  {
+   "code": "4099100073294",
+   "product_name": "GREEK VANILLA BEAN FLAVORED WITH OTHER NATURAL FLAVORS GRADE A WHOLE MILK YOGURT",
+   "_score": null
+  },
+  {
+   "code": "0036632037640",
+   "product_name": "Greek toasted coconut vanilla",
+   "_score": null
+  },
+  {
+   "code": "0099482472085",
+   "product_name": "Whole Milk Yogurt Vanilla",
+   "_score": null
+  },
+  {
+   "code": "4056489383970",
+   "product_name": "Fiat free vanilla yogurt",
+   "_score": null
+  },
+  {
+   "code": "36300416",
+   "product_name": "Activia Greek Vanilla",
+   "_score": null
+  },
+  {
+   "code": "0011110144188",
+   "product_name": "Carbmaster Low-fat Vanilla Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0036632027276",
+   "product_name": "Timeless toasted coconut vanilla greek yogurt blended, timeless toasted coconut vanilla",
+   "_score": null
+  },
+  {
+   "code": "0795709085129",
+   "product_name": "AUSSIE GREEK STYLE WHOLE MILK YOGURT VANILLA BEAN",
+   "_score": null
+  },
+  {
+   "code": "0036632029201",
+   "product_name": "Greek nonfat yogurt",
+   "_score": null
+  },
+  {
+   "code": "0036632037336",
+   "product_name": "Greek vanilla",
+   "_score": null
+  },
+  {
+   "code": "00566926",
+   "product_name": "Greek Yogurt Vanilla Bean",
+   "_score": null
+  },
+  {
+   "code": "0036632038456",
+   "product_name": "Nonfat yogurt & toppings",
+   "_score": null
+  },
+  {
+   "code": "0036632037374",
+   "product_name": "Greek nonfat yogurt",
+   "_score": null
+  },
+  {
+   "code": "0760236116035",
+   "product_name": "Greek Non-Fat Yogurt Vanilla Blended",
+   "_score": null
+  },
+  {
+   "code": "0894700010458",
+   "product_name": "Chobani, greek low-fat yogurt, vanilla chocolate chunk blended",
+   "_score": null
+  },
+  {
+   "code": "0886926497779",
+   "product_name": "Greek Non-Fat Yogurt Vanilla",
+   "_score": null
+  },
+  {
+   "code": "0046675031734",
+   "product_name": "Yopa! Light Plus, Greek Nonfat Yogurt, Vanilla",
+   "_score": null
+  },
+  {
+   "code": "0072830440059",
+   "product_name": "Old-fashioned vanilla farmstyle greek blended lowfat yogurt",
+   "_score": null
+  },
+  {
+   "code": "0072830444187",
+   "product_name": "Greek Yogurt Vanilla",
+   "_score": null
+  },
+  {
+   "code": "0070470433295",
+   "product_name": "Yoplait Greek 100 Protein Vanilla Fat Free Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0818290013194",
+   "product_name": "Chobani, simply 100, greek non-fat yogurt, vanilla blended",
+   "_score": null
+  },
+  {
+   "code": "0052159701130",
+   "product_name": "Greek nonfat yogurt",
+   "_score": null
+  },
+  {
+   "code": "0036632038241",
+   "product_name": "Nonfat Greek Crunch Yogurt & Toppings, Peanut",
+   "_score": null
+  },
+  {
+   "code": "0051933286702",
+   "product_name": "Low fat yogurt vanilla",
+   "_score": null
+  },
+  {
+   "code": "0041190463435",
+   "product_name": "Greek nonfat yogurt, vanilla, vanilla",
+   "_score": null
+  },
+  {
+   "code": "0083322100870",
+   "product_name": "Alpina, cafe selection, nonfat greek yogurt, vanilla latte",
+   "_score": null
+  },
+  {
+   "code": "0852512006014",
+   "product_name": "Organic Greek Yogurt, Vanilla + Cinnamon",
+   "_score": null
+  },
+  {
+   "code": "0021130076079",
+   "product_name": "Greek vanilla nonfat yogurt",
+   "_score": null
+  },
+  {
+   "code": "0011110456014",
+   "product_name": "Kroger, greek nonfat yogurt, vanilla",
+   "_score": null
+  },
+  {
+   "code": "0011110503770",
+   "product_name": "Greek Nonfat Yogurt With Vit A&D, Vanilla",
+   "_score": null
+  },
+  {
+   "code": "0818290013163",
+   "product_name": "Chobani, simply 100, non-fat greek yogurt, vanilla",
+   "_score": null
+  },
+  {
+   "code": "0797734166941",
+   "product_name": "Atlantafresh, Non-Fat Greek Yogurt, Vanilla",
+   "_score": null
+  },
+  {
+   "code": "0046675031727",
+   "product_name": "Light Greek Non Fat Yogurt, Vanilla",
+   "_score": null
+  },
+  {
+   "code": "0855088005177",
+   "product_name": "Vanilla bean whole milk greek yogurt, vanilla",
+   "_score": null
+  },
+  {
+   "code": "0857003002001",
+   "product_name": "Maia, non-fat greek yogurt, vanilla bean",
+   "_score": null
+  },
+  {
+   "code": "0042187011530",
+   "product_name": "Low-fat Yogurt - Vanilla",
+   "_score": null
+  },
+  {
+   "code": "0078355700005",
+   "product_name": "The greek gods, nonfat greek yogurt with chia seeds, vanilla",
+   "_score": null
+  },
+  {
+   "code": "0011110028181",
+   "product_name": "Blended Nonfat Greek Yogurt - Vanilla",
+   "_score": null
+  },
+  {
+   "code": "0011225122255",
+   "product_name": "Vanilla blended greek nonfat yogurt, vanilla",
+   "_score": null
+  },
+  {
+   "code": "0011110835161",
+   "product_name": "Nonfat greek yogurt",
+   "_score": null
+  },
+  {
+   "code": "0011150505871",
+   "product_name": "Roundy's, greek nonfat yogurt, vanilla",
+   "_score": null
+  },
+  {
+   "code": "0725439958301",
+   "product_name": "Taste of inspirations, greek nonfat yogurt, vanilla",
+   "_score": null
+  },
+  {
+   "code": "0795709080155",
+   "product_name": "Organic vanilla bean aussie greek whole milk yogurt, vanilla bean",
+   "_score": null
+  },
+  {
+   "code": "0725439957441",
+   "product_name": "Greek frozen yogurt",
+   "_score": null
+  },
+  {
+   "code": "0072036986894",
+   "product_name": "Harris teeter, greek nonfat yogurt, vanilla",
+   "_score": null
+  },
+  {
+   "code": "0083322014610",
+   "product_name": "Alpina, greek nonfat yogurt, vanilla bean",
+   "_score": null
+  },
+  {
+   "code": "0041190462339",
+   "product_name": "Shoprite, greek nonfat yogurt, vanilla",
+   "_score": null
+  },
+  {
+   "code": "0742761975820",
+   "product_name": "Vanilla Whole Milk Cream Top Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0041497093052",
+   "product_name": "Weis quality, 0% fat greek nonfat yogurt, vanilla",
+   "_score": null
+  },
+  {
+   "code": "0036632038135",
+   "product_name": "Greek chocolate on top yogurt",
+   "_score": null
+  },
+  {
+   "code": "0036632008701",
+   "product_name": "Dannon, oikos, greek yogurt, vanilla",
+   "_score": null
+  },
+  {
+   "code": "0041190464517",
+   "product_name": "Shoprite, greek nonfat yogurt, vanilla",
+   "_score": null
+  },
+  {
+   "code": "0011150506090",
+   "product_name": "Traditional Greek Nonfat Yogurt, Vanilla",
+   "_score": null
+  },
+  {
+   "code": "5171953485499",
+   "product_name": "Aussie Greek",
+   "_score": null
+  },
+  {
+   "code": "03026209",
+   "product_name": "Greek lowfat yogurt",
+   "_score": null
+  },
+  {
+   "code": "0638102629869",
+   "product_name": "Zoneperfect, Nutrition Bars, Greek Yogurt Vanilla Berry",
+   "_score": null
+  },
+  {
+   "code": "0797734166958",
+   "product_name": "Greek Yogurt, Vanilla",
+   "_score": null
+  },
+  {
+   "code": "0782796028030",
+   "product_name": "Vanilla Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0797734166910",
+   "product_name": "Non-Fat Greek Yogurt, Vanilla & Caramel",
+   "_score": null
+  },
+  {
+   "code": "0758543405003",
+   "product_name": "Voskos, greek non fat yogurt, vanilla bean",
+   "_score": null
+  },
+  {
+   "code": "0046675031253",
+   "product_name": "Greek nonfat yogurt with dove dark chocolate pieces",
+   "_score": null
+  },
+  {
+   "code": "0078355541059",
+   "product_name": "Greek yogurt",
+   "_score": null
+  },
+  {
+   "code": "0083322015341",
+   "product_name": "Greek Nonfat Yogurt, Vanilla Bean",
+   "_score": null
+  },
+  {
+   "code": "0036632038418",
+   "product_name": "Nonfat yogurt & toppings, vanilla with cookie pieces & dark chocolate",
+   "_score": null
+  },
+  {
+   "code": "12129188",
+   "product_name": "Greek Vanilla Flavored Nonfat Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0041190462742",
+   "product_name": "Shoprite, greek nonfat yogurt, vanilla",
+   "_score": null
+  },
+  {
+   "code": "0015400173063",
+   "product_name": "Western family, greek non fat yogurt, vanilla",
+   "_score": null
+  },
+  {
+   "code": "0072830410076",
+   "product_name": "Tillamook, greek strained yogurt, old-fashioned vanilla with crunchy coconut granola",
+   "_score": null
+  },
+  {
+   "code": "0725439980036",
+   "product_name": "Nonfat greek yogurt",
+   "_score": null
+  },
+  {
+   "code": "0848737003846",
+   "product_name": "Originals Cranberry Coconut Quinoa & Vanilla Greek Yogurt Parfait",
+   "_score": null
+  },
+  {
+   "code": "0852392840180",
+   "product_name": "Market pantry, nonfat greek yogurt, light, vanilla",
+   "_score": null
+  },
+  {
+   "code": "0855919003358",
+   "product_name": "South beach diet, protein fit with greek yogurt coating, vanilla caramel, vanilla caramel",
+   "_score": null
+  },
+  {
+   "code": "0099482454968",
+   "product_name": "Organic nonfat greek yogurt",
+   "_score": null
+  },
+  {
+   "code": "0708820489479",
+   "product_name": "100 calories greek strained nonfat yogurt",
+   "_score": null
+  },
+  {
+   "code": "0689544082118",
+   "product_name": "Greek nonfat strained yogurt",
+   "_score": null
+  },
+  {
+   "code": "0742906125080",
+   "product_name": "Greek strained yogurt",
+   "_score": null
+  },
+  {
+   "code": "0052159532017",
+   "product_name": "Nonfat greek yogurt",
+   "_score": null
+  },
+  {
+   "code": "0085239455104",
+   "product_name": "Greek Yogurt, Vanilla",
+   "_score": null
+  },
+  {
+   "code": "0077661143254",
+   "product_name": "Litehouse, opadipity, greek yogurt dip, vanilla almond",
+   "_score": null
+  },
+  {
+   "code": "0078355541004",
+   "product_name": "The greek gods, probiotic greek yogurt, honey, vanilla, cinnamon and orange",
+   "_score": null
+  },
+  {
+   "code": "0036632018601",
+   "product_name": "Timeless toasted coconut not-so-traditional blended greek yogurt",
+   "_score": null
+  },
+  {
+   "code": "0036632027825",
+   "product_name": "Very vanilla fabulously fat free greek nonfat yogurt",
+   "_score": null
+  }
+ ]
+}

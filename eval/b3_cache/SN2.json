@@ -1,0 +1,341 @@
+{
+ "query": "categories:\"en:fruits-cereal-bars\" AND countries:\"en:united-states\"",
+ "fetched": "2026-11-30",
+ "hits": [
+  {
+   "code": "0038000356216",
+   "product_name": "Soft Baked Breakfast Bars",
+   "_score": null
+  },
+  {
+   "code": "0016000439801",
+   "product_name": "Fruit & Nut Trail Mix Chewy Granola Bars",
+   "_score": null
+  },
+  {
+   "code": "0038000357008",
+   "product_name": "Kellog's Nutrigrain Blueberry",
+   "_score": null
+  },
+  {
+   "code": "0038000356001",
+   "product_name": "Soft Baked Breakfast Bars Apple Cinnamon",
+   "_score": null
+  },
+  {
+   "code": "0851100003169",
+   "product_name": "Junkless 100% Real Strawberries Chewy Granola Bars",
+   "_score": null
+  },
+  {
+   "code": "0038000359002",
+   "product_name": "Nutri Grain Strawberry",
+   "_score": null
+  },
+  {
+   "code": "0687456211060",
+   "product_name": "Made Good Granola Bar Mixed Berry",
+   "_score": null
+  },
+  {
+   "code": "0038000167782",
+   "product_name": "STRAWBERRY PASTRY CRISPS",
+   "_score": null
+  },
+  {
+   "code": "0044000034214",
+   "product_name": "belVita Soft Baked Banana Bread",
+   "_score": null
+  },
+  {
+   "code": "0038000167737",
+   "product_name": "Blueberry Pastry Crisps",
+   "_score": null
+  },
+  {
+   "code": "0810003512734",
+   "product_name": "Mixed berry soft baked bar",
+   "_score": null
+  },
+  {
+   "code": "0687456223537",
+   "product_name": "ORGANIC GRANOLA BITES strawberry",
+   "_score": null
+  },
+  {
+   "code": "0819019020646",
+   "product_name": "Fruit and grain bites blueberry",
+   "_score": null
+  },
+  {
+   "code": "0041220968947",
+   "product_name": "Raisin Bran Cereal",
+   "_score": null
+  },
+  {
+   "code": "00504652",
+   "product_name": "this apple walks into a bar... Cereal Bars",
+   "_score": null
+  },
+  {
+   "code": "0016000179448",
+   "product_name": "Nature Valley Soft Baked Muffin Bars Blueberry",
+   "_score": null
+  },
+  {
+   "code": "0038000355004",
+   "product_name": "Kellog's Nutrigrain Mixed Berry",
+   "_score": null
+  },
+  {
+   "code": "0857777004263",
+   "product_name": "Blueberry protein bar",
+   "_score": null
+  },
+  {
+   "code": "0011110153616",
+   "product_name": "protein greek yogurt coating granola bars strawberry",
+   "_score": null
+  },
+  {
+   "code": "0024300031731",
+   "product_name": "Sunbelt Bakery Soft Baked Bars Sweet Fruit Filling Strawberry Flavored",
+   "_score": null
+  },
+  {
+   "code": "0038000350016",
+   "product_name": "Kellog's Nutrigrain Apple Cinnamon",
+   "_score": null
+  },
+  {
+   "code": "4068134072238",
+   "product_name": "Fruchtschnitte Exotic",
+   "_score": null
+  },
+  {
+   "code": "0038000297212",
+   "product_name": "Kellog's Nutrigrain Power-Fuls Soft Baked Oat Bites Strawberry",
+   "_score": null
+  },
+  {
+   "code": "00504676",
+   "product_name": "this strawberry walks into a bar... CEREAL BARS",
+   "_score": null
+  },
+  {
+   "code": "0038000358005",
+   "product_name": "Kellog's Nutrigrain Raspberry",
+   "_score": null
+  },
+  {
+   "code": "0016000221017",
+   "product_name": "Mott's Soft Baked Bars Berry",
+   "_score": null
+  },
+  {
+   "code": "0193908000446",
+   "product_name": "MINIS Blueberry",
+   "_score": null
+  },
+  {
+   "code": "0602652670596",
+   "product_name": "Strawberry Banana Oat Bar",
+   "_score": null
+  },
+  {
+   "code": "0038000113376",
+   "product_name": "Kellog's Nutrigrain Blueberry",
+   "_score": null
+  },
+  {
+   "code": "0687456223520",
+   "product_name": "Chocolate Banana Granola Minis, Banana",
+   "_score": null
+  },
+  {
+   "code": "0850055550322",
+   "product_name": "Toasties",
+   "_score": null
+  },
+  {
+   "code": "00591201",
+   "product_name": "&quot;This Blueberry Walks Into a Bar...&quot;",
+   "_score": null
+  },
+  {
+   "code": "0024300031717",
+   "product_name": "Sunbelt Bakery Soft Baked Bars Sweet Fruit Filling Blueberry Flavored",
+   "_score": null
+  },
+  {
+   "code": "0034856008132",
+   "product_name": "Fruit punch fruit snacks",
+   "_score": null
+  },
+  {
+   "code": "0077204002949",
+   "product_name": "Cinnamon-Apple Multigrain Cereal Bars",
+   "_score": null
+  },
+  {
+   "code": "0077204002987",
+   "product_name": "Cinnamon apple mulitgrain cereal bars",
+   "_score": null
+  },
+  {
+   "code": "0687456213088",
+   "product_name": "Made Good Granola Bars Chocolate Banana",
+   "_score": null
+  },
+  {
+   "code": "0047495210026",
+   "product_name": "Stone Ground Whole Wheat fig bar",
+   "_score": null
+  },
+  {
+   "code": "0036800034624",
+   "product_name": "Full Circle Market Blueberry Cobbler Cereal Bars",
+   "_score": null
+  },
+  {
+   "code": "0072036715791",
+   "product_name": "Blueberry cereal bar",
+   "_score": null
+  },
+  {
+   "code": "0016000220980",
+   "product_name": "Soft Baked Bars Apple Streusel",
+   "_score": null
+  },
+  {
+   "code": "0016000417274",
+   "product_name": "Dark Chocolate Cherry Chewy Granola Bars",
+   "_score": null
+  },
+  {
+   "code": "0036800427280",
+   "product_name": "Food Club Chewy Granola Bars Variety Pack",
+   "_score": null
+  },
+  {
+   "code": "0016000179417",
+   "product_name": "Nature Valley Soft-Baked Muffin Bars Apple Cinnamon",
+   "_score": null
+  },
+  {
+   "code": "0036800455665",
+   "product_name": "Food Club fruit & Grain Cereal Bars Blueberry",
+   "_score": null
+  },
+  {
+   "code": "0011110130501",
+   "product_name": "Soft Baked Fruit & Grain Cereal Bars",
+   "_score": null
+  },
+  {
+   "code": "0687456213408",
+   "product_name": "Crispy Squares Strawberry",
+   "_score": null
+  },
+  {
+   "code": "0675825706903",
+   "product_name": "Oatmeal Bars",
+   "_score": null
+  },
+  {
+   "code": "0011110869845",
+   "product_name": "Fruit & grain cereal bars",
+   "_score": null
+  },
+  {
+   "code": "0036800455672",
+   "product_name": "Food Club Fruit & Grain Cereal Bars Strawberry",
+   "_score": null
+  },
+  {
+   "code": "0602652419317",
+   "product_name": "Breakfast Protein Bars",
+   "_score": null
+  },
+  {
+   "code": "0038000350047",
+   "product_name": "Nutri Grain Strawberry Breakfast Bars",
+   "_score": null
+  },
+  {
+   "code": "3510002770780",
+   "product_name": "kind breakfast",
+   "_score": null
+  },
+  {
+   "code": "0036800074309",
+   "product_name": "Full Circle Market Cereal Bars Apple Cobbler",
+   "_score": null
+  },
+  {
+   "code": "0041268211463",
+   "product_name": "Fruit and grain",
+   "_score": null
+  },
+  {
+   "code": "0602652419270",
+   "product_name": "KIND Breakfast Blueberry Almond",
+   "_score": null
+  },
+  {
+   "code": "0850037249350",
+   "product_name": "Apple pie",
+   "_score": null
+  },
+  {
+   "code": "0024300735714",
+   "product_name": "Sunbelt Bakery Soft Baked Bar Blueberry Flavored",
+   "_score": null
+  },
+  {
+   "code": "0036800037717",
+   "product_name": "Food Club Fruit & Grain Cereal Bars Apple Cinnamon",
+   "_score": null
+  },
+  {
+   "code": "0850059792049",
+   "product_name": "MangobFruit WHIP",
+   "_score": null
+  },
+  {
+   "code": "0713733120074",
+   "product_name": "Blueberry fruit & grain breakfast bars",
+   "_score": null
+  },
+  {
+   "code": "0713733068581",
+   "product_name": "Date bar",
+   "_score": null
+  },
+  {
+   "code": "05379088",
+   "product_name": "Fruit and nut bar",
+   "_score": null
+  },
+  {
+   "code": "0181945000888",
+   "product_name": "Organic Macrobar Banana + Almond Butter",
+   "_score": null
+  },
+  {
+   "code": "10077204002977",
+   "product_name": "Strawberry Multigrain Cereal bar",
+   "_score": null
+  },
+  {
+   "code": "0044000053994",
+   "product_name": "Belvita soft baked nutrition bar almond cranberry & oat 1x1.58 oz",
+   "_score": null
+  },
+  {
+   "code": "12464603",
+   "product_name": "Chewy Yogurt blueberry",
+   "_score": null
+  }
+ ]
+}

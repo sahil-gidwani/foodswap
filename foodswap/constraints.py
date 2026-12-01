@@ -25,13 +25,13 @@ INGREDIENTS = {
     "high fructose corn syrup": {"tags": ["en:high-fructose-corn-syrup", "en:glucose-fructose-syrup"],
                                  "words": ["high fructose corn syrup", "hfcs", "glucose fructose syrup",
                                            "isoglucose"]},
-    "gelatin": {"tags": ["en:gelatin", "en:gelatine"], "words": ["gelatin", "gelatine"]},
+    "gelatin": {"tags": ["en:gelatin", "en:gelatine", "en:e441", "en:beef-gelatin", "en:pork-gelatin", "en:fish-gelatine", "en:kosher-gelatin", "en:gelatin-powder"], "words": ["gelatin", "gelatine"]},
     "aspartame": {"tags": ["en:e951"], "words": ["aspartame"]},
     "sucralose": {"tags": ["en:e955"], "words": ["sucralose"]},
     "artificial sweeteners": {"tags": ["en:e950", "en:e951", "en:e952", "en:e954", "en:e955", "en:e961", "en:e962"],
                               "words": ["aspartame", "sucralose", "acesulfame*", "saccharin*", "neotame",
                                         "advantame", "cyclamate*"]},
-    "carrageenan": {"tags": ["en:e407", "en:carrageenan"], "words": ["carrageenan*"]},
+    "carrageenan": {"tags": ["en:e407", "en:e407a", "en:carrageenan"], "words": ["carrageenan*"]},
 }
 PATTERNS = {name: phrases(spec["words"]) for name, spec in INGREDIENTS.items()}
 

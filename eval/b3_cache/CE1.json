@@ -1,0 +1,296 @@
+{
+ "query": "categories:\"en:breakfast-cereals-rich-in-fibre\" AND countries:\"en:united-states\"",
+ "fetched": "2026-11-30",
+ "hits": [
+  {
+   "code": "0058449770206",
+   "product_name": "Heritage Flakes",
+   "_score": null
+  },
+  {
+   "code": "0810589032312",
+   "product_name": "Organic Original Salty-sweet Granola",
+   "_score": null
+  },
+  {
+   "code": "0018627116011",
+   "product_name": "organic cinnamon harvest",
+   "_score": null
+  },
+  {
+   "code": "0018627116073",
+   "product_name": "berry fruitful",
+   "_score": null
+  },
+  {
+   "code": "0018627116134",
+   "product_name": "Organic autumn wheat",
+   "_score": null
+  },
+  {
+   "code": "0041192102431",
+   "product_name": "Raisin Bran",
+   "_score": null
+  },
+  {
+   "code": "0041192102530",
+   "product_name": "Special K Red Berries",
+   "_score": null
+  },
+  {
+   "code": "0018627115717",
+   "product_name": "Kashi GO original",
+   "_score": null
+  },
+  {
+   "code": "0041192106835",
+   "product_name": "Special K Red Berries",
+   "_score": null
+  },
+  {
+   "code": "0021908136738",
+   "product_name": "Cinnamon apple cereal",
+   "_score": null
+  },
+  {
+   "code": "8721398329093",
+   "product_name": "Crunchy Loops Original",
+   "_score": null
+  },
+  {
+   "code": "0016000226357",
+   "product_name": "Strawberry Cheerios Protein",
+   "_score": null
+  },
+  {
+   "code": "0041192102073",
+   "product_name": "Raisan Bran Crunch",
+   "_score": null
+  },
+  {
+   "code": "0850044112807",
+   "product_name": "Protein Cereal",
+   "_score": null
+  },
+  {
+   "code": "0041192102196",
+   "product_name": "Special K Protein Original Multi-Grain Touch of Cinnamon",
+   "_score": null
+  },
+  {
+   "code": "4061459703139",
+   "product_name": "Instant Oatmeal Oats & Flax",
+   "_score": null
+  },
+  {
+   "code": "0705599021008",
+   "product_name": "Cheerios",
+   "_score": null
+  },
+  {
+   "code": "0021908133232",
+   "product_name": "Cinnamon Oat Clusters",
+   "_score": null
+  },
+  {
+   "code": "0877693006219",
+   "product_name": "Grano Love Golden Cookie Granola Cereal",
+   "_score": null
+  },
+  {
+   "code": "4099100054972",
+   "product_name": "Fruit Rounds",
+   "_score": null
+  },
+  {
+   "code": "0042400416517",
+   "product_name": "Cinnamon Toasters",
+   "_score": null
+  },
+  {
+   "code": "0078742024554",
+   "product_name": "Frosted Strawberry Shredded Wheat",
+   "_score": null
+  },
+  {
+   "code": "0675625557156",
+   "product_name": "Supergrain Granola",
+   "_score": null
+  },
+  {
+   "code": "0099482550974",
+   "product_name": "Organic bran flakes",
+   "_score": null
+  },
+  {
+   "code": "0041192103797",
+   "product_name": "Raisin Bran Crunch",
+   "_score": null
+  },
+  {
+   "code": "0030000578025",
+   "product_name": "Mighty Life Immunity Support",
+   "_score": null
+  },
+  {
+   "code": "0041192102943",
+   "product_name": "Frosted Mini Wheats Blueberry Muffin",
+   "_score": null
+  },
+  {
+   "code": "0011110148001",
+   "product_name": "Bran Flakes",
+   "_score": null
+  },
+  {
+   "code": "0030444436073",
+   "product_name": "Simply Granola by Quaker",
+   "_score": null
+  },
+  {
+   "code": "0705599020834",
+   "product_name": "Overnight Oats Dark Chocolate Sea Salt",
+   "_score": null
+  },
+  {
+   "code": "0042400388869",
+   "product_name": "Mini frosted Spooners",
+   "_score": null
+  },
+  {
+   "code": "0810589031636",
+   "product_name": "Dark chocolate chunk instant oatmeal",
+   "_score": null
+  },
+  {
+   "code": "0041192100376",
+   "product_name": "Apple Jacks",
+   "_score": null
+  },
+  {
+   "code": "0041192103308",
+   "product_name": "Special K Fruit & Yogurt",
+   "_score": null
+  },
+  {
+   "code": "4061462301292",
+   "product_name": "Honey Crunch \u2018N Oats",
+   "_score": null
+  },
+  {
+   "code": "0877693006202",
+   "product_name": "Granolove Protein - Summer Strawberry Granola",
+   "_score": null
+  },
+  {
+   "code": "0610708965091",
+   "product_name": "colonial times strawberry blueberry granola",
+   "_score": null
+  },
+  {
+   "code": "0042400389811",
+   "product_name": "Honey Nut Toasted Oats",
+   "_score": null
+  },
+  {
+   "code": "0018627116110",
+   "product_name": "Kashi Waffle Bites Cereal",
+   "_score": null
+  },
+  {
+   "code": "0850048165144",
+   "product_name": "Apple cinnamon overnight oats",
+   "_score": null
+  },
+  {
+   "code": "0041192117596",
+   "product_name": "Raisin Bran Protein",
+   "_score": null
+  },
+  {
+   "code": "0041192104022",
+   "product_name": "Berries and Dark Chocolate",
+   "_score": null
+  },
+  {
+   "code": "0016000222724",
+   "product_name": "Fruity Cheerios",
+   "_score": null
+  },
+  {
+   "code": "0041192108815",
+   "product_name": "Froot Loops Sweethearts",
+   "_score": null
+  },
+  {
+   "code": "0041190093045",
+   "product_name": "Bran Flakes",
+   "_score": null
+  },
+  {
+   "code": "0810104460286",
+   "product_name": "Protein cereal",
+   "_score": null
+  },
+  {
+   "code": "0030000579954",
+   "product_name": "FIBER INSTANT OATMEAL STRAWBERRIES & CREAM",
+   "_score": null
+  },
+  {
+   "code": "0681170160192",
+   "product_name": "French Vanilla Granola",
+   "_score": null
+  },
+  {
+   "code": "4712067893483",
+   "product_name": "18 CEREAL & OAT POWDER",
+   "_score": null
+  },
+  {
+   "code": "0072400800016",
+   "product_name": "Lower sugar maple brown sugar",
+   "_score": null
+  },
+  {
+   "code": "0842379192555",
+   "product_name": "Fruit & Grain Cereal Bar Mixed Berry",
+   "_score": null
+  },
+  {
+   "code": "0810062522354",
+   "product_name": "Banana Bread on-the-go oats",
+   "_score": null
+  },
+  {
+   "code": "6971496202664",
+   "product_name": "Qiya seed strawberry yogurt cereal",
+   "_score": null
+  },
+  {
+   "code": "0041497530571",
+   "product_name": "Raisin Bran",
+   "_score": null
+  },
+  {
+   "code": "0094331143918",
+   "product_name": "Granola",
+   "_score": null
+  },
+  {
+   "code": "0194346272259",
+   "product_name": "Original Instant Grirs",
+   "_score": null
+  },
+  {
+   "code": "0818541000904",
+   "product_name": "Buck Wild granola",
+   "_score": null
+  },
+  {
+   "code": "60001634",
+   "product_name": "Cheerios Oat Crunch",
+   "_score": null
+  }
+ ]
+}

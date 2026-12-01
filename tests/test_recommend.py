@@ -109,9 +109,9 @@ def test_the_requested_type_overrides_the_reference_category(recommender):
 
 
 def test_an_unknown_type_falls_back_to_the_reference_category_and_says_so(recommender):
-    results = recommender.recommend("ref", "granola with less sugar", k=5)
+    results = recommender.recommend("ref", "crackers with less sugar", k=5)
     assert results.attrs["category"] == "en:breakfast-cereals"
-    assert any("granola" in note for note in results.attrs["notes"])
+    assert any("crackers" in note for note in results.attrs["notes"])
 
 
 def test_a_reference_that_breaks_a_constraint_is_noted():

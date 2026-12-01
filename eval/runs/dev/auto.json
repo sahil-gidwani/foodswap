@@ -1,0 +1,958 @@
+{
+  "settings": {
+    "weights": [
+      0.4,
+      0.3,
+      0.3
+    ],
+    "mmr_lambda": 0.7
+  },
+  "B1": {
+    "per_scenario": [
+      {
+        "id": "CE1",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.2,
+        "brands": 4,
+        "ild": 0.22778305411338806
+      },
+      {
+        "id": "CE2",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 5,
+        "healthier": 0.0,
+        "brands": 2,
+        "ild": 0.04797254130244255
+      },
+      {
+        "id": "CE3",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 1,
+        "healthier": 0.0,
+        "brands": 5,
+        "ild": 0.10559511184692383
+      },
+      {
+        "id": "YO1",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.2,
+        "brands": 2,
+        "ild": 0.04448004812002182
+      },
+      {
+        "id": "YO2",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.2,
+        "brands": 3,
+        "ild": 0.17769603431224823
+      },
+      {
+        "id": "YO3",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.8,
+        "brands": 5,
+        "ild": 0.26245421171188354
+      },
+      {
+        "id": "SN1",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 4,
+        "healthier": 0.6,
+        "brands": 3,
+        "ild": 0.27380815148353577
+      },
+      {
+        "id": "SN2",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.2,
+        "brands": 4,
+        "ild": 0.15973465144634247
+      },
+      {
+        "id": "SN3",
+        "kind": "two allergens",
+        "n": 5,
+        "violations": 5,
+        "healthier": 0.4,
+        "brands": 5,
+        "ild": 0.1982782781124115
+      },
+      {
+        "id": "BE1",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.0,
+        "brands": 1,
+        "ild": 0.12036655843257904
+      },
+      {
+        "id": "BE2",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 5,
+        "healthier": 0.0,
+        "brands": 4,
+        "ild": 0.2412099391222
+      },
+      {
+        "id": "BE3",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 5,
+        "healthier": 0.2,
+        "brands": 1,
+        "ild": 0.05776696652173996
+      }
+    ],
+    "latency_p50": 0.004001140594482422,
+    "latency_p95": 0.007080936431884765
+  },
+  "B2": {
+    "per_scenario": [
+      {
+        "id": "CE1",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 1.0,
+        "brands": 4,
+        "ild": 0.17580586671829224
+      },
+      {
+        "id": "CE2",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.0,
+        "brands": 4,
+        "ild": 0.17478451132774353
+      },
+      {
+        "id": "CE3",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.8,
+        "brands": 5,
+        "ild": 0.16447150707244873
+      },
+      {
+        "id": "YO1",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.2,
+        "brands": 5,
+        "ild": 0.1534801572561264
+      },
+      {
+        "id": "YO2",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 1.0,
+        "brands": 3,
+        "ild": 0.13213588297367096
+      },
+      {
+        "id": "YO3",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 1.0,
+        "brands": 5,
+        "ild": 0.1710021197795868
+      },
+      {
+        "id": "SN1",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.4,
+        "brands": 3,
+        "ild": 0.09045005589723587
+      },
+      {
+        "id": "SN2",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 1.0,
+        "brands": 4,
+        "ild": 0.1809116154909134
+      },
+      {
+        "id": "SN3",
+        "kind": "two allergens",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.0,
+        "brands": 5,
+        "ild": 0.2193276435136795
+      },
+      {
+        "id": "BE1",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.0,
+        "brands": 4,
+        "ild": 0.2360595166683197
+      },
+      {
+        "id": "BE2",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.8,
+        "brands": 4,
+        "ild": 0.25889652967453003
+      },
+      {
+        "id": "BE3",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 1.0,
+        "brands": 5,
+        "ild": 0.25692930817604065
+      }
+    ],
+    "latency_p50": 0.004908084869384766,
+    "latency_p95": 0.007115685939788818
+  },
+  "B3": {
+    "per_scenario": [
+      {
+        "id": "CE1",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.2,
+        "brands": 4,
+        "ild": 0.19495320320129395
+      },
+      {
+        "id": "CE2",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 1,
+        "healthier": 0.0,
+        "brands": 4,
+        "ild": 0.19317106902599335
+      },
+      {
+        "id": "CE3",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 1,
+        "healthier": 0.0,
+        "brands": 5,
+        "ild": 0.22175827622413635
+      },
+      {
+        "id": "YO1",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.2,
+        "brands": 3,
+        "ild": 0.1820862889289856
+      },
+      {
+        "id": "YO2",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.4,
+        "brands": 4,
+        "ild": 0.17497381567955017
+      },
+      {
+        "id": "YO3",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 1.0,
+        "brands": 3,
+        "ild": 0.13845963776111603
+      },
+      {
+        "id": "SN1",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.2,
+        "brands": 4,
+        "ild": 0.15259400010108948
+      },
+      {
+        "id": "SN2",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.4,
+        "brands": 5,
+        "ild": 0.1660061925649643
+      },
+      {
+        "id": "SN3",
+        "kind": "two allergens",
+        "n": 5,
+        "violations": 3,
+        "healthier": 0.0,
+        "brands": 5,
+        "ild": 0.2341320961713791
+      },
+      {
+        "id": "BE1",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.0,
+        "brands": 5,
+        "ild": 0.3047742545604706
+      },
+      {
+        "id": "BE2",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 1,
+        "healthier": 0.4,
+        "brands": 5,
+        "ild": 0.2019375115633011
+      },
+      {
+        "id": "BE3",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.4,
+        "brands": 5,
+        "ild": 0.26380282640457153
+      }
+    ],
+    "latency_p50": 0.0008906126022338867,
+    "latency_p95": 0.00136725902557373
+  },
+  "P1": {
+    "per_scenario": [
+      {
+        "id": "CE1",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 1.0,
+        "brands": 4,
+        "ild": 0.17580586671829224
+      },
+      {
+        "id": "CE2",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.0,
+        "brands": 4,
+        "ild": 0.16761669516563416
+      },
+      {
+        "id": "CE3",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.8,
+        "brands": 5,
+        "ild": 0.16447150707244873
+      },
+      {
+        "id": "YO1",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.2,
+        "brands": 4,
+        "ild": 0.1258019655942917
+      },
+      {
+        "id": "YO2",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 1.0,
+        "brands": 5,
+        "ild": 0.144968181848526
+      },
+      {
+        "id": "YO3",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 1.0,
+        "brands": 3,
+        "ild": 0.13662934303283691
+      },
+      {
+        "id": "SN1",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.4,
+        "brands": 3,
+        "ild": 0.09045005589723587
+      },
+      {
+        "id": "SN2",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 1.0,
+        "brands": 4,
+        "ild": 0.1809116154909134
+      },
+      {
+        "id": "SN3",
+        "kind": "two allergens",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.0,
+        "brands": 5,
+        "ild": 0.2193276435136795
+      },
+      {
+        "id": "BE1",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.0,
+        "brands": 5,
+        "ild": 0.21937480568885803
+      },
+      {
+        "id": "BE2",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 1.0,
+        "brands": 4,
+        "ild": 0.180781289935112
+      },
+      {
+        "id": "BE3",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 1.0,
+        "brands": 5,
+        "ild": 0.2404319941997528
+      }
+    ],
+    "latency_p50": 0.0046100616455078125,
+    "latency_p95": 0.006239807605743408
+  },
+  "P2": {
+    "per_scenario": [
+      {
+        "id": "CE1",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.4,
+        "brands": 5,
+        "ild": 0.12787355482578278
+      },
+      {
+        "id": "CE2",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.0,
+        "brands": 3,
+        "ild": 0.10943497717380524
+      },
+      {
+        "id": "CE3",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.2,
+        "brands": 4,
+        "ild": 0.1009434312582016
+      },
+      {
+        "id": "YO1",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.2,
+        "brands": 5,
+        "ild": 0.10673178732395172
+      },
+      {
+        "id": "YO2",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.4,
+        "brands": 3,
+        "ild": 0.09895630925893784
+      },
+      {
+        "id": "YO3",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 1.0,
+        "brands": 4,
+        "ild": 0.08579812943935394
+      },
+      {
+        "id": "SN1",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.4,
+        "brands": 4,
+        "ild": 0.07542578876018524
+      },
+      {
+        "id": "SN2",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.4,
+        "brands": 5,
+        "ild": 0.15002143383026123
+      },
+      {
+        "id": "SN3",
+        "kind": "two allergens",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.0,
+        "brands": 5,
+        "ild": 0.14787428081035614
+      },
+      {
+        "id": "BE1",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.0,
+        "brands": 4,
+        "ild": 0.1606883853673935
+      },
+      {
+        "id": "BE2",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.8,
+        "brands": 4,
+        "ild": 0.18113446235656738
+      },
+      {
+        "id": "BE3",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.8,
+        "brands": 5,
+        "ild": 0.23900166153907776
+      }
+    ],
+    "latency_p50": 0.006011009216308594,
+    "latency_p95": 0.007834517955780029
+  },
+  "P2-no-dense": {
+    "per_scenario": [
+      {
+        "id": "CE1",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.4,
+        "brands": 5,
+        "ild": 0.14402739703655243
+      },
+      {
+        "id": "CE2",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.0,
+        "brands": 4,
+        "ild": 0.13127174973487854
+      },
+      {
+        "id": "CE3",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.2,
+        "brands": 4,
+        "ild": 0.09785241633653641
+      },
+      {
+        "id": "YO1",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.2,
+        "brands": 5,
+        "ild": 0.13491308689117432
+      },
+      {
+        "id": "YO2",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.4,
+        "brands": 4,
+        "ild": 0.1345958262681961
+      },
+      {
+        "id": "YO3",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 1.0,
+        "brands": 5,
+        "ild": 0.14201264083385468
+      },
+      {
+        "id": "SN1",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.2,
+        "brands": 5,
+        "ild": 0.10373832285404205
+      },
+      {
+        "id": "SN2",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.2,
+        "brands": 5,
+        "ild": 0.16018322110176086
+      },
+      {
+        "id": "SN3",
+        "kind": "two allergens",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.0,
+        "brands": 5,
+        "ild": 0.14787428081035614
+      },
+      {
+        "id": "BE1",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.0,
+        "brands": 5,
+        "ild": 0.20781674981117249
+      },
+      {
+        "id": "BE2",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.8,
+        "brands": 3,
+        "ild": 0.15887024998664856
+      },
+      {
+        "id": "BE3",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.8,
+        "brands": 5,
+        "ild": 0.276414692401886
+      }
+    ],
+    "latency_p50": 0.006229877471923828,
+    "latency_p95": 0.008333325386047363
+  },
+  "P2-no-N": {
+    "per_scenario": [
+      {
+        "id": "CE1",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.4,
+        "brands": 5,
+        "ild": 0.12787355482578278
+      },
+      {
+        "id": "CE2",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.0,
+        "brands": 3,
+        "ild": 0.10943497717380524
+      },
+      {
+        "id": "CE3",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.0,
+        "brands": 4,
+        "ild": 0.09440197795629501
+      },
+      {
+        "id": "YO1",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.2,
+        "brands": 5,
+        "ild": 0.11190638691186905
+      },
+      {
+        "id": "YO2",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.2,
+        "brands": 2,
+        "ild": 0.11926444619894028
+      },
+      {
+        "id": "YO3",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 1.0,
+        "brands": 4,
+        "ild": 0.09339626133441925
+      },
+      {
+        "id": "SN1",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.2,
+        "brands": 5,
+        "ild": 0.08861975371837616
+      },
+      {
+        "id": "SN2",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.0,
+        "brands": 4,
+        "ild": 0.1227702870965004
+      },
+      {
+        "id": "SN3",
+        "kind": "two allergens",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.0,
+        "brands": 5,
+        "ild": 0.1536370813846588
+      },
+      {
+        "id": "BE1",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.0,
+        "brands": 4,
+        "ild": 0.1208726167678833
+      },
+      {
+        "id": "BE2",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.4,
+        "brands": 3,
+        "ild": 0.13557246327400208
+      },
+      {
+        "id": "BE3",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.8,
+        "brands": 5,
+        "ild": 0.23900166153907776
+      }
+    ],
+    "latency_p50": 0.005892276763916016,
+    "latency_p95": 0.007614409923553466
+  },
+  "P2-no-MMR": {
+    "per_scenario": [
+      {
+        "id": "CE1",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.4,
+        "brands": 5,
+        "ild": 0.11162877082824707
+      },
+      {
+        "id": "CE2",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.0,
+        "brands": 3,
+        "ild": 0.10943497717380524
+      },
+      {
+        "id": "CE3",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.2,
+        "brands": 4,
+        "ild": 0.1009434312582016
+      },
+      {
+        "id": "YO1",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.2,
+        "brands": 5,
+        "ild": 0.10673178732395172
+      },
+      {
+        "id": "YO2",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.4,
+        "brands": 3,
+        "ild": 0.09895630925893784
+      },
+      {
+        "id": "YO3",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 1.0,
+        "brands": 4,
+        "ild": 0.08579812943935394
+      },
+      {
+        "id": "SN1",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.4,
+        "brands": 4,
+        "ild": 0.06595810502767563
+      },
+      {
+        "id": "SN2",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.2,
+        "brands": 4,
+        "ild": 0.1275751143693924
+      },
+      {
+        "id": "SN3",
+        "kind": "two allergens",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.0,
+        "brands": 5,
+        "ild": 0.14787428081035614
+      },
+      {
+        "id": "BE1",
+        "kind": "nutrients only",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.0,
+        "brands": 4,
+        "ild": 0.13444694876670837
+      },
+      {
+        "id": "BE2",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.6,
+        "brands": 3,
+        "ild": 0.1499616652727127
+      },
+      {
+        "id": "BE3",
+        "kind": "one allergen",
+        "n": 5,
+        "violations": 0,
+        "healthier": 0.8,
+        "brands": 5,
+        "ild": 0.23900166153907776
+      }
+    ],
+    "latency_p50": 0.00611722469329834,
+    "latency_p95": 0.011539852619171138
+  },
+  "end_to_end": {
+    "p50": 0.061324238777160645,
+    "p95": 0.07156405448913573
+  },
+  "negation": {
+    "CE1": null,
+    "CE2": {
+      "kept": 7,
+      "removed": 8
+    },
+    "CE3": {
+      "kept": 2,
+      "removed": 1
+    },
+    "YO1": null,
+    "YO2": null,
+    "YO3": null,
+    "SN1": {
+      "kept": 7,
+      "removed": 7
+    },
+    "SN2": null,
+    "SN3": {
+      "kept": 9,
+      "removed": 9
+    },
+    "BE1": null,
+    "BE2": {
+      "kept": 10,
+      "removed": 10
+    },
+    "BE3": {
+      "kept": 9,
+      "removed": 9
+    }
+  }
+}

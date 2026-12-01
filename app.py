@@ -43,7 +43,7 @@ def snapshot_date():
     try:
         from foodswap.data import CORPUS_DIR
 
-        return json.loads((CORPUS_DIR / "build.json").read_text())["built"]
+        return json.loads((CORPUS_DIR / "build.json").read_text(encoding="utf-8"))["built"]
     except Exception:
         return None
 
@@ -60,6 +60,11 @@ def use_example():
         st.session_state.request = st.session_state.example
 
 
+def brand(value):
+    """The brand, or "no brand" when the record has none (pandas gives NaN, which is truthy)."""
+    return value.strip() if isinstance(value, str) and value.strip() else "no brand"
+
+
 def line(status, text):
     """A verdict always has an icon and words, never color alone."""
     return f":{COLORS[status]}[{explain.ICONS[status]}] {text}"
@@ -67,7 +72,7 @@ def line(status, text):
 
 def reference_card(product, category_name):
     with st.container(border=True):
-        st.markdown(f"**{product['name']}** · {product.get('brand') or 'no brand'} · `{product['code']}`")
+        st.markdown(f"**{product['name']}** · {brand(product.get('brand'))} · `{product['code']}`")
         st.caption(f"{category_name(product.get('comparison_category') or product.get('category'))} · "
                    f"values per 100 {product.get('basis') or 'g'}")
         columns = st.columns(len(TILES))
@@ -102,7 +107,7 @@ def counts(results):
 
 def result_card(position, row, weights, mmr_lambda):
     with st.container(border=True):
-        st.markdown(f"**{position}. {row['name']}** · {row.brand or 'no brand'} &nbsp; "
+        st.markdown(f"**{position}. {row['name']}** · {brand(row.brand)} &nbsp; "
                     f"[View on Open Food Facts ↗]({row.url})")
         for status, text in row.lines:
             st.markdown(line(status, text))
@@ -133,7 +138,7 @@ def why_not(results):
             st.markdown(f"**{group[0].upper() + group[1:]}**")
             for example in examples:
                 status, text = example["line"]
-                st.markdown(f"- [{example['name']}]({example['url']}) · {example['brand'] or 'no brand'} — "
+                st.markdown(f"- [{example['name']}]({example['url']}) · {brand(example['brand'])} — "
                             + line(status, text))
 
 
@@ -144,7 +149,7 @@ def baseline(recommender, code, text, k):
     for position, row in rows.iterrows():
         mark = line(*explain.excluded_line(row.reason)) if isinstance(row.reason, str) else line(
             explain.PASS, "meets every requirement")
-        st.markdown(f"{position}. [{row['name']}]({row.url}) · {row.brand or 'no brand'}  \n{mark}")
+        st.markdown(f"{position}. [{row['name']}]({row.url}) · {brand(row.brand)}  \n{mark}")
 
 
 # ---------------------------------------------------------------- page
@@ -178,7 +183,7 @@ if matches.empty:
     st.stop()
 choice = st.selectbox(
     f"{len(matches)} matches", matches.index, key="match",
-    format_func=lambda i: f"{matches['name'][i]} · {matches['brand'][i] or 'no brand'} · {matches['code'][i]}",
+    format_func=lambda i: f"{matches['name'][i]} · {brand(matches['brand'][i])} · {matches['code'][i]}",
 )
 code = matches.code[choice]
 reference = recommender.products.iloc[recommender.reference(code)]

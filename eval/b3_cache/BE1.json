@@ -1,0 +1,505 @@
+{
+ "query": "categories:\"en:fruit-juices\" AND countries:\"en:united-states\"",
+ "fetched": "2026-11-30",
+ "hits": [
+  {
+   "code": "8850389100684",
+   "product_name": "Mogu lychee",
+   "_score": null
+  },
+  {
+   "code": "0025000136788",
+   "product_name": "100% ORANGE JUICE",
+   "_score": null
+  },
+  {
+   "code": "0016229901226",
+   "product_name": "Lychee Drink",
+   "_score": null
+  },
+  {
+   "code": "0016229901141",
+   "product_name": "Coconut Juice",
+   "_score": null
+  },
+  {
+   "code": "0071464200800",
+   "product_name": "Carrot Juice",
+   "_score": null
+  },
+  {
+   "code": "0082592194152",
+   "product_name": "Strawberry Banana Machine",
+   "_score": null
+  },
+  {
+   "code": "3123340008288",
+   "product_name": "Le Fruit - Orange sans pulpe",
+   "_score": null
+  },
+  {
+   "code": "0014800000344",
+   "product_name": "100% Juice Apple",
+   "_score": null
+  },
+  {
+   "code": "5203342510175",
+   "product_name": "Viva Way",
+   "_score": null
+  },
+  {
+   "code": "8402001047121",
+   "product_name": "Batido de frutas con pur\u00e9 de aguacate y zumo de espinacas HPP",
+   "_score": null
+  },
+  {
+   "code": "0048500205716",
+   "product_name": "No Pulp OJ",
+   "_score": null
+  },
+  {
+   "code": "0824150910565",
+   "product_name": "100% Pomegranate Juice",
+   "_score": null
+  },
+  {
+   "code": "02502409",
+   "product_name": "100% ORANGE JUICE",
+   "_score": null
+  },
+  {
+   "code": "5449000323217",
+   "_score": null
+  },
+  {
+   "code": "0082592660152",
+   "product_name": "Mighty Mango Machine",
+   "_score": null
+  },
+  {
+   "code": "0016229901479",
+   "product_name": "Coconut juice",
+   "_score": null
+  },
+  {
+   "code": "0016229901172",
+   "product_name": "",
+   "_score": null
+  },
+  {
+   "code": "0051000012920",
+   "product_name": "Original 100% Vegetable Juice",
+   "_score": null
+  },
+  {
+   "code": "0025000136634",
+   "product_name": "Orange Juice - Pulp Free",
+   "_score": null
+  },
+  {
+   "code": "0014800582284",
+   "product_name": "100% Lemon Juice",
+   "_score": null
+  },
+  {
+   "code": "0048500205723",
+   "product_name": "No Calcium OJ",
+   "_score": null
+  },
+  {
+   "code": "0025000061530",
+   "product_name": "100% ORANGE JUICE",
+   "_score": null
+  },
+  {
+   "code": "0038900009144",
+   "product_name": "Pineapple 100% Juice",
+   "_score": null
+  },
+  {
+   "code": "0038900009632",
+   "product_name": "100% Juice Pineapple",
+   "_score": null
+  },
+  {
+   "code": "0818617023776",
+   "product_name": "GINGER LOVE Lemon Ginger Pineapple",
+   "_score": null
+  },
+  {
+   "code": "0824150401483",
+   "product_name": "100% Pomegranate Juice",
+   "_score": null
+  },
+  {
+   "code": "0048500018330",
+   "product_name": "100% Orange Juice",
+   "_score": null
+  },
+  {
+   "code": "1210002000956",
+   "product_name": "Sensation fruit\u00e9e p\u00eache framboise - Tropicana",
+   "_score": null
+  },
+  {
+   "code": "0071464240806",
+   "product_name": "Green Goodness 100% Juice Smoothie",
+   "_score": null
+  },
+  {
+   "code": "0025000044830",
+   "product_name": "Simply Orange Medium Pulp With Calcium And Vitamin D",
+   "_score": null
+  },
+  {
+   "code": "0048500202777",
+   "product_name": "Pure Premium Orange Juice Calcium And Vitamin D No Pulp",
+   "_score": null
+  },
+  {
+   "code": "0824150401162",
+   "product_name": "100% Pomegranate Juice",
+   "_score": null
+  },
+  {
+   "code": "4335619379152",
+   "product_name": "Zumo Sumo Manzana/Ma\u00e7\u00e3, Uva, Kiwi & Lima",
+   "_score": null
+  },
+  {
+   "code": "0657622419774",
+   "product_name": "Apple Juice",
+   "_score": null
+  },
+  {
+   "code": "0025000100000",
+   "product_name": "Simply Orange Pulp Free",
+   "_score": null
+  },
+  {
+   "code": "0048500205679",
+   "product_name": "100% Orange Juice",
+   "_score": null
+  },
+  {
+   "code": "0048500205877",
+   "product_name": "Pineapple Mango Refreshers",
+   "_score": null
+  },
+  {
+   "code": "0087684001073",
+   "product_name": "Fruit Punch",
+   "_score": null
+  },
+  {
+   "code": "0889497008245",
+   "product_name": "Apple juice bottle",
+   "_score": null
+  },
+  {
+   "code": "0050200008801",
+   "product_name": "Sunny D Tangy Original",
+   "_score": null
+  },
+  {
+   "code": "0050200013171",
+   "product_name": "SunnyD Tangy Original",
+   "_score": null
+  },
+  {
+   "code": "5052910759160",
+   "product_name": "Apple And Mango Juice",
+   "_score": null
+  },
+  {
+   "code": "0076301590052",
+   "product_name": "apple juice",
+   "_score": null
+  },
+  {
+   "code": "0025000136801",
+   "product_name": "Simply Orange",
+   "_score": null
+  },
+  {
+   "code": "0014800582239",
+   "product_name": "100% Lemon Juice",
+   "_score": null
+  },
+  {
+   "code": "0016300168203",
+   "product_name": "No Pulp 100% Premium Orange Juice From Concentrate Pasteurized",
+   "_score": null
+  },
+  {
+   "code": "0016300168210",
+   "product_name": "100% Premium Orange Juice from Concentrate",
+   "_score": null
+  },
+  {
+   "code": "0051000169839",
+   "product_name": "Promegranate Blueberry 100 % Juice",
+   "_score": null
+  },
+  {
+   "code": "0025000136825",
+   "product_name": "Hint of honey, vanilla",
+   "_score": null
+  },
+  {
+   "code": "04124498",
+   "product_name": "100% pure apple juice from US grown fresh apples",
+   "_score": null
+  },
+  {
+   "code": "0657622011855",
+   "product_name": "Organic Appley Ever After Juice Drink",
+   "_score": null
+  },
+  {
+   "code": "0048500205549",
+   "product_name": "Orange Juice",
+   "_score": null
+  },
+  {
+   "code": "0048500206034",
+   "product_name": "100% Orange Juice",
+   "_score": null
+  },
+  {
+   "code": "0041800207503",
+   "product_name": "100% Grape Juice Concord Grape",
+   "_score": null
+  },
+  {
+   "code": "0082592727640",
+   "product_name": "BLUE MACHINE Boosted Smoothie",
+   "_score": null
+  },
+  {
+   "code": "0891770002161",
+   "product_name": "PREBIOTIC & PROBIOTIC JUICE DRINK POMEGRANATE & BLACKBERRY FLAVORED",
+   "_score": null
+  },
+  {
+   "code": "0016300168258",
+   "product_name": "Ruby Red Grapefruit Juice",
+   "_score": null
+  },
+  {
+   "code": "0078742157894",
+   "product_name": "Organic apple juice from concentrate",
+   "_score": null
+  },
+  {
+   "code": "0078742275802",
+   "product_name": "100% orange juice squeezed fresh daily",
+   "_score": null
+  },
+  {
+   "code": "0014800002294",
+   "product_name": "Apple Juice",
+   "_score": null
+  },
+  {
+   "code": "0025000047725",
+   "product_name": "Fruit punch",
+   "_score": null
+  },
+  {
+   "code": "0051000153395",
+   "product_name": "V8  100% juice",
+   "_score": null
+  },
+  {
+   "code": "0697068520580",
+   "product_name": "Orange Juice",
+   "_score": null
+  },
+  {
+   "code": "0048500017753",
+   "product_name": "Pure Premium Orange Juice Original No Pulp",
+   "_score": null
+  },
+  {
+   "code": "0025000040849",
+   "product_name": "Simply Peach Juice Drink",
+   "_score": null
+  },
+  {
+   "code": "0074682103502",
+   "product_name": "Just Cranberry Juice",
+   "_score": null
+  },
+  {
+   "code": "0025000047862",
+   "product_name": "Original Low Pulp Orange Juice",
+   "_score": null
+  },
+  {
+   "code": "4003240906008",
+   "product_name": "Apfelsaft klar",
+   "_score": null
+  },
+  {
+   "code": "4099100092547",
+   "product_name": "Immunity Blend 100% Juice",
+   "_score": null
+  },
+  {
+   "code": "0096619596447",
+   "product_name": "Cranberry Juice Blend",
+   "_score": null
+  },
+  {
+   "code": "0076301752498",
+   "product_name": "Apple & Eve Organics 100% Apple Juice",
+   "_score": null
+  },
+  {
+   "code": "0074584050645",
+   "product_name": "Pineapple Juice",
+   "_score": null
+  },
+  {
+   "code": "0025000061516",
+   "product_name": "100% apple juice",
+   "_score": null
+  },
+  {
+   "code": "0012000071744",
+   "product_name": "Dole Orange Juice",
+   "_score": null
+  },
+  {
+   "code": "0041800261000",
+   "product_name": "100% Grape Juice - Concord Grape",
+   "_score": null
+  },
+  {
+   "code": "0889497118883",
+   "product_name": "MANGO Juicy Juice 100% JUICE",
+   "_score": null
+  },
+  {
+   "code": "4099100028782",
+   "product_name": "Juice",
+   "_score": null
+  },
+  {
+   "code": "0853471004134",
+   "product_name": "Real Fruit Strawberry Watermelon",
+   "_score": null
+  },
+  {
+   "code": "0050200500145",
+   "product_name": "Tangy Original",
+   "_score": null
+  },
+  {
+   "code": "0016300165769",
+   "product_name": "No Pulp 100% Premium Orange Juice From Concentrate With Calcium & Vitamin D Pasteurized",
+   "_score": null
+  },
+  {
+   "code": "0014800001846",
+   "product_name": "APPLE SAUCE APPLE",
+   "_score": null
+  },
+  {
+   "code": "0016229901158",
+   "product_name": "Boisson Tamarin 35CL FOCO",
+   "_score": null
+  },
+  {
+   "code": "0042608470083",
+   "product_name": "ORGANIC PURE TART CHERRY",
+   "_score": null
+  },
+  {
+   "code": "4099100028799",
+   "product_name": "Jus antioxidant pur",
+   "_score": null
+  },
+  {
+   "code": "0604774293028",
+   "product_name": "100% Blueberry Juice Not From Concentrate",
+   "_score": null
+  },
+  {
+   "code": "0060383054472",
+   "product_name": "Pulp-free orange juice 100%",
+   "_score": null
+  },
+  {
+   "code": "5601312098362",
+   "product_name": "Apple Juice from Concentrate",
+   "_score": null
+  },
+  {
+   "code": "0031200015303",
+   "product_name": "Cranberry Juice Cocktail",
+   "_score": null
+  },
+  {
+   "code": "0041800326006",
+   "product_name": "Grape Flavored Juice Drink from Concentrate",
+   "_score": null
+  },
+  {
+   "code": "0041800227006",
+   "product_name": "100% GRAPE JUICE WHITE GRAPE",
+   "_score": null
+  },
+  {
+   "code": "0014800316650",
+   "product_name": "100% Juice Apple",
+   "_score": null
+  },
+  {
+   "code": "9006900229191",
+   "product_name": "Mela Intensa",
+   "_score": null
+  },
+  {
+   "code": "4099100056891",
+   "product_name": "Orange Juice",
+   "_score": null
+  },
+  {
+   "code": "0048500256756",
+   "product_name": "100% Juice",
+   "_score": null
+  },
+  {
+   "code": "3800014283485",
+   "product_name": "Apricot",
+   "_score": null
+  },
+  {
+   "code": "0074682103083",
+   "product_name": "pomegranate juice",
+   "_score": null
+  },
+  {
+   "code": "7790950133257",
+   "product_name": "Terma pomelo",
+   "_score": null
+  },
+  {
+   "code": "4316268742511",
+   "product_name": "Orangensaft mit Fruchtfleisch",
+   "_score": null
+  },
+  {
+   "code": "5060868953424",
+   "product_name": "MANGO JUICE DRINK",
+   "_score": null
+  },
+  {
+   "code": "0041800226009",
+   "product_name": "100% red grape juice, red grape",
+   "_score": null
+  }
+ ]
+}

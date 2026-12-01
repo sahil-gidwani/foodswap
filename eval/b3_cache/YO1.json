@@ -1,0 +1,505 @@
+{
+ "query": "categories:\"en:low-fat-yogurts\" AND countries:\"en:united-states\"",
+ "fetched": "2026-11-30",
+ "hits": [
+  {
+   "code": "4099100150889",
+   "product_name": "NONFAT GREEK YOGURT",
+   "_score": null
+  },
+  {
+   "code": "0689544083023",
+   "product_name": "Total 2% Milkfat",
+   "_score": null
+  },
+  {
+   "code": "0818290015150",
+   "product_name": "Greek Strained Yogurt with Vanilla flavour",
+   "_score": null
+  },
+  {
+   "code": "0818290015907",
+   "product_name": "Lowfat Plain Greek Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0078742369266",
+   "product_name": "Original Vanilla Low Fat Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0818290018281",
+   "product_name": "Zero Sugar Vanilla",
+   "_score": null
+  },
+  {
+   "code": "0052159050009",
+   "product_name": "Lowfat Plain Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0070470003009",
+   "product_name": "strawberry yogurt",
+   "_score": null
+  },
+  {
+   "code": "0689544072102",
+   "product_name": "Plain Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0036632027634",
+   "product_name": "Low Fat Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0036632008374",
+   "product_name": "Oikos Triple Zero",
+   "_score": null
+  },
+  {
+   "code": "0036632019684",
+   "product_name": "OIKOS Triple Zero Blended Greek Yogurt",
+   "_score": null
+  },
+  {
+   "code": "4099100247923",
+   "product_name": "Vanilla Greek Lowfat Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0056800355741",
+   "product_name": "Greek Yogurt Lactose Free Plain",
+   "_score": null
+  },
+  {
+   "code": "0689544081968",
+   "product_name": "Fage Total 2% with Peach",
+   "_score": null
+  },
+  {
+   "code": "0041415577640",
+   "product_name": "GREEK FAT-FREE PLAIN YOGURT",
+   "_score": null
+  },
+  {
+   "code": "0818290019028",
+   "product_name": "Vanilla Greek Yogurt Mixed Berry",
+   "_score": null
+  },
+  {
+   "code": "0036632020796",
+   "product_name": "Vanilla Bean Blended Greek Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0076840101535",
+   "product_name": "Half baked froyo",
+   "_score": null
+  },
+  {
+   "code": "0070470409665",
+   "product_name": "harvest peach",
+   "_score": null
+  },
+  {
+   "code": "4056489087182",
+   "product_name": "Plain nonfat yogurt",
+   "_score": null
+  },
+  {
+   "code": "0078742143330",
+   "product_name": "Original Blueberry Low Fat Yogurt",
+   "_score": null
+  },
+  {
+   "code": "4099100195385",
+   "product_name": "Plain Light",
+   "_score": null
+  },
+  {
+   "code": "0036632026040",
+   "product_name": "Peach",
+   "_score": null
+  },
+  {
+   "code": "4099100150698",
+   "product_name": "Nonfat Greek Yogurt - Mixed Berry Blend",
+   "_score": null
+  },
+  {
+   "code": "0078742034997",
+   "product_name": "Lowfat yogurt",
+   "_score": null
+  },
+  {
+   "code": "0854442007451",
+   "product_name": "100% Grass-Fed A2/Organic Lowfat Yogurt",
+   "_score": null
+  },
+  {
+   "code": "4099100150681",
+   "product_name": "NONFAT GREEK YOGURT",
+   "_score": null
+  },
+  {
+   "code": "0035826106254",
+   "product_name": "Greek Nonfat Yogurt Plain",
+   "_score": null
+  },
+  {
+   "code": "5283003402414",
+   "product_name": "Taanayel",
+   "_score": null
+  },
+  {
+   "code": "0759544083023",
+   "product_name": "Total 2% Milk Fat",
+   "_score": null
+  },
+  {
+   "code": "36300416",
+   "product_name": "Activia Greek Vanilla",
+   "_score": null
+  },
+  {
+   "code": "0840426100195",
+   "product_name": "Low fat yogurt",
+   "_score": null
+  },
+  {
+   "code": "0099482450915",
+   "product_name": "365 everyday value, organic low fat dessert bars, greek yogurt, blueberry",
+   "_score": null
+  },
+  {
+   "code": "0034856198864",
+   "product_name": "Fruit 'n Yogurt Snacks",
+   "_score": null
+  },
+  {
+   "code": "7791337009776",
+   "product_name": "Yogurisimo Natural Sachet",
+   "_score": null
+  },
+  {
+   "code": "0081312300200",
+   "product_name": "Green valley organics, grade a low fat yogurt",
+   "_score": null
+  },
+  {
+   "code": "0021130077441",
+   "product_name": "Strawberry Lowfat Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0041483035721",
+   "product_name": "Smooth & Creamy Frozen Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0041498204518",
+   "product_name": "Nonfat Greek Yogurt Mixed Berry",
+   "_score": null
+  },
+  {
+   "code": "0036632029911",
+   "product_name": "Activia Base Strawberry",
+   "_score": null
+  },
+  {
+   "code": "0041190470822",
+   "product_name": "LOWFAT YOGURT vanilla",
+   "_score": null
+  },
+  {
+   "code": "4099100080865",
+   "product_name": "Moo Tubes",
+   "_score": null
+  },
+  {
+   "code": "0036632040435",
+   "product_name": "Key Lime Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0036832039383",
+   "product_name": "Light + Fit Greek Pumpkin Pie",
+   "_score": null
+  },
+  {
+   "code": "0070470004303",
+   "product_name": "Yoplait Original Strawberry",
+   "_score": null
+  },
+  {
+   "code": "00062916",
+   "product_name": "vanilla yogurt",
+   "_score": null
+  },
+  {
+   "code": "0092444032631",
+   "product_name": "Original Red Raspberry",
+   "_score": null
+  },
+  {
+   "code": "0708820044890",
+   "product_name": "Low Fat Frozen Yogurt, Vanilla",
+   "_score": null
+  },
+  {
+   "code": "0070438481184",
+   "product_name": "Low Fat Yogurt, Black Raspberry, Chocolate Chip",
+   "_score": null
+  },
+  {
+   "code": "0898248001176",
+   "product_name": "Low Fat Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0850032716253",
+   "product_name": "Garlic Mint Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0995732012448",
+   "product_name": "",
+   "_score": null
+  },
+  {
+   "code": "0036632001078",
+   "product_name": "Lowfat yogurt",
+   "_score": null
+  },
+  {
+   "code": "0041303036877",
+   "product_name": "Greek nonfat yogurt",
+   "_score": null
+  },
+  {
+   "code": "0077890867914",
+   "product_name": "Vanilla Flavored Lowfat Yogurt with Other Natural Flavors",
+   "_score": null
+  },
+  {
+   "code": "0076840100552",
+   "product_name": "Cherry garcia froyo cherry frozen yogurt with cherries & fudge flakes, cherry garcia froyo",
+   "_score": null
+  },
+  {
+   "code": "0070470141718",
+   "product_name": "Low Fat Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0890360000440",
+   "product_name": "Low Fat Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0072830030014",
+   "product_name": "Plain and simple lowfat yogurt",
+   "_score": null
+  },
+  {
+   "code": "0083322093356",
+   "product_name": "Alpina, bon yurt, low fat yogurt and chocolate mini gems, vanilla",
+   "_score": null
+  },
+  {
+   "code": "0898248001503",
+   "product_name": "BLACK CHERRY simple ingredient skyr",
+   "_score": null
+  },
+  {
+   "code": "0840426100218",
+   "product_name": "Yogurtz, low fat yogurt",
+   "_score": null
+  },
+  {
+   "code": "0052159000813",
+   "product_name": "Strawberry Reduced Fat Yogurt Tubes",
+   "_score": null
+  },
+  {
+   "code": "0078742143385",
+   "product_name": "Original Strawberry Banana Low Fat Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0146652944986",
+   "product_name": "strawberry lowfat yogurt",
+   "_score": null
+  },
+  {
+   "code": "0096617983447",
+   "_score": null
+  },
+  {
+   "code": "0041268196111",
+   "product_name": "Low Fat Vanilla With Nut-Free Granola, Mixed Berry Yogurt Parfait",
+   "_score": null
+  },
+  {
+   "code": "0072036042149",
+   "product_name": "Low Fat Frozen Yogurt, Chocolate Caramel Brownie",
+   "_score": null
+  },
+  {
+   "code": "0072036983855",
+   "product_name": "Plain lowfat yogurt",
+   "_score": null
+  },
+  {
+   "code": "0072609736710",
+   "product_name": "Organic Low Fat Frozen Yogurt, Blueberry",
+   "_score": null
+  },
+  {
+   "code": "0077890354988",
+   "product_name": "Organic Super Low Fat Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0079792062022",
+   "product_name": "Low Fat Froze Yogurt Bar",
+   "_score": null
+  },
+  {
+   "code": "0081312300033",
+   "product_name": "Green valley organics, lactose free low fat yogurt, blueberry",
+   "_score": null
+  },
+  {
+   "code": "0083322015464",
+   "product_name": "Alpina, bon yurt low fat yogurt and fruit rings, vanilla",
+   "_score": null
+  },
+  {
+   "code": "0083322026859",
+   "product_name": "Alpina, low fat yogurt smoothie, cookies and cream",
+   "_score": null
+  },
+  {
+   "code": "0079792062039",
+   "product_name": "Low Fat Frozen Yogurt Bar",
+   "_score": null
+  },
+  {
+   "code": "0092202002784",
+   "product_name": "Low Fat Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0099482450922",
+   "product_name": "365 everyday value, organic low fat greek yogurt dessert bars, strawberry",
+   "_score": null
+  },
+  {
+   "code": "0708820046610",
+   "product_name": "Frozen Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0795709010084",
+   "product_name": "Wallaby organic, organic lowfat yogurt, lemon",
+   "_score": null
+  },
+  {
+   "code": "0044100709326",
+   "product_name": "Low fat frozen yogurt",
+   "_score": null
+  },
+  {
+   "code": "0044100709319",
+   "product_name": "Low fat frozen yogurt",
+   "_score": null
+  },
+  {
+   "code": "0070470005966",
+   "product_name": "Yoplait, go-gurt, low fat yogurt, super punch and hero berry, super punch and hero berry",
+   "_score": null
+  },
+  {
+   "code": "0886926497755",
+   "product_name": "Low Fat Yogurt, Strawberry Banana",
+   "_score": null
+  },
+  {
+   "code": "0021130079278",
+   "product_name": "Greek Nonfat Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0041483039590",
+   "product_name": "Vanilla smooth & creamy frozen low fat yogurt",
+   "_score": null
+  },
+  {
+   "code": "0077890434109",
+   "product_name": "Plain Lowfat Super Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0041190462049",
+   "product_name": "Shoprite, low fat yogurt, strawberry, banana",
+   "_score": null
+  },
+  {
+   "code": "0092202002791",
+   "product_name": "Low Fat Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0084253970044",
+   "product_name": "Non-dairy low fat coconut yogurt",
+   "_score": null
+  },
+  {
+   "code": "0081312300019",
+   "product_name": "Green valley organics, low fat yogurt, honey",
+   "_score": null
+  },
+  {
+   "code": "0071043007851",
+   "product_name": "Strawberry Raspberry Low Fat Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0011213515038",
+   "product_name": "Original low fat yogurt",
+   "_score": null
+  },
+  {
+   "code": "0851587003782",
+   "product_name": "Low Fat Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0092202002692",
+   "product_name": "Low Fat Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0689544081784",
+   "product_name": "Fage total lowfat greek strained yogurt blood orange",
+   "_score": null
+  },
+  {
+   "code": "0687652200783",
+   "product_name": "Low Fat Goat Yogurt",
+   "_score": null
+  },
+  {
+   "code": "0708820415133",
+   "product_name": "Blended blueberry, blueberry",
+   "_score": null
+  },
+  {
+   "code": "0741643008373",
+   "product_name": "Lowes foods, low fat frozen yogurt, vanilla",
+   "_score": null
+  }
+ ]
+}

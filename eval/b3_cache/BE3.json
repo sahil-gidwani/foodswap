@@ -1,0 +1,505 @@
+{
+ "query": "categories:\"en:sweetened-beverages\" AND countries:\"en:united-states\" AND NOT allergens:\"en:milk\" AND NOT traces:\"en:milk\"",
+ "fetched": "2026-11-30",
+ "hits": [
+  {
+   "code": "5449000214799",
+   "product_name": "Coca-Cola sans sucres",
+   "_score": null
+  },
+  {
+   "code": "5449000054227",
+   "product_name": "Coca-Cola Original Taste",
+   "_score": null
+  },
+  {
+   "code": "5449000000439",
+   "product_name": "Coca Cola Original Taste 1.5L",
+   "_score": null
+  },
+  {
+   "code": "90162602",
+   "product_name": "Red Bull Energy Drink",
+   "_score": null
+  },
+  {
+   "code": "42105220",
+   "product_name": "Coca Cola",
+   "_score": null
+  },
+  {
+   "code": "8002270416972",
+   "product_name": "SAN PELLEGRINO CIAO boisson gazeuse aromatis\u00e9e P\u00eache 33cl",
+   "_score": null
+  },
+  {
+   "code": "04963406",
+   "product_name": "Coke Original Taste",
+   "_score": null
+  },
+  {
+   "code": "8850389100684",
+   "product_name": "Mogu lychee",
+   "_score": null
+  },
+  {
+   "code": "07831504",
+   "product_name": "Dr Pepper",
+   "_score": null
+  },
+  {
+   "code": "8850389111352",
+   "_score": null
+  },
+  {
+   "code": "04913207",
+   "product_name": "Soda Lemon-lime",
+   "_score": null
+  },
+  {
+   "code": "0889392000313",
+   "product_name": "SPARKLING ORANGE",
+   "_score": null
+  },
+  {
+   "code": "0611269991000",
+   "product_name": "Energy Drink",
+   "_score": null
+  },
+  {
+   "code": "0049000061017",
+   "product_name": "Coca-Cola Original Taste",
+   "_score": null
+  },
+  {
+   "code": "5449000046413",
+   "product_name": "Schweppes",
+   "_score": null
+  },
+  {
+   "code": "0070847811169",
+   "product_name": "Monster Energy",
+   "_score": null
+  },
+  {
+   "code": "01201303",
+   "product_name": "Pepsi",
+   "_score": null
+  },
+  {
+   "code": "0842595135084",
+   "product_name": "Sparkling Energy",
+   "_score": null
+  },
+  {
+   "code": "04904500",
+   "product_name": "Diet Coke",
+   "_score": null
+  },
+  {
+   "code": "0016229901226",
+   "product_name": "Lychee Drink",
+   "_score": null
+  },
+  {
+   "code": "0724190812877",
+   "product_name": "Prebiotic Soda Drink",
+   "_score": null
+  },
+  {
+   "code": "0049000024685",
+   "product_name": "Original Taste Soda",
+   "_score": null
+  },
+  {
+   "code": "0709586514894",
+   "product_name": "Raspberry Bubbly Soda",
+   "_score": null
+  },
+  {
+   "code": "07811403",
+   "product_name": "Ginger Ale",
+   "_score": null
+  },
+  {
+   "code": "0049000014273",
+   "product_name": "Fanta Pineapple",
+   "_score": null
+  },
+  {
+   "code": "0049000050103",
+   "product_name": "Coca Cola",
+   "_score": null
+  },
+  {
+   "code": "04904403",
+   "product_name": "Coke 20z",
+   "_score": null
+  },
+  {
+   "code": "07832309",
+   "product_name": "Diet Dr Pepper",
+   "_score": null
+  },
+  {
+   "code": "0786162150004",
+   "product_name": "A\u00e7ai-Blueberry-Pomegranate XXX Nutrient Enhanced Water",
+   "_score": null
+  },
+  {
+   "code": "0025000044984",
+   "product_name": "Simply Lemonade",
+   "_score": null
+  },
+  {
+   "code": "0611269818994",
+   "product_name": "Energy Drink",
+   "_score": null
+  },
+  {
+   "code": "8711200454792",
+   "product_name": "Th\u00e9 infus\u00e9 glac\u00e9 bio saveur menthe du Maroc",
+   "_score": null
+  },
+  {
+   "code": "01208500",
+   "product_name": "Mountain Dew",
+   "_score": null
+  },
+  {
+   "code": "5949000500040",
+   "product_name": "CU GUST DE LAM",
+   "_score": null
+  },
+  {
+   "code": "5060639127108",
+   "product_name": "Pacific Punch",
+   "_score": null
+  },
+  {
+   "code": "0858176002317",
+   "product_name": "Powerade",
+   "_score": null
+  },
+  {
+   "code": "0049000004632",
+   "product_name": "Coca-Cola",
+   "_score": null
+  },
+  {
+   "code": "0810063712471",
+   "product_name": "Shirley Temple",
+   "_score": null
+  },
+  {
+   "code": "0052000328684",
+   "product_name": "Lemon Lime",
+   "_score": null
+  },
+  {
+   "code": "04976400",
+   "product_name": "Sprite Lemon-Lime",
+   "_score": null
+  },
+  {
+   "code": "0052000135176",
+   "product_name": "Gatorade Thirst Quencher",
+   "_score": null
+  },
+  {
+   "code": "0858176002270",
+   "product_name": "PEACH MANGO SPORTS DRINK",
+   "_score": null
+  },
+  {
+   "code": "0087703138322",
+   "product_name": "Aloe",
+   "_score": null
+  },
+  {
+   "code": "0078000082401",
+   "product_name": "Dr Pepper",
+   "_score": null
+  },
+  {
+   "code": "0613008724221",
+   "product_name": "Arizona Green Tea With Ginseng And Honey",
+   "_score": null
+  },
+  {
+   "code": "01213104",
+   "product_name": "Mountain Dew",
+   "_score": null
+  },
+  {
+   "code": "07818707",
+   "product_name": "Root Beer",
+   "_score": null
+  },
+  {
+   "code": "0052000324815",
+   "product_name": "THIRST QUENCHER",
+   "_score": null
+  },
+  {
+   "code": "0052000208443",
+   "product_name": "Gatorade wide mouth cool blue",
+   "_score": null
+  },
+  {
+   "code": "0041570056219",
+   "product_name": "almondmilk",
+   "_score": null
+  },
+  {
+   "code": "01212901",
+   "product_name": "Pepsi",
+   "_score": null
+  },
+  {
+   "code": "0049000061062",
+   "product_name": "LEMON-LIME",
+   "_score": null
+  },
+  {
+   "code": "0786162010001",
+   "product_name": "vitamin water dragonfruit power-c",
+   "_score": null
+  },
+  {
+   "code": "3124480184337",
+   "product_name": "Orangina",
+   "_score": null
+  },
+  {
+   "code": "0052000208061",
+   "product_name": "THIRST QUENCHER FRUIT PUNCH",
+   "_score": null
+  },
+  {
+   "code": "0813694026696",
+   "product_name": "KULA WATERMELON",
+   "_score": null
+  },
+  {
+   "code": "8901764042270",
+   "product_name": "Thumbs Up 750ml",
+   "_score": null
+  },
+  {
+   "code": "0049000067729",
+   "product_name": "Fanta Berry",
+   "_score": null
+  },
+  {
+   "code": "0050200013171",
+   "product_name": "SunnyD Tangy Original",
+   "_score": null
+  },
+  {
+   "code": "0842595138290",
+   "product_name": "Bloom Pop",
+   "_score": null
+  },
+  {
+   "code": "0810085812180",
+   "product_name": "Orange Cream Energy Ghost",
+   "_score": null
+  },
+  {
+   "code": "0052000135138",
+   "product_name": "FRUIT PUNCH",
+   "_score": null
+  },
+  {
+   "code": "0858176002799",
+   "product_name": "LYTE SPORTS DRINK PEACH MANGO",
+   "_score": null
+  },
+  {
+   "code": "9008700236584",
+   "product_name": "Eistee Pfirsich",
+   "_score": null
+  },
+  {
+   "code": "0052000122473",
+   "product_name": "Fruit Punch",
+   "_score": null
+  },
+  {
+   "code": "0078000033489",
+   "product_name": "Dr Pepper & Cream Soda",
+   "_score": null
+  },
+  {
+   "code": "0810063710309",
+   "product_name": "Doc Pop",
+   "_score": null
+  },
+  {
+   "code": "0052000208078",
+   "product_name": "Gatorade Thirst Quencher, Orange",
+   "_score": null
+  },
+  {
+   "code": "0076183003107",
+   "product_name": "kiwi strawberry flavored juice drink",
+   "_score": null
+  },
+  {
+   "code": "0786162002976",
+   "product_name": "Zero Sugar Lemonade Squeezed",
+   "_score": null
+  },
+  {
+   "code": "0889392003628",
+   "product_name": "Sparkling Watermelon",
+   "_score": null
+  },
+  {
+   "code": "01255906",
+   "product_name": "Wild Cherry",
+   "_score": null
+  },
+  {
+   "code": "0052000328660",
+   "product_name": "THIRST QUENCHER",
+   "_score": null
+  },
+  {
+   "code": "0052000135145",
+   "product_name": "THIRST QUENCHER",
+   "_score": null
+  },
+  {
+   "code": "0611269716467",
+   "product_name": "Red Bull Sugarfree",
+   "_score": null
+  },
+  {
+   "code": "01206201",
+   "product_name": "mountain dew code red",
+   "_score": null
+  },
+  {
+   "code": "0048500206034",
+   "product_name": "100% Orange Juice",
+   "_score": null
+  },
+  {
+   "code": "0052000135152",
+   "product_name": "Gatorade Thirst Quencher Lemon-Lime",
+   "_score": null
+  },
+  {
+   "code": "01275900",
+   "product_name": "Ice tea",
+   "_score": null
+  },
+  {
+   "code": "01231003",
+   "product_name": "Wild cherry",
+   "_score": null
+  },
+  {
+   "code": "0049000079357",
+   "product_name": "Powerade Mountain Berry Blast",
+   "_score": null
+  },
+  {
+   "code": "0810063711481",
+   "product_name": "Cream Soda",
+   "_score": null
+  },
+  {
+   "code": "0012000130311",
+   "product_name": "Mountain Dew Baja Blast Tropical Lime",
+   "_score": null
+  },
+  {
+   "code": "8050327350038",
+   "product_name": "Lemon Soda",
+   "_score": null
+  },
+  {
+   "code": "0041152102730",
+   "product_name": "Organic Strawberry Lemonade",
+   "_score": null
+  },
+  {
+   "code": "0011152225654",
+   "product_name": "Lychee flavor carbonated soft drink",
+   "_score": null
+  },
+  {
+   "code": "0052000103120",
+   "product_name": "Glacier Cherry",
+   "_score": null
+  },
+  {
+   "code": "0813694026658",
+   "product_name": "Brasilia Blueberry",
+   "_score": null
+  },
+  {
+   "code": "0049000053418",
+   "product_name": "Coke Original Taste",
+   "_score": null
+  },
+  {
+   "code": "5449000322142",
+   "product_name": "orange",
+   "_score": null
+  },
+  {
+   "code": "0052000208054",
+   "product_name": "THIRST QUENCHER LEMON LIME",
+   "_score": null
+  },
+  {
+   "code": "0836093011506",
+   "product_name": "Sparkling Juice Beverage",
+   "_score": null
+  },
+  {
+   "code": "8809125063011",
+   "product_name": "Aloe Vera Drink",
+   "_score": null
+  },
+  {
+   "code": "50107438",
+   "product_name": "Sparkling Flavoured Soft Drink",
+   "_score": null
+  },
+  {
+   "code": "0087684000991",
+   "product_name": "Strawberry Kiwi",
+   "_score": null
+  },
+  {
+   "code": "0810063710316",
+   "product_name": "Lemon Lime Soda",
+   "_score": null
+  },
+  {
+   "code": "07827404",
+   "product_name": "Sunkist Orange Soda",
+   "_score": null
+  },
+  {
+   "code": "0052000135190",
+   "product_name": "Glacier Freeze",
+   "_score": null
+  },
+  {
+   "code": "0052000043549",
+   "product_name": "Gatorade Zero Glacier Freeze",
+   "_score": null
+  },
+  {
+   "code": "0052000043280",
+   "product_name": "Gatorade Zero Glacier Freeze",
+   "_score": null
+  }
+ ]
+}

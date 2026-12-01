@@ -1,0 +1,505 @@
+{
+ "query": "categories:\"en:pretzel\" AND countries:\"en:united-states\" AND NOT allergens:\"en:milk\" AND NOT traces:\"en:milk\"",
+ "fetched": "2026-11-30",
+ "hits": [
+  {
+   "code": "0096619336753",
+   "product_name": "Peanut Butter Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0028400047685",
+   "product_name": "Tiny Twists Original",
+   "_score": null
+  },
+  {
+   "code": "0855712008116",
+   "product_name": "Dot's Homestyle Pretzels",
+   "_score": null
+  },
+  {
+   "code": "00006910",
+   "product_name": "Peanut Butter Filled Pretzel Nuggets",
+   "_score": null
+  },
+  {
+   "code": "0077975082102",
+   "product_name": "Mini Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0049508001409",
+   "product_name": "Pretzel Crisps Original",
+   "_score": null
+  },
+  {
+   "code": "0077975080061",
+   "product_name": "MINI PRETZELS",
+   "_score": null
+  },
+  {
+   "code": "4099100031706",
+   "product_name": "Pretzels filled with Peanut Butter",
+   "_score": null
+  },
+  {
+   "code": "0077975089156",
+   "product_name": "Mini Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0028400047708",
+   "product_name": "Sticks Original",
+   "_score": null
+  },
+  {
+   "code": "0079927110116",
+   "product_name": "Splits Original",
+   "_score": null
+  },
+  {
+   "code": "0077975022177",
+   "product_name": "Mini Pretzels",
+   "_score": null
+  },
+  {
+   "code": "00804219",
+   "product_name": "MINI RETZEL TWISTS",
+   "_score": null
+  },
+  {
+   "code": "0028400040068",
+   "product_name": "Tiny Twists Original Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0855712008796",
+   "product_name": "Honey Mustard Flavored Seasoned Pretzel Twists",
+   "_score": null
+  },
+  {
+   "code": "0078742044149",
+   "product_name": "Peanut Butter Filled Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0077975080030",
+   "product_name": "Sourdough Hard Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0077975080047",
+   "product_name": "Sourdough Nibblers",
+   "_score": null
+  },
+  {
+   "code": "0041780192059",
+   "product_name": "Pretzel Rods",
+   "_score": null
+  },
+  {
+   "code": "4099100064247",
+   "product_name": "Pretzel Slims Everything",
+   "_score": null
+  },
+  {
+   "code": "0077975034064",
+   "product_name": "RODS PRETZELS",
+   "_score": null
+  },
+  {
+   "code": "0810031480326",
+   "product_name": "Peanut butter pretzels",
+   "_score": null
+  },
+  {
+   "code": "0077975022313",
+   "product_name": "Mini Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0079927110413",
+   "product_name": "Multi-Grain Pretzel Splits",
+   "_score": null
+  },
+  {
+   "code": "00736602",
+   "product_name": "ube pretzels",
+   "_score": null
+  },
+  {
+   "code": "4061461259341",
+   "product_name": "Pretzels Sticks",
+   "_score": null
+  },
+  {
+   "code": "0077975034071",
+   "product_name": "Sourdough Nibbler Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0856369004926",
+   "product_name": "Maple Almond Butter Filled Pretzel Nuggets",
+   "_score": null
+  },
+  {
+   "code": "0667888397235",
+   "product_name": "bretzel b\u00e2tonnets",
+   "_score": null
+  },
+  {
+   "code": "0077975080078",
+   "product_name": "SNAPS PRETZELS",
+   "_score": null
+  },
+  {
+   "code": "0854946007773",
+   "product_name": "PB&J Berry Filled Pretzel Nuggets",
+   "_score": null
+  },
+  {
+   "code": "0078742222585",
+   "product_name": "Pretzel mini twists",
+   "_score": null
+  },
+  {
+   "code": "0077975092712",
+   "product_name": "Itty Bitty Minis",
+   "_score": null
+  },
+  {
+   "code": "0041780202680",
+   "product_name": "Sourdough specials",
+   "_score": null
+  },
+  {
+   "code": "4061461259358",
+   "product_name": "Pretzels Mini Twists",
+   "_score": null
+  },
+  {
+   "code": "0078742222578",
+   "product_name": "Crispy Pretzel Sticks",
+   "_score": null
+  },
+  {
+   "code": "00707213",
+   "product_name": "Almond Butter Filled Pretzel Nuggets",
+   "_score": null
+  },
+  {
+   "code": "0078742030616",
+   "product_name": "Ultra Thin Pretzel Sticks",
+   "_score": null
+  },
+  {
+   "code": "4099100031522",
+   "product_name": "Pretzels Mini Twists",
+   "_score": null
+  },
+  {
+   "code": "0079927080112",
+   "product_name": "Original Sea Salt Sprouted 100% Whole Grain Wheat Pretzel Splits",
+   "_score": null
+  },
+  {
+   "code": "0049508252917",
+   "product_name": "Bites thin & Crunchy pretzel snacks sea salt",
+   "_score": null
+  },
+  {
+   "code": "0077975034040",
+   "product_name": "Unsalted Mini Pretzels",
+   "_score": null
+  },
+  {
+   "code": "4099100032727",
+   "product_name": "Pretzels Honey Wheat",
+   "_score": null
+  },
+  {
+   "code": "00877770",
+   "product_name": "Thin & Crunchy Pretzel Slims",
+   "_score": null
+  },
+  {
+   "code": "0077975093979",
+   "product_name": "Gluten Free Pretzel Rods",
+   "_score": null
+  },
+  {
+   "code": "0077975082126",
+   "product_name": "Sticks Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0854946007490",
+   "product_name": "Creamy peanut butter filled pretzel nuggets",
+   "_score": null
+  },
+  {
+   "code": "0077975096482",
+   "product_name": "Braided Twist Honey Wheat",
+   "_score": null
+  },
+  {
+   "code": "0028400017190",
+   "product_name": "Rold Gold Thins Original",
+   "_score": null
+  },
+  {
+   "code": "0077975027981",
+   "product_name": "Mini Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0070552502000",
+   "product_name": "Pretzel sticks",
+   "_score": null
+  },
+  {
+   "code": "0049508250753",
+   "product_name": "Organic original pretzel crisps",
+   "_score": null
+  },
+  {
+   "code": "0070415101616",
+   "product_name": "Mini Pretzels",
+   "_score": null
+  },
+  {
+   "code": "04448606",
+   "product_name": "Chocolate Grahams",
+   "_score": null
+  },
+  {
+   "code": "0049508004202",
+   "product_name": "Pretzel crujiente sabor Original envase 85 g",
+   "_score": null
+  },
+  {
+   "code": "0077975022191",
+   "product_name": "Sticks Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0077975034095",
+   "product_name": "Sticks Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0760295004236",
+   "product_name": "French Dijon pretzel braids",
+   "_score": null
+  },
+  {
+   "code": "0850008237904",
+   "product_name": "Dark Chocolate Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0041780192622",
+   "product_name": "Halloween Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0041220841929",
+   "product_name": "Pretzels Mini Twists",
+   "_score": null
+  },
+  {
+   "code": "0812541030466",
+   "product_name": "Pretzel nuggets",
+   "_score": null
+  },
+  {
+   "code": "0099482540661",
+   "product_name": "Sea Salt Pretzel Flats",
+   "_score": null
+  },
+  {
+   "code": "0975875080047",
+   "_score": null
+  },
+  {
+   "code": "0891552002037",
+   "product_name": "Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0011110091420",
+   "product_name": "Mini Twist Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0085239817681",
+   "product_name": "Peanut Butter Filled Pretzels",
+   "_score": null
+  },
+  {
+   "code": "4099100032710",
+   "product_name": "Pretzels Rods",
+   "_score": null
+  },
+  {
+   "code": "0865834000028",
+   "product_name": "Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0856369004445",
+   "product_name": "Gluten Free Sea Salt Pretzel Sticks",
+   "_score": null
+  },
+  {
+   "code": "4099100031546",
+   "product_name": "Pretzels Sticks",
+   "_score": null
+  },
+  {
+   "code": "0810031480289",
+   "product_name": "Reese's Filled Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0049705109632",
+   "product_name": "Peanut Butter Filled Pretzels",
+   "_score": null
+  },
+  {
+   "code": "4099100031539",
+   "product_name": "Pretzels Mini Twists",
+   "_score": null
+  },
+  {
+   "code": "0077890468661",
+   "product_name": "PEANUT BUTTER FILLED PRETZEL NUGGETS",
+   "_score": null
+  },
+  {
+   "code": "0070271003789",
+   "product_name": "Peanut Butter Filled Pretzel Nuggets",
+   "_score": null
+  },
+  {
+   "code": "0856369004643",
+   "product_name": "Sea Salt Pretzel Twists",
+   "_score": null
+  },
+  {
+   "code": "0064100126145",
+   "product_name": "FLIPSIDES One side pretzel, one side cracker",
+   "_score": null
+  },
+  {
+   "code": "0819021011205",
+   "product_name": "EVERYTHING THINS",
+   "_score": null
+  },
+  {
+   "code": "0077975082119",
+   "product_name": "Snaps Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0855036005488",
+   "product_name": "NY thin pretzels",
+   "_score": null
+  },
+  {
+   "code": "0070552502444",
+   "product_name": "Seasoned pretzels mini twists garlic and onion",
+   "_score": null
+  },
+  {
+   "code": "0041780002471",
+   "product_name": "Hards Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0099482428945",
+   "product_name": "365 everyday value, organic crunchy pretzel sticks",
+   "_score": null
+  },
+  {
+   "code": "0049508006770",
+   "product_name": "Pretzel chips",
+   "_score": null
+  },
+  {
+   "code": "0860012278206",
+   "product_name": "Power Twists Pretzels Sea Salt",
+   "_score": null
+  },
+  {
+   "code": "0049705105993",
+   "product_name": "Petite Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0891552002013",
+   "product_name": "Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0195515036979",
+   "product_name": "FILLED PRETZELS Peanut Butter",
+   "_score": null
+  },
+  {
+   "code": "0077975094228",
+   "product_name": "Rounds",
+   "_score": null
+  },
+  {
+   "code": "0077975094808",
+   "product_name": "Twisted Pretzel Sticks Jalape\u00f1o Ranch",
+   "_score": null
+  },
+  {
+   "code": "0072600041196",
+   "product_name": "Pretzel Thins",
+   "_score": null
+  },
+  {
+   "code": "0077975091852",
+   "product_name": "Halloween Mini Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0077975082683",
+   "product_name": "Mini Pretzels",
+   "_score": null
+  },
+  {
+   "code": "0070271003758",
+   "product_name": "Peanut Butter Filled Pretzel Nuggets",
+   "_score": null
+  },
+  {
+   "code": "0078742022932",
+   "product_name": "Pretzel Rods",
+   "_score": null
+  },
+  {
+   "code": "0673316194710",
+   "product_name": "Pretzel Bites",
+   "_score": null
+  },
+  {
+   "code": "0850031719446",
+   "product_name": "Original",
+   "_score": null
+  },
+  {
+   "code": "0049508252894",
+   "product_name": "bites thin & crunchy pretzel snacks Honey Mustard",
+   "_score": null
+  },
+  {
+   "code": "0041820820867",
+   "product_name": "Peanut Butter Pretzels",
+   "_score": null
+  }
+ ]
+}
