@@ -1,6 +1,6 @@
 # 06 · Retrieval and ranking
 
-**Use:** design. Sections 2–5 (indexing, keyword and meaning-based search, fusion) are implemented in `foodswap/search.py`; scoring (section 6) and diversity (section 7) are next.
+**Use:** design. Sections 2–5 (indexing, keyword and meaning-based search, fusion) are implemented in `foodswap/search.py`. Scoring (section 6: candidate set, S = αR + βC + γN, N by within-category percentiles) is in `foodswap/rank.py`, with starting weights α 0.4, β 0.3, γ 0.3 until they are tuned on dev. Family collapse and MMR (section 7, λ 0.7 until tuned) are in `rank.py` too, and the why-not list (section 9) and the B1 keyword baseline are in `foodswap/recommend.py`, which runs the whole pipeline.
 **Read by:** RANK role (owner); everyone for the scoring formula in section 6.
 **Last updated:** 2026-11-14.
 

@@ -115,11 +115,11 @@ def dense_texts(products, category_name):
 class Search:
     """Loads a corpus and its indexes once, then answers queries."""
 
-    def __init__(self, corpus="products"):
+    def __init__(self, corpus="products", columns=COLUMNS):
         from sentence_transformers import SentenceTransformer
 
         folder = INDEX_DIR / corpus
-        self.products = pd.read_parquet(CORPUS_DIR / f"{corpus}.parquet", columns=COLUMNS)
+        self.products = pd.read_parquet(CORPUS_DIR / f"{corpus}.parquet", columns=list(columns))
         self.keyword = {field: bm25s.BM25.load(folder / f"bm25_{field}", mmap=True) for field in FIELD_WEIGHTS}
         self.vectors = np.load(folder / "dense.npy").astype(np.float32)
         self.model = SentenceTransformer(MODEL)
@@ -129,6 +129,13 @@ class Search:
         if not tokens:
             return np.zeros(len(self.products), dtype=np.float32)
         return sum(weight * self.keyword[field].get_scores(tokens) for field, weight in FIELD_WEIGHTS.items())
+
+    def name_scores(self, text):
+        """BM25 over the name field only (name, generic name, brand): for looking up a reference product."""
+        tokens = bm25s.tokenize([text], stopwords="en", stemmer=STEMMER, return_ids=False, show_progress=False)[0]
+        if not tokens:
+            return np.zeros(len(self.products), dtype=np.float32)
+        return self.keyword["name"].get_scores(tokens)
 
     def dense_scores(self, text):
         query = self.model.encode([QUERY_PREFIX + text], normalize_embeddings=True, convert_to_numpy=True)[0]

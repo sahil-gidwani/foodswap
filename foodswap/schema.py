@@ -32,4 +32,5 @@ class ParsedRequest:
     hard: tuple[Constraint, ...] = ()
     goals: tuple[NutrientGoal, ...] = ()
     negated_terms: tuple[str, ...] = ()  # excluded words; never searched for
-    clarifications: tuple[str, ...] = ()  # questions to show the user
+    clarifications: tuple[str, ...] = ()  # what was not applied, and what the user could say instead
+    notes: tuple[str, ...] = ()  # how an ambiguous word was read ("nuts" means peanuts and tree nuts)

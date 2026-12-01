@@ -1,6 +1,6 @@
 # 05 · Query understanding
 
-**Use:** design.
+**Use:** design. Implemented in `foodswap/parse.py`, tests in `tests/test_parse.py`. Type terms come from a hand-written list (`TYPE_WORDS`) rather than the category taxonomy: matching every taxonomy name would turn words like "almonds" or "chocolate" into product types.
 **Read by:** QUX role (owner); EVAL for scenario writing; RANK for section 6.
 **Last updated:** 2026-11-10.
 

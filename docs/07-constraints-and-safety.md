@@ -1,6 +1,6 @@
 # 07 · Constraints and safety
 
-**Use:** design. This is the safety-critical part of the system; changes need a second reviewer and an entry in [decisions.md](decisions.md).
+**Use:** design. This is the safety-critical part of the system; changes need a second reviewer and an entry in [decisions.md](decisions.md). Query-time checks (ingredient exclusions, numeric limits, and combining every verdict into eligibility) are in `foodswap/constraints.py`, tests in `tests/test_constraints.py`.
 **Read by:** QUX role (owner of the evidence builder); EVAL (owner of the vocabulary, T3.1); everyone for sections 8–9.
 **Last updated:** 2026-11-14. The allergen check is implemented in `foodswap/allergens.py` and runs inside `python -m foodswap.data build`; tests are in `tests/test_allergens.py`.
 

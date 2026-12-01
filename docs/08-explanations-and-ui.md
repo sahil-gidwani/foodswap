@@ -1,6 +1,6 @@
 # 08 · Explanations and UI
 
-**Use:** design.
+**Use:** design. The templates (section 2) are in `foodswap/explain.py`, with the faithfulness test over 1,000 random pairs and the wording lint in `tests/test_explain.py`. One addition: when two values round to the same displayed number, the line says "about the same" instead of claiming a difference. The search page (section 4.1) and the why-not drawer (section 3) are in `app.py`, with a "plain keyword search" toggle standing in for the compare page (4.2). The labeling page (4.3) and demo mode (section 6) are not built yet.
 **Read by:** QUX role (owner); EVAL for the labeling page; everyone before recording the video.
 **Last updated:** 2026-11-10.
 
