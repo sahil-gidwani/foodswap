@@ -56,6 +56,8 @@ A **question** is one product plus what the person wants. A computer program cho
 
 The program only chose questions where at least five possible swaps exist, and it picked them at random so nobody could choose easy ones.
 
+**The 12 questions come from 12 different food categories** (for example granola, breakfast cereal, yogurt, crackers, chips, cookies, chocolate, nut butters, bread, cheese, soda and snack bars), one question per category. This keeps the test varied, so the result doesn't depend on one kind of food. Allergen questions are given to categories where products commonly contain allergens (cookies: wheat and eggs; chocolate: milk and soy; granola: peanuts and tree nuts). If a category can't produce a valid question, another category is used instead; only as a last resort may one category have two questions. Any replacement is reported. With one question per category, the results show how the versions do across many kinds of food, not how they do for any single category.
+
 ### 3.2 The suggestions
 
 Each of the three versions suggests **5 products** for each question:
@@ -315,7 +317,7 @@ Only step 3 differs between the versions.
 
 | Command | Output |
 |---|---|
-| `python -m foodswap.eval make-questions --seed 42` | `eval/questions.json` (12 questions + 2–3 practice questions); questions with fewer than five possible swaps are replaced and counted |
+| `python -m foodswap.eval make-questions --seed 42` | `eval/questions.json` (12 questions + 2–3 practice questions). One question per food category, 12 categories; 4 questions of each kind, each kind in different categories; allergen questions only in categories where the chosen product contains the allergen. Questions with fewer than five possible swaps are replaced by another category (at most two questions per category, as a last resort); replacements are counted and reported. |
 | `python -m foodswap.eval run-versions eval/questions.json` | `eval/runs/bm25.txt`, `meaning.txt`, `rrf.txt` (TREC run format) |
 | `python -m foodswap.eval make-sheets` | `eval/sheet_alex.csv`, `eval/sheet_sam.csv` (different random orders, no versions), `eval/hidden_key.csv` |
 | `python -m foodswap.eval agree` | Agreement (raw and weighted Cohen's κ) before discussion; list of differences; after settling, `eval/qrels.txt` |
