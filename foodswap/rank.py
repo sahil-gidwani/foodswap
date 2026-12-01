@@ -26,10 +26,10 @@ DEPTH = 200
 
 @dataclass(frozen=True)
 class Weights:
-    # Starting values, not tuned yet: the proposal tunes them on the dev scenarios only.
-    alpha: float = 0.4  # relevance to the request
-    beta: float = 0.3  # similarity to the reference product
-    gamma: float = 0.3  # nutrient improvement
+    # Chosen on the dev scenarios (docs/decisions.md D-028, eval/tuned.json); the starting values were 0.4 / 0.3 / 0.3.
+    alpha: float = 0.2  # relevance to the request
+    beta: float = 0.2  # similarity to the reference product
+    gamma: float = 0.6  # nutrient improvement
 
     def __post_init__(self):
         values = (self.alpha, self.beta, self.gamma)
@@ -116,7 +116,7 @@ def score(candidates, relevance, similarity, reference, goals, population, weigh
 
 
 MMR_POOL = 50
-MMR_LAMBDA = 0.7  # a starting value; the proposal tunes it on dev among 0.5, 0.7, 0.9 and 1.0
+MMR_LAMBDA = 0.5  # chosen on dev among 0.5, 0.7, 0.9 and 1.0 (D-028); the starting value was 0.7
 
 
 def mmr(ranked, vectors, k, lam=MMR_LAMBDA, pool=MMR_POOL):

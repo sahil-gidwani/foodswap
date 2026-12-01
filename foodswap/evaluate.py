@@ -355,6 +355,25 @@ def read_grades(split):
     folder = sheets_folder(split)
     # keep_default_na=False: "n/a" must stay the text "n/a", and a blank must stay blank (an error).
     g = [pd.read_csv(folder / f"grader{i}.csv", dtype=str, keep_default_na=False) for i in (1, 2)]
+    # Every pooled item must come back exactly once from each grader. Sheets edited by hand or by a
+    # chat model can lose rows, duplicate them, or turn barcodes into numbers (dropping leading zeros),
+    # so match on the barcode without leading zeros and fail loudly on anything missing or extra.
+    key = pd.read_csv(folder / "key.csv", dtype=str, keep_default_na=False)
+    pool = key[["qid", "code"]].drop_duplicates()
+    canonical = {(q, c.lstrip("0")): c for q, c in pool.itertuples(index=False)}
+    for i, sheet in enumerate(g, 1):
+        sheet["code"] = [canonical.get((q, str(c).strip().lstrip("0")), str(c).strip())
+                         for q, c in zip(sheet.qid.str.strip(), sheet.code)]
+        sheet["qid"] = sheet.qid.str.strip()
+        pairs = list(zip(sheet.qid, sheet.code))
+        expected = set(map(tuple, pool.values))
+        missing = expected - set(pairs)
+        extra = set(pairs) - expected
+        dupes = len(pairs) - len(set(pairs))
+        if missing or extra or dupes:
+            sys.exit(f"grader{i}.csv: {len(missing)} pooled rows missing, {len(extra)} unknown rows, "
+                     f"{dupes} duplicated rows. Every row of the original sheet must come back exactly once."
+                     + (f" First missing: {sorted(missing)[:3]}" if missing else ""))
     merged = g[0].merge(g[1], on=["qid", "code"], suffixes=("_1", "_2"))
     for i in (1, 2):
         marks = merged[f"{MARK}_{i}"].str.strip()

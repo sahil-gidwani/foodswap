@@ -168,3 +168,9 @@ Each entry records the context, the decision and its consequences. Entries D-001
 ### D-021 · Documentation structure
 
 - **Decision.** Fifteen planning documents. After Nov 10 only [09-evaluation.md](09-evaluation.md), [10-plan.md](10-plan.md) and this log stay live; the others change only through a logged decision. Tasks may be mirrored into GitHub issues using the IDs in [10](10-plan.md).
+
+### D-028 · Final weights chosen within the dev noise band, by nutrient improvement
+
+- **Context.** Tuning on the 12 dev scenarios (grid over the simplex in steps of 0.1, MMR λ in {0.5, 0.7, 0.9, 1.0}) found a flat top: the ten best settings scored 0.624–0.641 nDCG@5. The graders judge substitutability only and are told to ignore nutrition, so nDCG@5 cannot reward the nutrient request and favours a small γ. The nDCG-only winner (α 0.3, β 0.6, γ 0.1, λ 1.0) improved the requested nutrient in 28% of its top-5 results, barely above γ = 0 (23%).
+- **Decision.** Among settings within 0.02 nDCG@5 of the best on dev, choose the one whose top 5 most often improves every requested nutrient. Result: α 0.2, β 0.2, γ 0.6, λ 0.5 (dev nDCG@5 0.627, 100% of top 5 judged, nutrient improved in 52%). Decided on 2026-12-01, before the held-out run; recorded in `eval/tuned.json`, with the nDCG-only winner kept in `eval/tuned_ndcg_only.json`.
+- **Consequences.** The report states the rule and reports both settings' dev numbers. Held-out results use the chosen setting only.
