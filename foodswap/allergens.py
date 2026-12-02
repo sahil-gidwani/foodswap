@@ -31,6 +31,19 @@ WHEAT_WORDS = [
 # The same rule for "flour" listed on its own as an ingredient: "flour, sugar, ..." or "...: flour (...)".
 PLAIN_FLOUR = re.compile(r"(?:^|[,(\[:;])\s*flour\b")
 
+# Words that say what a flour is made of. A flour named with none of them ("unbleached-unbromated flour",
+# "wholegrain flour") can't be shown to be wheat-free; "freefrom" is the placeholder for "gluten free".
+FLOUR_SOURCES = set("""
+    wheat spelt durum semolina kamut einkorn emmer farro triticale graham barley rye malt malted
+    oat oats rice corn maize masa sorghum millet teff buckwheat quinoa amaranth tapioca cassava manioc arrowroot
+    potato potatoes yam taro plantain banana chestnut almond almonds hazelnut cashew pecan walnut pistachio
+    macadamia peanut peanuts coconut soy soya soybean chickpea garbanzo bean beans fava lentil lentils pea peas
+    lupin lupine flax flaxseed linseed hemp sunflower pumpkin sesame seed seeds chia nut nuts carob mesquite
+    acorn konjac cricket guar mustard tiger freefrom
+""".split())
+FLOUR = re.compile(r"\bflours?\b")
+MARKUP = re.compile(r"<[^>]+>")
+
 # "tags": Open Food Facts allergen ids that mean this allergen, whether in the product's allergen
 #         list, its "may contain" list, or inherited by an ingredient through the taxonomy.
 # "root": for wheat, which has no allergen id of its own: any ingredient under en:wheat.
@@ -198,6 +211,35 @@ def mentions(text, allergen):
     if ALLERGENS[allergen].get("plain_flour"):
         found += ["flour" for _ in PLAIN_FLOUR.finditer(text)]
     return found
+
+
+def unnamed_flour(text):
+    """True when an ingredient list has a flour whose grain isn't named in its own ingredient: "unbleached-
+    unbromated flour", "wholegrain flour", "salt, flour". "Rice flour", "whole grain oat flour" and "gluten
+    free flour" name it. On US labels an unnamed flour is usually wheat flour."""
+    if not isinstance(text, str):
+        return False
+    text = FREE_FROM.sub(" freefrom ", MARKUP.sub(" ", text.lower()))
+    for match in FLOUR.finditer(text):
+        ingredient = re.split(r"[^a-z\s-]", text[:match.start()])[-1]  # back to the last comma, bracket, ...
+        if not FLOUR_SOURCES & set(re.findall(r"[a-z]+", ingredient)):
+            return True
+    return False
+
+
+def verdicts(products, allergen):
+    """Each product's verdict (0 FAIL, 1 PASS, 2 UNKNOWN) as stored by the data build, with one rule on top:
+    for wheat and gluten, a PASS whose ingredient list has an unnamed flour is UNKNOWN. The data copy is
+    frozen, so this rule runs here, on every check, rather than in check()."""
+    stored = products[f"allergen_{allergen}"].to_numpy(dtype=int, copy=True)
+    if allergen in ("wheat", "gluten") and "ingredients_text" in products:
+        texts = products.ingredients_text
+        maybe = (stored == Verdict.PASS) & texts.map(lambda t: isinstance(t, str) and "flour" in t.lower()).to_numpy(
+            dtype=bool)
+        for i in maybe.nonzero()[0]:
+            if unnamed_flour(texts.iat[i]):
+                stored[i] = Verdict.UNKNOWN
+    return stored
 
 
 def check(product, allergen, carried):

@@ -1,6 +1,7 @@
+import pandas as pd
 import pytest
 
-from foodswap.allergens import ALLERGENS, check, ingredient_allergens
+from foodswap.allergens import ALLERGENS, check, ingredient_allergens, unnamed_flour, verdicts
 from foodswap.schema import Verdict
 
 # A tiny ingredient taxonomy with the same shape as Open Food Facts': properties sit on a few
@@ -135,3 +136,29 @@ def test_real_mentions_match(allergen, text):
 def test_every_allergen_has_a_tag_or_root():
     for name, spec in ALLERGENS.items():
         assert spec["tags"] or spec.get("root"), name
+
+
+@pytest.mark.parametrize("text", ["unbleached-unbromated flour, water, salt, yeast", "Wholegrain flour, biga starter",
+                                  "water, salt, flour", '<span class="allergen">flour</span>, sugar'])
+def test_a_flour_without_its_grain_named_is_unnamed(text):
+    assert unnamed_flour(text)
+
+
+@pytest.mark.parametrize("text", ["brown rice flour, sugar", "whole grain oat flour", "almond flour, coconut flour",
+                                  "gluten-free all purpose flour (rice flour, potato starch)", "mustard flour, vinegar",
+                                  "flourless chocolate cake", "cauliflower, salt", None])
+def test_a_flour_named_after_its_grain_is_not(text):
+    assert not unnamed_flour(text)
+
+
+def test_an_unnamed_flour_turns_a_wheat_or_gluten_pass_into_unknown():
+    df = pd.DataFrame({"ingredients_text": ["unbleached flour, water", "rice flour, water", "unbleached flour, water"],
+                       "allergen_gluten": [1, 1, 0], "allergen_wheat": [1, 1, 0], "allergen_milk": [1, 1, 1]})
+    assert verdicts(df, "gluten").tolist() == [2, 1, 0]
+    assert verdicts(df, "wheat").tolist() == [2, 1, 0]
+    assert verdicts(df, "milk").tolist() == [1, 1, 1]
+
+
+def test_a_record_without_ingredient_text_keeps_its_stored_verdict():
+    df = pd.DataFrame({"ingredients_text": [float("nan")], "allergen_gluten": [2]})  # one product, as verdict() makes
+    assert verdicts(df, "gluten").tolist() == [2]

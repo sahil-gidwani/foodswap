@@ -1,19 +1,19 @@
-"""Step 5 of the proposal: preference-aware ranking of the eligible products.
+"""Ranking the products that pass every must.
 
     S(p) = α R(p) + β C(p, o) + γ N(p, o),    α + β + γ = 1
 
-R  relevance to the request: the RRF score from search.py, min-max normalized over the candidates
-C  similarity to the reference product o: cosine of the two embeddings, min-max normalized
-N  nutrient improvement over o (D-016): for each goal with direction d (-1 less, +1 more),
+R  relevance: how well the product matches the name of the category searched in (keyword and
+   meaning search fused by RRF, search.py), min-max normalized over the candidates
+C  similarity to your product o: cosine of the two embeddings, min-max normalized
+N  nutrient improvement over o: for each "less" or "more" row with direction d (-1 less, +1 more),
        Δ = d · (P(candidate) − P(reference))
    where P is the percentile of the value among the comparison category's products with the
    same basis (per 100 g or per 100 ml). A missing candidate value scores Δ = −1; a missing
    reference value is compared with the category median (P = 0.5). N is the mean Δ, mapped from
    [−1, 1] to [0, 1]. Without goals N is 0 for everyone: there is no implicit "healthier".
 
-Candidates (D-015) are the top `depth` products by R plus the top `depth` by C, so a product
-with a big nutrient improvement but nothing in common with the request can't win on N alone.
-See docs/06-retrieval-and-ranking.md section 6.
+Candidates are the top `depth` products by R plus the top `depth` by C, so a product with a big
+nutrient improvement but nothing in common with your product can't win on N alone.
 """
 
 from dataclasses import dataclass
@@ -26,7 +26,8 @@ DEPTH = 200
 
 @dataclass(frozen=True)
 class Weights:
-    # Chosen on the dev scenarios (docs/decisions.md D-028, eval/tuned.json); the starting values were 0.4 / 0.3 / 0.3.
+    # Chosen on the 12 development requests of an earlier evaluation (Nov 30, 2026): of the settings with about
+    # the same substitute quality, the one that improved the asked-for nutrients most. Started at 0.4 / 0.3 / 0.3.
     alpha: float = 0.2  # relevance to the request
     beta: float = 0.2  # similarity to the reference product
     gamma: float = 0.6  # nutrient improvement
@@ -96,10 +97,12 @@ def nutrient_deltas(candidates, reference, goals, population):
     return deltas
 
 
-def score(candidates, relevance, similarity, reference, goals, population, weights=Weights()):
+def score(candidates, relevance, similarity, reference, goals, population, weights=Weights(), missed=None):
     """Add R, C, N, S and one delta_<nutrient> column per goal; sorted best first.
 
-    Ties break on scan count, then barcode, as in every system.
+    `missed` counts, per candidate, the shoulds it doesn't meet: candidates that meet every should
+    come first, then those that miss one, and so on; S orders each group. Ties break on scan count,
+    then barcode, as in every system.
     """
     ranked = candidates.copy()
     ranked["R"] = minmax(relevance)
@@ -112,11 +115,12 @@ def score(candidates, relevance, similarity, reference, goals, population, weigh
     else:
         ranked["N"] = 0.0
     ranked["S"] = weights.alpha * ranked.R + weights.beta * ranked.C + weights.gamma * ranked.N
-    return ranked.sort_values(["S", "scans", "code"], ascending=[False, False, True], kind="stable")
+    ranked["missed"] = 0 if missed is None else np.asarray(missed, dtype=int)
+    return ranked.sort_values(["missed", "S", "scans", "code"], ascending=[True, False, False, True], kind="stable")
 
 
 MMR_POOL = 50
-MMR_LAMBDA = 0.5  # chosen on dev among 0.5, 0.7, 0.9 and 1.0 (D-028); the starting value was 0.7
+MMR_LAMBDA = 0.5  # chosen with the weights, among 0.5, 0.7, 0.9 and 1.0; the starting value was 0.7
 
 
 def mmr(ranked, vectors, k, lam=MMR_LAMBDA, pool=MMR_POOL):
@@ -125,19 +129,22 @@ def mmr(ranked, vectors, k, lam=MMR_LAMBDA, pool=MMR_POOL):
         next = argmax over unpicked p of  λ · S(p) − (1 − λ) · max over picked q of cos(p, q)
 
     `vectors` holds one normalized embedding per row of `ranked`, in the same order. λ = 1 keeps the
-    S order exactly. Adds "redundancy": the max cosine to the products picked before it.
+    S order exactly. Adds "redundancy": the max cosine to the products picked before it. A product
+    that misses more shoulds never goes above one that misses fewer.
     """
     top = ranked.head(pool)
     vectors = np.asarray(vectors, dtype=float)[: len(top)]
     if len(top) == 0:
         return top.assign(redundancy=[])
     scores = top.S.to_numpy(dtype=float)
+    missed = top["missed"].to_numpy(dtype=float) if "missed" in top else np.zeros(len(top))
     similarity = vectors @ vectors.T
     picked, redundancy = [0], [0.0]
     closest = similarity[0].copy()
     remaining = list(range(1, len(top)))
     while remaining and len(picked) < k:
-        values = lam * scores[remaining] - (1 - lam) * closest[remaining]
+        # S and cosine both lie within [-1, 1], so a step of 10 per missed should outweighs any trade between them.
+        values = lam * scores[remaining] - (1 - lam) * closest[remaining] - 10 * missed[remaining]
         best = remaining[int(np.argmax(values))]  # ties go to the earlier, higher-S product
         picked.append(best)
         redundancy.append(float(closest[best]))

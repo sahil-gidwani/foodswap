@@ -159,3 +159,19 @@ def test_mmr_remembers_every_earlier_pick():
     vectors = np.array([[1, 0, 0], [0, 1, 0], [0, 1, 0], [0, 0, 1]], dtype=float)
     result = mmr(ranked_with([0.9, 0.85, 0.84, 0.6]), vectors, k=4, lam=0.7)
     assert result.code.tolist() == ["0", "1", "3", "2"]
+
+
+def test_products_that_meet_every_should_come_first_whatever_their_score():
+    cands = frame([2.0, 18.0, 5.0])
+    reference = pd.Series({"sugars": 10.0, "basis": "g"})
+    ranked = score(cands, [0.1, 0.9, 0.5], [0.5, 0.5, 0.5], reference, [], POPULATION, missed=[1, 0, 2])
+    assert ranked.code.tolist() == ["1", "0", "2"]
+    assert ranked.missed.tolist() == [0, 1, 2]
+
+
+def test_mmr_never_lifts_a_product_that_misses_more_shoulds():
+    vectors = np.eye(3)
+    vectors[1] = vectors[0]  # the second product copies the first, so MMR would like to skip it...
+    ranked = ranked_with([0.9, 0.85, 0.8]).assign(missed=[0, 0, 1])
+    result = mmr(ranked, vectors, k=3, lam=0.5)
+    assert result.code.tolist() == ["0", "1", "2"]  # ...but the third misses a should, so it stays last

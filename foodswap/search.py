@@ -6,8 +6,8 @@ Two methods, merged by rank:
   so "fizzy drink" can find "soda" without sharing a word.
 Products that fail a requested allergen exclusion are removed before ranking.
 
-    python -m foodswap.search build [--sample]
-    python -m foodswap.search query "crunchy oat cereal" [--exclude peanuts milk] [--sample]
+    python -m foodswap.search build
+    python -m foodswap.search query "crunchy oat cereal" [--exclude peanuts milk]
 """
 
 import argparse
@@ -20,19 +20,18 @@ import numpy as np
 import pandas as pd
 import Stemmer
 
+from foodswap import allergens
 from foodswap.allergens import ALLERGENS
-from foodswap.data import CORPUS_DIR, DATA_DIR, load_taxonomy
+from foodswap.data import CORPUS_DIR, DATA_DIR, MODEL, MODEL_DIR, MODEL_REVISION, load_taxonomy
 from foodswap.schema import Verdict
 
-INDEX_DIR = DATA_DIR / "index"
+INDEX_DIR = DATA_DIR / "index" / "products"
 
 # Keyword search scores each field separately and adds them up; a match in the name counts most.
-# Starting weights, to be tuned once on the practice scenarios and then shared by every system.
 FIELD_WEIGHTS = {"name": 1.0, "categories": 0.5, "ingredients": 0.3}
 BM25 = {"method": "lucene", "k1": 1.2, "b": 0.75}
 STEMMER = Stemmer.Stemmer("english")
 
-MODEL = "BAAI/bge-small-en-v1.5"
 # The model expects this instruction in front of queries, but not in front of documents.
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 # Product descriptions for the model stay short: the model reads at most 512 tokens.
@@ -48,10 +47,10 @@ COLUMNS = ["code", "name", "brand", "generic_name", "ingredients_text", "categor
 HTML_TAG = re.compile(r"<[^>]+>")
 
 
-def build(corpus="products"):
-    """Build the three keyword indexes and the embedding matrix for a corpus, and save them."""
-    products = pd.read_parquet(CORPUS_DIR / f"{corpus}.parquet", columns=COLUMNS)
-    folder = INDEX_DIR / corpus
+def build():
+    """Build the three keyword indexes and the embedding matrix, and save them."""
+    products = pd.read_parquet(CORPUS_DIR / "products.parquet", columns=COLUMNS)
+    folder = INDEX_DIR
     folder.mkdir(parents=True, exist_ok=True)
     category_name = english_category_names()
     timings = {}
@@ -64,19 +63,26 @@ def build(corpus="products"):
         index.save(folder / f"bm25_{field}")
     timings["keyword_seconds"] = round(time.time() - start, 1)
 
-    from sentence_transformers import SentenceTransformer
-
     start = time.time()
-    vectors = SentenceTransformer(MODEL).encode(
+    vectors = load_model().encode(
         dense_texts(products, category_name), batch_size=64, normalize_embeddings=True,
         convert_to_numpy=True, show_progress_bar=True,
     )
     np.save(folder / "dense.npy", vectors.astype(np.float16))
     timings["dense_seconds"] = round(time.time() - start, 1)
 
-    summary = {"corpus": corpus, "products": len(products), "model": MODEL, **timings}
+    summary = {"products": len(products), "model": MODEL, **timings}
     (folder / "build.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))
+
+
+def load_model():
+    """The embedding model: the copy shipped with the frozen data, or the pinned version from Hugging Face."""
+    from sentence_transformers import SentenceTransformer
+
+    if MODEL_DIR.exists():
+        return SentenceTransformer(str(MODEL_DIR))
+    return SentenceTransformer(MODEL, revision=MODEL_REVISION)
 
 
 def english_category_names():
@@ -113,16 +119,14 @@ def dense_texts(products, category_name):
 
 
 class Search:
-    """Loads a corpus and its indexes once, then answers queries."""
+    """Loads the products and their indexes once, then answers queries."""
 
-    def __init__(self, corpus="products", columns=COLUMNS):
-        from sentence_transformers import SentenceTransformer
-
-        folder = INDEX_DIR / corpus
-        self.products = pd.read_parquet(CORPUS_DIR / f"{corpus}.parquet", columns=list(columns))
+    def __init__(self, columns=COLUMNS):
+        folder = INDEX_DIR
+        self.products = pd.read_parquet(CORPUS_DIR / "products.parquet", columns=list(columns))
         self.keyword = {field: bm25s.BM25.load(folder / f"bm25_{field}", mmap=True) for field in FIELD_WEIGHTS}
         self.vectors = np.load(folder / "dense.npy").astype(np.float32)
-        self.model = SentenceTransformer(MODEL)
+        self.model = load_model()
 
     def keyword_scores(self, text):
         tokens = bm25s.tokenize([text], stopwords="en", stemmer=STEMMER, return_ids=False, show_progress=False)[0]
@@ -145,7 +149,7 @@ class Search:
         """Products that pass every excluded allergen (UNKNOWN doesn't pass), optionally in one category."""
         mask = np.ones(len(self.products), dtype=bool)
         for allergen in exclude:
-            mask &= (self.products[f"allergen_{allergen}"] == Verdict.PASS).to_numpy()
+            mask &= allergens.verdicts(self.products, allergen) == Verdict.PASS
         if category:
             mask &= self.products.categories.map(lambda tags: category in tags).to_numpy()
         return mask
@@ -197,21 +201,18 @@ def rrf(ranked_lists, k=RRF_K):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
-    build_command = commands.add_parser("build")
-    build_command.add_argument("--sample", action="store_true")
+    commands.add_parser("build")
     query = commands.add_parser("query")
     query.add_argument("text")
     query.add_argument("--exclude", nargs="*", default=[], choices=sorted(ALLERGENS))
     query.add_argument("--category")
-    query.add_argument("--sample", action="store_true")
     query.add_argument("-k", type=int, default=10)
     args = parser.parse_args()
 
-    corpus = "sample" if args.sample else "products"
     if args.command == "build":
-        build(corpus)
+        build()
         return
-    results = Search(corpus).search(args.text, args.exclude, args.category, args.k)
+    results = Search().search(args.text, args.exclude, args.category, args.k)
     print(f"{results.attrs['eligible']:,} eligible products")
     print(results.drop(columns="idx").to_string(index=False))
 
