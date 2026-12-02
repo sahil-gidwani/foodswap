@@ -1,0 +1,161 @@
+{
+ "version": "v1",
+ "url": "https://github.com/sahil-gidwani/foodswap/releases/download/data-v1/foodswap-data-v1.tar.gz",
+ "archive_sha256": "fe320551651a9f81d7acfb029aee5b3cc5e46fdd42bc45f158422ebbd0a4a790",
+ "archive_bytes": 409654641,
+ "products": 349308,
+ "source": {
+  "dataset": "openfoodfacts/product-database",
+  "revision": "781426f0f34f14f32f277546a80d5dd431e61185",
+  "sha256": "8a23517a8eb705f67d21e48cf9cdc0a8f39ddd98fb772f1446fa668331dbc83d",
+  "downloaded": "2026-11-14"
+ },
+ "model": {
+  "name": "BAAI/bge-small-en-v1.5",
+  "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+ },
+ "built_with_code": "5a8b443968cf386440af0ea27ce1e9655edf0a71 (with uncommitted changes)",
+ "packed": "2026-12-01",
+ "files": {
+  "corpus/build.json": {
+   "sha256": "b7489fbe06987888c1c2063253ae8620a06e22a09a44315b387c749c02277d9a",
+   "bytes": 2323
+  },
+  "corpus/products.parquet": {
+   "sha256": "b9fa2daf7eacdc3eaf67a5366b8e58a457b75d24ba31f4b4d1cbafcf29a44463",
+   "bytes": 61143804
+  },
+  "index/products/bm25_categories/data.csc.index.npy": {
+   "sha256": "72aca41cad5d8392ab25e621c3100917d90e485d27ea49ba9c1ce7c54ac81d4a",
+   "bytes": 6686924
+  },
+  "index/products/bm25_categories/indices.csc.index.npy": {
+   "sha256": "be2f7061828a15e9fca1f446dd60c653e615b349c52fbf28d815bf201e74fd93",
+   "bytes": 6686924
+  },
+  "index/products/bm25_categories/indptr.csc.index.npy": {
+   "sha256": "17a8d4e5c099c0833895f5aabd89b9c7b013395c1e1ca9407b9abc76c6e75baa",
+   "bytes": 14984
+  },
+  "index/products/bm25_categories/params.index.json": {
+   "sha256": "72e81778de54a7216834095ed234a11e2cce9a6d588ac0250d4d8f0136ddac78",
+   "bytes": 225
+  },
+  "index/products/bm25_categories/vocab.index.json": {
+   "sha256": "936ff4b205641ebf67e814a68661c97dd02af5e23e96b71b8540b27818ffd98e",
+   "bytes": 28787
+  },
+  "index/products/bm25_ingredients/data.csc.index.npy": {
+   "sha256": "00919509cf3be73772563174434467248c89e97fa7d4d54fcb3ab0eadf253396",
+   "bytes": 29901484
+  },
+  "index/products/bm25_ingredients/indices.csc.index.npy": {
+   "sha256": "24c0b4a430fa5ac463325c257ecc42c68f3454cf550f48a3920bc07514d74ac7",
+   "bytes": 29901484
+  },
+  "index/products/bm25_ingredients/indptr.csc.index.npy": {
+   "sha256": "0bc6136a8d1c6a92502cd80f8a2166b87809540760b3f0687ca6a3ced8c0b547",
+   "bytes": 385040
+  },
+  "index/products/bm25_ingredients/params.index.json": {
+   "sha256": "72e81778de54a7216834095ed234a11e2cce9a6d588ac0250d4d8f0136ddac78",
+   "bytes": 225
+  },
+  "index/products/bm25_ingredients/vocab.index.json": {
+   "sha256": "31746d30e5000180d11b511f72351a1b9d21bf714b08208c90b700e3ae00b033",
+   "bytes": 859787
+  },
+  "index/products/bm25_name/data.csc.index.npy": {
+   "sha256": "c8ed5b9007429bd1322aa60af9e8a7e622b5a4a07cf5897da1b22354eeeecf30",
+   "bytes": 6884392
+  },
+  "index/products/bm25_name/indices.csc.index.npy": {
+   "sha256": "632243e9b6230742115284ba1942dca4e005f3ab0fa9035594006b182bfa3611",
+   "bytes": 6884392
+  },
+  "index/products/bm25_name/indptr.csc.index.npy": {
+   "sha256": "20438ffa8290fc5d05d2b8e8be65d2354f5c1659cb80602879e46769fb345a3a",
+   "bytes": 287664
+  },
+  "index/products/bm25_name/params.index.json": {
+   "sha256": "72e81778de54a7216834095ed234a11e2cce9a6d588ac0250d4d8f0136ddac78",
+   "bytes": 225
+  },
+  "index/products/bm25_name/vocab.index.json": {
+   "sha256": "2f5a1826bf2f0d7b0279a2caa3fc5bc97f656fcf2341875dca2dd64270f0f6ac",
+   "bytes": 614928
+  },
+  "index/products/build.json": {
+   "sha256": "daab3725bf78b1100f5b69be6dfb5e914bd3f070204725f31762bb80609e5a60",
+   "bytes": 140
+  },
+  "index/products/dense.npy": {
+   "sha256": "84c6be8cc5183154b9b588ae85076b71b07ef2fefca2ac63cef3fb446f1a88a0",
+   "bytes": 268268672
+  },
+  "model/bge-small-en-v1.5/1_Pooling/config.json": {
+   "sha256": "d1caf60c96f5fba2157c0c26b76d80818fad6cf0b8eb5e73ec372ff9818eba5c",
+   "bytes": 190
+  },
+  "model/bge-small-en-v1.5/README.md": {
+   "sha256": "ddb964361a55c6e5dfca6361615854b260c9c960205d04c7520151aaa1d75837",
+   "bytes": 94783
+  },
+  "model/bge-small-en-v1.5/config.json": {
+   "sha256": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750",
+   "bytes": 743
+  },
+  "model/bge-small-en-v1.5/config_sentence_transformers.json": {
+   "sha256": "940d5f50db195fa6e5e6a4f122c095f77880de259d74b14a65779ed48bdd7c56",
+   "bytes": 124
+  },
+  "model/bge-small-en-v1.5/model.safetensors": {
+   "sha256": "3c9f31665447c8911517620762200d2245a2518d6e7208acc78cd9db317e21ad",
+   "bytes": 133466304
+  },
+  "model/bge-small-en-v1.5/modules.json": {
+   "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+   "bytes": 349
+  },
+  "model/bge-small-en-v1.5/sentence_bert_config.json": {
+   "sha256": "84e39fda68ccbff05bfa723ae9c0e70e23e2ec373b76e0f8c6e71af72a693cbf",
+   "bytes": 52
+  },
+  "model/bge-small-en-v1.5/special_tokens_map.json": {
+   "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+   "bytes": 125
+  },
+  "model/bge-small-en-v1.5/tokenizer.json": {
+   "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+   "bytes": 711396
+  },
+  "model/bge-small-en-v1.5/tokenizer_config.json": {
+   "sha256": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3",
+   "bytes": 366
+  },
+  "model/bge-small-en-v1.5/vocab.txt": {
+   "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+   "bytes": 231508
+  },
+  "raw/taxonomies/additives.json": {
+   "sha256": "9afa9e7d4d5394526a6bbddbb9b06caaaab47fb7f66cb124ed85dc806bf26833",
+   "bytes": 922317
+  },
+  "raw/taxonomies/allergens.json": {
+   "sha256": "b4ecdf6fdb5c51d2b1fdfbed772d2aac271bd068f758951bb22b9a52fb44e602",
+   "bytes": 10168
+  },
+  "raw/taxonomies/categories.json": {
+   "sha256": "5393064b4c92ec785667912dde31e7a052c2626802b9fd571070e5a9b2cdea73",
+   "bytes": 4947634
+  },
+  "raw/taxonomies/ingredients.json": {
+   "sha256": "7fb119271fa7f89d0020920c0929fd9698dff4c587c10212108febd098efadba",
+   "bytes": 3766780
+  },
+  "raw/taxonomies/labels.json": {
+   "sha256": "a1cd00bcc5a2a135f092892b2d00ab1bbde60c6c8f93d92704c213b54a0ca991",
+   "bytes": 1185928
+  }
+ }
+}

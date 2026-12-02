@@ -1,14 +1,26 @@
-"""Download the Open Food Facts dump, check it, and build the cleaned US product table.
+"""The data everyone uses: one frozen copy, downloaded and checked, so every laptop, the demo and the
+evaluation run on exactly the same products.
 
-    python -m foodswap.data download    # dump and taxonomies, then a completeness check
-    python -m foodswap.data build       # data/corpus/products.parquet and sample.parquet
+    python -m foodswap.data fetch       # download the frozen copy named in data-snapshot.json and check it
+    python -m foodswap.data verify      # check every installed file against data-snapshot.json
+
+How the frozen copy was made, for anyone who wants to rebuild it from Open Food Facts:
+
+    python -m foodswap.data download    # the 8 GB dump and the taxonomies, then a completeness check
+    python -m foodswap.data build       # data/corpus/products.parquet: the cleaned US products
+    python -m foodswap.search build     # the search indexes and embeddings (about 18 minutes)
+    python -m foodswap.data pack VERSION   # the archive to upload, and data-snapshot.json
 """
 
 import datetime
+import difflib
 import hashlib
 import json
 import re
+import shutil
+import subprocess
 import sys
+import tarfile
 import urllib.request
 from pathlib import Path
 
@@ -18,14 +30,28 @@ import pandas as pd
 
 from foodswap import allergens
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 PARQUET = RAW_DIR / "food.parquet"
 TAXONOMY_DIR = RAW_DIR / "taxonomies"
 CORPUS_DIR = DATA_DIR / "corpus"
 
+# The embedding model, pinned to one version and shipped inside the frozen copy.
+MODEL = "BAAI/bge-small-en-v1.5"
+MODEL_REVISION = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+MODEL_DIR = DATA_DIR / "model" / "bge-small-en-v1.5"
+
+# The frozen copy: what it holds, where it lives, and the checksums that prove a copy is the right one.
+SNAPSHOT = ROOT / "data-snapshot.json"  # committed with the code
+INSTALLED = DATA_DIR / "SNAPSHOT.json"  # written when a copy is installed
+SNAPSHOT_PARTS = ["corpus/products.parquet", "corpus/build.json", "index/products", "raw/taxonomies", "model"]
+RELEASE_URL = "https://github.com/sahil-gidwani/foodswap/releases/download/data-{version}/foodswap-data-{version}.tar.gz"
+
 DATASET = "openfoodfacts/product-database"
-TAXONOMIES = ["categories", "ingredients", "allergens", "labels"]
+# The build checks tags against the first four; "additives" gives E-numbers their names ("E428 - Gelatine").
+TAXONOMIES = ["categories", "ingredients", "allergens", "labels", "additives"]
+TAG_TAXONOMIES = ["categories", "ingredients", "allergens", "labels"]
 TAXONOMY_URL = "https://static.openfoodfacts.org/data/taxonomies/{}.json"
 USER_AGENT = "FoodSwap/0.1 (university course project)"
 
@@ -59,10 +85,6 @@ MAX_KCAL = 900
 
 # Only compare within a category once it holds this many distinct products.
 MIN_CATEGORY_FAMILIES = 30
-
-# A small corpus for fast development: the most-scanned products in the proposal's four categories.
-SAMPLE_CATEGORIES = ["en:breakfast-cereals", "en:yogurts", "en:snacks", "en:beverages"]
-SAMPLE_PER_CATEGORY = 5000
 
 # Pack sizes, removed from names so different sizes of one product match.
 SIZE_WORDS = re.compile(
@@ -129,7 +151,7 @@ def sha256(path):
 def build():
     """Turn the raw dump into one clean row per US product, counting what each check removes."""
     categories = load_taxonomy("categories")
-    known = {name: set(load_taxonomy(name)) for name in TAXONOMIES}
+    known = {name: set(load_taxonomy(name)) for name in TAG_TAXONOMIES}
     funnel = {}
 
     df, nutrients, funnel["us_products"], funnel["english_name"] = read_us_products()
@@ -184,13 +206,6 @@ def build():
     CORPUS_DIR.mkdir(parents=True, exist_ok=True)
     df[columns].to_parquet(CORPUS_DIR / "products.parquet", index=False)
 
-    in_sample = set()
-    for category in SAMPLE_CATEGORIES:
-        members = df[df.categories.map(lambda tags, c=category: c in tags)]
-        in_sample.update(members.nlargest(SAMPLE_PER_CATEGORY, "scans").index)
-    sample = df.loc[sorted(in_sample), columns].reset_index(drop=True)
-    sample.to_parquet(CORPUS_DIR / "sample.parquet", index=False)
-
     summary = {
         "funnel": funnel,
         "products": len(df),
@@ -201,7 +216,6 @@ def build():
         },
         "nutrients": nutrients,
         "with_english_ingredients": int(df.ingredients_text.notna().sum()),
-        "sample_products": len(sample),
         "source_sha256": json.loads((RAW_DIR / "MANIFEST.json").read_text(encoding="utf-8"))["sha256"],
         "built": datetime.date.today().isoformat(),
     }
@@ -306,6 +320,42 @@ def name_words(text):
     return " ".join(sorted({singular(w) for w in normalize(text).split()}))
 
 
+def identity(product):
+    """What decides whether two records are the same product: brand, name, ingredients, label numbers."""
+    values = []
+    for nutrient in LABEL_NUTRIENTS:
+        value = product.get(nutrient)
+        values.append(None if value is None or value != value else round(float(value), 1))
+    tags = product.get("ingredient_tags")
+    return (frozenset(name_words(product.get("brand")).split()), frozenset(name_words(product.get("name")).split()),
+            frozenset(tags) if tags is not None and not isinstance(tags, float) else frozenset(), tuple(values))
+
+
+def same_product(a, b):
+    """Are two records (as identity() tuples) one product entered twice, rather than two products?
+
+    Records of one product often differ in the nutrition numbers (entered per serving, rounded
+    differently) and in the name ("Cheerios", "Cheerios Cereal"), so families miss them. Here:
+    the same brand (or one record's brand is a word of the other's name, like "Cheerios" by General
+    Mills), and the same name. A name with extra words counts only if the ingredient list is identical,
+    so "Honey Nut Cheerios" stays a different product; a one-letter typo ("Cherrios") counts only if
+    the label numbers are identical. Unbranded records are never matched.
+    """
+    brand_a, name_a, tags_a, numbers_a = a
+    brand_b, name_b, tags_b, numbers_b = b
+    if not brand_a or not brand_b or not name_a or not name_b:
+        return False
+    if not (brand_a == brand_b or brand_a <= name_b | brand_b or brand_b <= name_a | brand_a):
+        return False
+    if name_a == name_b:
+        return True
+    if (name_a <= name_b or name_b <= name_a) and tags_a and tags_a == tags_b:
+        return True
+    if len(name_a) == len(name_b) and numbers_a == numbers_b and any(v is not None for v in numbers_a):
+        return difflib.SequenceMatcher(None, " ".join(sorted(name_a)), " ".join(sorted(name_b))).ratio() >= 0.8
+    return False
+
+
 def category_depths(categories):
     """How far each category sits below the top of the hierarchy (longest path, since nodes can have several parents)."""
     depths = {}
@@ -339,9 +389,144 @@ def load_taxonomy(name):
     return json.loads((TAXONOMY_DIR / f"{name}.json").read_text(encoding="utf-8"))
 
 
-COMMANDS = {"download": download, "build": build}
+# ---------------------------------------------------------------- the frozen copy
+
+def snapshot_files():
+    """Every file in the frozen copy, as paths relative to data/, in a fixed order."""
+    files = []
+    for part in SNAPSHOT_PARTS:
+        path = DATA_DIR / part
+        if path.is_dir():
+            files += [f for f in path.rglob("*") if f.is_file() and not f.name.startswith(".")]
+        elif path.exists():
+            files.append(path)
+    return sorted(f.relative_to(DATA_DIR).as_posix() for f in files)
+
+
+def copy_model():
+    """Copy the pinned embedding model from the Hugging Face cache into data/model, so it ships with the data."""
+    if MODEL_DIR.exists():
+        return
+    from huggingface_hub import scan_cache_dir
+
+    for repo in scan_cache_dir().repos:
+        for revision in repo.revisions if repo.repo_id == MODEL else ():
+            if revision.commit_hash == MODEL_REVISION:
+                shutil.copytree(revision.snapshot_path, MODEL_DIR)
+                return
+    sys.exit(f"{MODEL} at {MODEL_REVISION} isn't in the Hugging Face cache. Run `python -m foodswap.search build` once "
+             "online so it is downloaded.")
+
+
+def git_commit():
+    try:
+        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        dirty = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        return commit + (" (with uncommitted changes)" if dirty else "")
+    except OSError:
+        return None
+
+
+def pack(version):
+    """Build the archive to upload, and data-snapshot.json, which names it and holds every file's checksum."""
+    copy_model()
+    files = {name: {"sha256": sha256(DATA_DIR / name), "bytes": (DATA_DIR / name).stat().st_size}
+             for name in snapshot_files()}
+    archive = ROOT / "dist" / f"foodswap-data-{version}.tar.gz"
+    archive.parent.mkdir(exist_ok=True)
+    with tarfile.open(archive, "w:gz") as tar:
+        for name in files:
+            tar.add(DATA_DIR / name, arcname=name)
+    raw = json.loads((RAW_DIR / "MANIFEST.json").read_text(encoding="utf-8"))
+    build = json.loads((CORPUS_DIR / "build.json").read_text(encoding="utf-8"))
+    snapshot = {
+        "version": version,
+        "url": RELEASE_URL.format(version=version),
+        "archive_sha256": sha256(archive),
+        "archive_bytes": archive.stat().st_size,
+        "products": build["products"],
+        "source": {"dataset": raw["dataset"], "revision": raw["revision"], "sha256": raw["sha256"],
+                   "downloaded": raw["checked"]},
+        "model": {"name": MODEL, "revision": MODEL_REVISION},
+        "built_with_code": git_commit(),
+        "packed": datetime.date.today().isoformat(),
+        "files": files,
+    }
+    SNAPSHOT.write_text(json.dumps(snapshot, indent=1) + "\n", encoding="utf-8")
+    INSTALLED.write_text(json.dumps({"version": version}) + "\n", encoding="utf-8")
+    print(f"wrote {archive} ({archive.stat().st_size / 1e6:.0f} MB, {len(files)} files) and {SNAPSHOT.name}")
+
+
+def fetch():
+    """Download the frozen copy named in data-snapshot.json, check it and install it into data/."""
+    snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+    archive = DATA_DIR / "download" / snapshot["url"].rsplit("/", 1)[-1]
+    archive.parent.mkdir(parents=True, exist_ok=True)
+    if not archive.exists() or sha256(archive) != snapshot["archive_sha256"]:
+        print(f"Downloading {snapshot['url']} ({snapshot['archive_bytes'] / 1e6:.0f} MB)")
+        partial = archive.with_suffix(".part")
+        request = urllib.request.Request(snapshot["url"], headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(request, timeout=120) as response, open(partial, "wb") as out:
+            shutil.copyfileobj(response, out, length=1 << 20)
+        partial.replace(archive)
+    if sha256(archive) != snapshot["archive_sha256"]:
+        sys.exit("The download doesn't match data-snapshot.json. Delete data/download and run fetch again.")
+    with tarfile.open(archive) as tar:
+        tar.extractall(DATA_DIR, filter="data")
+    INSTALLED.write_text(json.dumps({"version": snapshot["version"]}) + "\n", encoding="utf-8")
+    verify()
+    archive.unlink()  # installed and checked; the 400 MB archive isn't needed any more
+
+
+def problems(full=True):
+    """What differs between the installed data and data-snapshot.json: missing files, wrong sizes, wrong checksums."""
+    snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+    found = []
+    for name, expected in snapshot["files"].items():
+        path = DATA_DIR / name
+        if not path.exists():
+            found.append(f"missing {name}")
+        elif path.stat().st_size != expected["bytes"]:
+            found.append(f"wrong size {name}")
+        elif full and sha256(path) != expected["sha256"]:
+            found.append(f"wrong checksum {name}")
+    return found
+
+
+def snapshot_problem():
+    """None when the installed data is the frozen copy named in data-snapshot.json (every file's size checked),
+    otherwise what is wrong, in words."""
+    if not SNAPSHOT.exists():
+        return "data-snapshot.json is missing from the repository."
+    version = json.loads(SNAPSHOT.read_text(encoding="utf-8"))["version"]
+    stamp = json.loads(INSTALLED.read_text(encoding="utf-8")) if INSTALLED.exists() else {}
+    if stamp.get("version") != version or problems(full=False):
+        return f"The data on this computer isn't the frozen copy {version}."
+    return None
+
+
+def installed_version():
+    """The installed frozen copy's version; exits with what to do if the data isn't that copy."""
+    problem = snapshot_problem()
+    if problem:
+        sys.exit(f"{problem} Run: python -m foodswap.data fetch")
+    return json.loads(SNAPSHOT.read_text(encoding="utf-8"))["version"]
+
+
+def verify():
+    found = problems(full=True)
+    snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+    if found:
+        sys.exit("\n".join(found[:20]) + f"\n{len(found)} problems. Run: python -m foodswap.data fetch")
+    print(f"data is the frozen copy {snapshot['version']}: {len(snapshot['files'])} files, every checksum matches")
+
+
+COMMANDS = {"download": download, "build": build, "fetch": fetch, "verify": verify}
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or sys.argv[1] not in COMMANDS:
+    if len(sys.argv) == 3 and sys.argv[1] == "pack":
+        pack(sys.argv[2])
+    elif len(sys.argv) == 2 and sys.argv[1] in COMMANDS:
+        COMMANDS[sys.argv[1]]()
+    else:
         sys.exit(__doc__)
-    COMMANDS[sys.argv[1]]()

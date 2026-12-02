@@ -221,3 +221,5 @@ __marimo__/
 
 # Downloaded and generated data
 /data/
+# Archives of the frozen data copy, uploaded to a GitHub release rather than committed
+/dist/
