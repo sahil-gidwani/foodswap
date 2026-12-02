@@ -1,0 +1,18 @@
+{
+ "locked": "2026-12-01 20:51",
+ "data": "17fdcfe2df1025ad8210",
+ "questions": "164c9665cdc2a6f8df08",
+ "marking": "17b519db1a95f5483ff4",
+ "code": {
+  "foodswap/systems.py": "f2db1829f290c249c709",
+  "foodswap/recommend.py": "7f1f44945c7a10d6c8ea",
+  "foodswap/rank.py": "6cbb71870daeaff7dd33",
+  "foodswap/constraints.py": "78e2b5e4ee8e40165d7b",
+  "foodswap/allergens.py": "97c4ab58ec855b2d4c0c",
+  "foodswap/data.py": "588c0db870b23248bee2",
+  "foodswap/search.py": "e893f3f893b13523817f",
+  "foodswap/explain.py": "e49aa5bb4e315a07971a",
+  "foodswap/shoppers.py": "36e0bbce173b1243948f",
+  "foodswap/evaluate.py": "63a490f45dad366cfb7b"
+ }
+}

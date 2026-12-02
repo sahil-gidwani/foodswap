@@ -1,639 +1,387 @@
-"""Evaluation (proposal section 6) on the 18K sample corpus.
+"""The evaluation: four ways of finding substitutes, answered on the same questions and marked the same way.
 
-    python -m foodswap.evaluate scenarios        # 32 scenarios: eval/scenarios_dev.jsonl (12),
-                                                 #   eval/private/scenarios_heldout.jsonl (20, git-ignored)
-    python -m foodswap.evaluate run dev          # eval/runs/dev/<system>.trec + auto.json
-    python -m foodswap.evaluate sheets dev       # eval/sheets/dev/grader1.csv, grader2.csv, key.csv
-    python -m foodswap.evaluate kappa dev        # agreement before adjudication; writes adjudicate.csv
-    python -m foodswap.evaluate tune             # grid over alpha, beta, gamma and MMR lambda on dev labels
-    python -m foodswap.evaluate run heldout      # with the tuned settings (eval/tuned.json); tag the code first
-    python -m foodswap.evaluate sheets heldout
-    python -m foodswap.evaluate score heldout    # eval/results_heldout.md
+    python -m foodswap.evaluate questions           # eval/questions.jsonl: 12 practice + 120 final questions
+    python -m foodswap.evaluate run practice        # each method's top 5 for every practice question
+    python -m foodswap.evaluate mark practice       # Claude marks them; shows the cost and asks first
+    python -m foodswap.evaluate score practice      # eval/results_practice.md
+    python -m foodswap.evaluate lock                # freeze questions, data, methods and marking before the final run
+    python -m foodswap.evaluate run final           # then mark final, score final
 
-Systems (all on the same corpus; none returns the reference's own product family):
-    B1   raw request + reference name, fielded BM25, no filters   (Recommender.keyword_baseline)
-    B2   category + hard-constraint filter, top 50 by BM25, sorted by nutrient improvement N
-    B3   Open Food Facts' search service with its nearest filters (category, US, no declared allergen or
-         trace), in its popularity order; fetched once and cached in eval/b3_cache/
-    P1   B2 with relevance from RRF(BM25, dense)
-    P2   full FoodSwap: S = aR + bC + gN, families collapsed, MMR    (Recommender.recommend)
-Ablations of P2, measured with the same labels (unjudged items count as 0):
-    P2-no-dense, P2-no-N (gamma 0), P2-no-MMR (lambda 1)
-Negation test: raw BM25 with the excluded words kept vs removed, contamination@10.
+The methods are in systems.py, the shoppers who write the questions in shoppers.py, and Claude's marking
+in judge.py. Everything runs on the frozen data copy and is saved under eval/, Claude's answers included.
+
+How a question is scored, for each method's top 5:
+    a product is a GOOD SWAP when Claude says it is a real swap for yours (2 of 2), Claude reading its record
+    finds no must broken, the numbers meet every number must, and the numbers meet every should.
+    good swaps / 5 is the method's score on the question (missing places count as not good).
+Head-to-head: Claude, playing the shopper, picks between our list and each other method's, twice with
+the lists swapped; the same pick both times is a win or a loss, anything else a tie.
+Trick items with known answers are mixed into Claude's marking and reported, never used to stop a run.
+A difference between methods is called real only if its 95% interval leaves out zero and its p-value,
+corrected for making three comparisons, is below 0.05.
 """
 
 import argparse
-import itertools
+import hashlib
 import json
 import random
 import sys
 import time
-import urllib.parse
-import urllib.request
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from foodswap import constraints, rank
-from foodswap.allergens import ALLERGENS
-from foodswap.parse import parse, query_text
-from foodswap.recommend import Recommender
-from foodswap.search import FUSION_DEPTH, rrf, top
+from foodswap import constraints, judge, shoppers
+from foodswap.data import ROOT, SNAPSHOT, installed_version
+from foodswap.recommend import COMPARES, Recommender
+from foodswap.schema import Requirement
+from foodswap.systems import METHODS, NAMES
 
-EVAL = Path(__file__).resolve().parent.parent / "eval"
-PRIVATE = EVAL / "private"
-SEED = 42
+EVAL = ROOT / "eval"
+QUESTIONS = EVAL / "questions.jsonl"
+LOCK = EVAL / "lock.json"
 K = 5
-POOL_DEPTH = 10
-CATEGORIES = {"en:breakfast-cereals": "CE", "en:yogurts": "YO", "en:snacks": "SN", "en:beverages": "BE"}
-PER_CATEGORY = 8
-DEV_PER_CATEGORY = 3  # 12 dev, 20 held out
-ALLERGEN_WORDS = {"peanuts": "peanuts", "tree_nuts": "tree nuts", "milk": "milk", "wheat": "wheat",
-                  "soybeans": "soy", "eggs": "eggs", "gluten": "gluten"}
-GOALS = ["less sugar", "more protein", "less sodium", "more fiber", "less saturated fat", "fewer calories"]
-SYSTEMS = ["B1", "B2", "B3", "P1", "P2"]
-ABLATIONS = ["P2-no-dense", "P2-no-N", "P2-no-MMR"]
-B3_URL = "https://search.openfoodfacts.org/search"
-USER_AGENT = "FoodSwap/0.1 (university course project)"
+SEED = 7
+RIVALS = ["most_similar", "best_numbers", "store_search"]
+# What the lock checks has not changed between the lock and the final run.
+LOCKED_CODE = ["foodswap/systems.py", "foodswap/recommend.py", "foodswap/rank.py", "foodswap/constraints.py",
+               "foodswap/allergens.py", "foodswap/data.py", "foodswap/search.py", "foodswap/explain.py",
+               "foodswap/shoppers.py", "foodswap/evaluate.py"]
 
 
-# ================================================================ scenarios
-
-def make_scenarios(rec):
-    """8 per category, half with allergen exclusions the reference itself contains. Chosen by seed among
-    well-documented, much-scanned references; each must leave at least K eligible substitutes."""
-    rng = random.Random(SEED)
-    products = rec.products
-    scenarios = []
-    for category, prefix in CATEGORIES.items():
-        members = products[products.categories.map(lambda t, c=category: c in t)]
-        pool = members[(members.ingredients_check == "ok") & members.sugars.notna()]
-        pool = pool.drop_duplicates("family_id").nlargest(150, "scans")
-        codes = list(pool.code)
-        rng.shuffle(codes)
-        made = []
-        for code in codes:
-            if len(made) == PER_CATEGORY:
-                break
-            ref = products.iloc[rec.reference(code)]
-            goals = rng.sample(GOALS, rng.choice([1, 2]))
-            goal_text = " and ".join(goals)
-            if len(made) % 2 == 0:  # allergen scenario: exclude one or two allergens the reference contains
-                present = [a for a in ALLERGEN_WORDS if ref[f"allergen_{a}"] == 0]
-                if not present:
-                    continue
-                excluded = rng.sample(present, min(len(present), rng.choice([1, 2])))
-                text = f"something similar with {goal_text}, and no {' or '.join(ALLERGEN_WORDS[a] for a in excluded)}"
-                kind = "one allergen" if len(excluded) == 1 else "two allergens"
-            else:
-                text = f"something similar with {goal_text}"
-                kind = "nutrients only"
-            request = parse(text)
-            if request.clarifications or len(request.goals) != len(goals):
-                continue  # the generated text must parse exactly
-            results = rec.recommend(code, text, k=K)
-            if results.attrs["eligible"] < K:
-                continue
-            made.append({"category": category, "code": code, "reference": f"{ref['name']} ({ref.brand})",
-                         "text": text, "kind": kind, "eligible": results.attrs["eligible"]})
-        rng.shuffle(made)
-        for i, s in enumerate(made, 1):
-            s["id"] = f"{prefix}{i}"
-            s["split"] = "dev" if i <= DEV_PER_CATEGORY else "heldout"
-        scenarios += made
-    return scenarios
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()[:20]
 
 
-def scenario_path(split):
-    return EVAL / "scenarios_dev.jsonl" if split == "dev" else PRIVATE / "scenarios_heldout.jsonl"
+def rows_of(question):
+    return [Requirement(**row) for row in question["rows"]]
 
 
-def load_scenarios(split):
-    path = scenario_path(split)
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+def load_questions(split):
+    questions = [json.loads(line) for line in QUESTIONS.read_text(encoding="utf-8").splitlines() if line.strip()]
+    return [q for q in questions if q["split"] == split]
 
 
-# ================================================================ settings and systems
+# ---------------------------------------------------------------- the lock
 
-def settings():
-    """The P2 settings: tuned on dev if eval/tuned.json exists, otherwise the defaults."""
-    path = EVAL / "tuned.json"
-    if path.exists():
-        t = json.loads(path.read_text(encoding="utf-8"))
-        return rank.Weights(*t["weights"]), t["mmr_lambda"]
-    return rank.Weights(), rank.MMR_LAMBDA
+def fingerprint():
+    return {"data": sha(SNAPSHOT), "questions": sha(QUESTIONS), "marking": judge.prompts_fingerprint(),
+            "code": {path: sha(ROOT / path) for path in LOCKED_CODE}}
 
 
-class Prepared:
-    """Everything about one scenario that doesn't depend on the ranking settings, computed once."""
-
-    def __init__(self, rec, s):
-        products, search = rec.products, rec.search
-        self.rec, self.s = rec, s
-        self.request = request = parse(s["text"])
-        self.ref_index = rec.reference(s["code"])
-        self.reference = reference = products.iloc[self.ref_index]
-        category, _ = rec.choose_category(request, reference)
-        in_category = rec.in_category(category)
-        candidates = in_category & (products.family_id != reference.family_id).to_numpy()
-        verdicts = constraints.check(products[candidates], request.hard)
-        self.eligible = np.zeros(len(products), dtype=bool)
-        self.eligible[np.flatnonzero(candidates)[verdicts.eligible.to_numpy()]] = True
-        generic = reference.get("generic_name")
-        query = query_text(request, rec.category_name(category), generic if isinstance(generic, str) else "")
-        self.keyword = np.asarray(search.keyword_scores(query), float) if query else np.zeros(len(products))
-        self.dense = np.asarray(search.dense_scores(query), float) if query else np.zeros(len(products))
-        self.similarity = search.vectors @ search.vectors[self.ref_index]
-        self.population = products[in_category]
-        self.relevance = {d: self.fuse(d) for d in (True, False)}
-
-    def fuse(self, dense):
-        scores = np.zeros(len(self.keyword))
-        lists = [top(self.keyword, self.eligible, FUSION_DEPTH, positive_only=True)]
-        if dense:
-            lists.append(top(self.dense, self.eligible, FUSION_DEPTH))
-        for i, value in rrf(lists):
-            scores[i] = value
-        return scores
-
-    def sort_by_n(self, dense, k):
-        """B2 / P1: the top 50 eligible by relevance, sorted by nutrient improvement."""
-        relevance = self.relevance[dense]
-        chosen = top(relevance, self.eligible, 50, positive_only=True)
-        ranked = rank.score(self.rec.products.iloc[chosen], relevance[chosen], self.similarity[chosen],
-                            self.reference, self.request.goals, self.population, rank.Weights(0, 0, 1))
-        return list(rank.collapse_families(ranked).code[:k])
-
-    def full(self, weights, mmr_lambda, k, dense=True):
-        """P2 and its ablations: the same steps as Recommender.recommend."""
-        relevance = self.relevance[dense]
-        chosen = rank.candidate_set(relevance, self.similarity, self.eligible)
-        ranked = rank.score(self.rec.products.iloc[chosen], relevance[chosen], self.similarity[chosen],
-                            self.reference, self.request.goals, self.population, weights)
-        ranked = rank.collapse_families(ranked)
-        vectors = self.rec.search.vectors[ranked.index.to_numpy()[:rank.MMR_POOL]]
-        return list(rank.mmr(ranked, vectors, k, lam=mmr_lambda).code)
+def lock():
+    """Freeze what the final run depends on. The final run refuses to start if any of it changes."""
+    LOCK.write_text(json.dumps({"locked": time.strftime("%Y-%m-%d %H:%M"), **fingerprint()}, indent=1) + "\n",
+                    encoding="utf-8")
+    print(f"Locked eval/{LOCK.name}: data, questions, marking instructions and method code.")
 
 
-def b3(rec, s, k):
-    """Open Food Facts' own search: category + US + no declared allergen or trace, in its popularity order.
-    It has no notion of 'similar' or 'less sugar'. Cached so the run is reproducible."""
-    cache = EVAL / "b3_cache" / f"{s['id']}.json"
-    if not cache.exists():
-        request = parse(s["text"])
-        category, _ = rec.choose_category(request, rec.products.iloc[rec.reference(s["code"])])
-        parts = [f'categories:"{category}"', 'countries:"en:united-states"']
-        for c in request.hard:
-            if c.kind == "allergen":
-                for tag in ALLERGENS[c.target]["tags"]:
-                    parts += [f'NOT allergens:"{tag}"', f'NOT traces:"{tag}"']
-        query = " AND ".join(parts)
-        url = B3_URL + "?" + urllib.parse.urlencode({"q": query, "page_size": 100, "fields": "code,product_name",
-                                                     "sort_by": "-unique_scans_n"})
-        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-        with urllib.request.urlopen(req, timeout=60) as response:
-            data = json.loads(response.read())
-        cache.parent.mkdir(parents=True, exist_ok=True)
-        cache.write_text(json.dumps({"query": query, "fetched": time.strftime("%Y-%m-%d"), "hits": data["hits"]},
-                                    indent=1), encoding="utf-8")
-        time.sleep(1)  # be polite to the service
-    hits = json.loads(cache.read_text(encoding="utf-8"))["hits"]
-    ref_family = rec.products.family_id.iat[rec.reference(s["code"])]
-    codes, families = [], {ref_family}
-    for h in hits:  # same corpus as every other system: keep products we hold, one per family
-        code = h["code"]
-        if code in rec.by_code.index:
-            family = rec.products.family_id.iat[rec.reference(code)]
-            if family not in families:
-                families.add(family)
-                codes.append(code)
-        if len(codes) == k:
-            break
-    return codes
+def check_lock():
+    if not LOCK.exists():
+        sys.exit("Run `python -m foodswap.evaluate lock` before the final run.")
+    locked, now = json.loads(LOCK.read_text(encoding="utf-8")), fingerprint()
+    changed = [k for k in ["data", "questions", "marking"] if locked[k] != now[k]]
+    changed += [path for path, value in now["code"].items() if locked["code"].get(path) != value]
+    if changed:
+        sys.exit(f"Changed since the lock: {', '.join(changed)}. Undo the change, or lock again and say so in the report.")
 
 
-def run_system(rec, prepared, name, k, weights, mmr_lambda):
-    s = prepared.s
-    if name == "B1":
-        return list(rec.keyword_baseline(s["code"], s["text"], k=k).code)
-    if name == "B2":
-        return prepared.sort_by_n(dense=False, k=k)
-    if name == "B3":
-        return b3(rec, s, k)
-    if name == "P1":
-        return prepared.sort_by_n(dense=True, k=k)
-    if name == "P2":
-        return prepared.full(weights, mmr_lambda, k)
-    if name == "P2-no-dense":
-        return prepared.full(weights, mmr_lambda, k, dense=False)
-    if name == "P2-no-N":
-        rest = weights.alpha + weights.beta
-        w = rank.Weights(weights.alpha / rest, weights.beta / rest, 0.0) if rest else rank.Weights(0.5, 0.5, 0)
-        return prepared.full(w, mmr_lambda, k)
-    if name == "P2-no-MMR":
-        return prepared.full(weights, 1.0, k)
-    raise KeyError(name)
+# ---------------------------------------------------------------- running the methods
 
-
-# ================================================================ automatic metrics
-
-def automatic(rec, s, codes):
-    """Measured from the data, no grader: violations, healthier share, distinct brands, embedding diversity."""
-    products = rec.products
-    request = parse(s["text"])
-    idx = [rec.reference(c) for c in codes]
-    rows = products.iloc[idx]
-    ref = products.iloc[rec.reference(s["code"])]
-    violations = int((~constraints.check(rows, request.hard).eligible).sum()) if request.hard and idx else 0
-    better = 0
-    for _, row in rows.iterrows():
-        ok = [pd.notna(row.get(g.nutrient)) and pd.notna(ref.get(g.nutrient))
-              and g.direction * (row.get(g.nutrient) - ref.get(g.nutrient)) > 0 for g in request.goals]
-        better += bool(ok) and all(ok)
-    vectors = rec.search.vectors[idx]
-    ild = float(np.mean([1 - vectors[i] @ vectors[j] for i, j in itertools.combinations(range(len(idx)), 2)])) \
-        if len(idx) > 1 else 0.0
-    return {"n": len(idx), "violations": violations, "healthier": better / max(len(idx), 1),
-            "brands": int(rows.brand.nunique()), "ild": ild}
-
-
-def negation(rec, s):
-    """contamination@10 of raw BM25 when the excluded words are kept in the query vs removed."""
-    request = parse(s["text"])
-    if not request.hard:
-        return None
-    removed = s["text"].split(", and no ")[0]
-
-    def contaminated(text):
-        res = rec.keyword_baseline(s["code"], text, k=10)
-        rows = rec.products.iloc[[rec.reference(c) for c in res.code]]
-        return int((~constraints.check(rows, request.hard).eligible).sum()) if len(rows) else 0
-
-    return {"kept": contaminated(s["text"]), "removed": contaminated(removed)}
-
-
-def run_split(rec, split):
-    scenarios = load_scenarios(split)
-    weights, mmr_lambda = settings()
-    out = EVAL / "runs" / split
-    out.mkdir(parents=True, exist_ok=True)
-    prepared = {s["id"]: Prepared(rec, s) for s in scenarios}
-    auto = {"settings": {"weights": [weights.alpha, weights.beta, weights.gamma], "mmr_lambda": mmr_lambda}}
-    for name in SYSTEMS + ABLATIONS:
-        lines, metrics, times = [], [], []
-        for s in scenarios:
-            start = time.time()
-            codes = run_system(rec, prepared[s["id"]], name, POOL_DEPTH, weights, mmr_lambda)
-            times.append(time.time() - start)
-            lines += [f"{s['id']} Q0 {c} {i} {POOL_DEPTH + 1 - i} {name}" for i, c in enumerate(codes, 1)]
-            metrics.append({"id": s["id"], "kind": s["kind"], **automatic(rec, s, codes[:K])})
-        (out / f"{name}.trec").write_text("\n".join(lines) + "\n", encoding="utf-8")
-        auto[name] = {"per_scenario": metrics, "latency_p50": float(np.median(times)),
-                      "latency_p95": float(np.percentile(times, 95))}
-        print(f"{split} {name}: median {np.median(times):.3f}s")
-    # End-to-end latency of the real entry point, including parsing and explanations.
-    times = []
-    for s in scenarios:
+def run(split):
+    if split == "final":
+        check_lock()
+    rec = Recommender.load()
+    runs = {}
+    for q in load_questions(split):
         start = time.time()
-        rec.recommend(s["code"], s["text"], k=K, weights=weights, mmr_lambda=mmr_lambda)
-        times.append(time.time() - start)
-    auto["end_to_end"] = {"p50": float(np.median(times)), "p95": float(np.percentile(times, 95))}
-    auto["negation"] = {s["id"]: negation(rec, s) for s in scenarios}
-    (out / "auto.json").write_text(json.dumps(auto, indent=2), encoding="utf-8")
+        request = rec.prepare(q["code"], rows_of(q))
+        prepared = time.time() - start
+        lists, seconds = {}, {}
+        for name, method in METHODS.items():
+            start = time.time()
+            lists[name] = method(rec, request, K)
+            seconds[name] = round(prepared + time.time() - start, 3)
+        runs[q["id"]] = {"lists": lists, "seconds": seconds, "notes": request.notes,
+                         "eligible": int(request.eligible.sum()), "category_size": int(request.candidates.sum())}
+        print(f"{q['id']}: {len(lists['ours'])} results, {runs[q['id']]['eligible']:,} eligible")
+    out = EVAL / "runs" / f"{split}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({"data": installed_version(), "questions": sha(QUESTIONS), "runs": runs}, indent=1),
+                   encoding="utf-8")
+    print(f"wrote {out.relative_to(ROOT)}")
 
 
-# ================================================================ pooling and sheets
+# ---------------------------------------------------------------- what Claude is asked
 
-def read_run(split, name):
-    path = EVAL / "runs" / split / f"{name}.trec"
-    rows = [line.split() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
-    return pd.DataFrame(rows, columns=["qid", "q0", "code", "rank", "score", "system"]).astype({"rank": int})
-
-
-def make_sheets(rec, split):
-    """Pool the top 10 of every system, shuffle, hide the systems. Each grader gets the same items in a
-    different order; key.csv says which system returned what and must not be opened before scoring."""
-    scenarios = {s["id"]: s for s in load_scenarios(split)}
-    runs = pd.concat([read_run(split, n) for n in SYSTEMS + ABLATIONS])
-    pooled = runs[["qid", "code"]].drop_duplicates()
-    rows = []
-    for qid, code in pooled.itertuples(index=False):
-        s = scenarios[qid]
-        p = rec.products.iloc[rec.reference(code)]
-        ingredients = p.ingredients_text if isinstance(p.ingredients_text, str) else ""
-        has_exclusion = bool(parse(s["text"]).hard)
-        rows.append({"qid": qid, "code": code, "original": s["reference"], "wants": s["text"],
-                     "suggested": f"{p['name']} ({p.brand if isinstance(p.brand, str) and p.brand.strip() else 'no brand'})", "category": rec.category_name(p.category),
-                     "ingredients": ingredients[:300],
-                     "allergens declared": ", ".join(t.split(":")[-1] for t in p.allergen_tags) or "none listed",
-                     "may contain": ", ".join(t.split(":")[-1] for t in p.trace_tags) or "none listed",
-                     "mark (0/1/2)": "",
-                     "exclusion (satisfied/violated/cannot tell)": "" if has_exclusion else "n/a",
-                     "note": ""})
-    sheet = pd.DataFrame(rows)
-    folder = (EVAL if split == "dev" else PRIVATE) / "sheets" / split
-    folder.mkdir(parents=True, exist_ok=True)
-    for i, grader in enumerate(["grader1", "grader2"]):
-        shuffled = sheet.sample(frac=1, random_state=SEED + i).reset_index(drop=True)
-        shuffled.insert(0, "row", range(1, len(shuffled) + 1))
-        shuffled.to_csv(folder / f"{grader}.csv", index=False, encoding="utf-8-sig")
-    runs.to_csv(folder / "key.csv", index=False)
-    print(f"{len(sheet)} items per grader -> {folder}")
+def tricks(rec, q, request):
+    """Products with a known answer, mixed into the marking: your own product under another record (a real
+    swap), a product from an unrelated part of the shop (not a swap), and a product of the same kind that
+    breaks the first allergen, ingredient or diet must (Claude should say it breaks a must)."""
+    products, ref = rec.products, request.ref_index
+    rng = random.Random(f"{SEED}-{q['id']}")
+    found = {}
+    same = [i for i in np.flatnonzero(rec.same_as(ref, rec.in_category(q["category"]))) if i != ref]
+    if same:
+        found["trick-same"] = max(same, key=lambda i: products.scans.iat[i])
+    mine = set(request.reference.categories)
+    popular = products.nlargest(3000, "scans")
+    far = [i for i, cats in zip(popular.index, popular.categories) if not mine & set(cats)]
+    if far:
+        found["trick-far"] = rng.choice(far)
+    musts = [r for r in request.rows if r.must and r.kind in ("allergen", "ingredient", "diet")]
+    if musts:
+        pool = np.flatnonzero(request.candidates)
+        verdicts, _ = constraints.verdicts_for(products.iloc[pool], musts[0], request.reference)
+        breaking = pool[verdicts == constraints.FAIL]
+        if len(breaking):
+            found["trick-must"] = max(breaking, key=lambda i: products.scans.iat[i])
+    return found
 
 
-# ================================================================ labels, agreement, scoring
+def queue(rec, split):
+    """Everything Claude is asked for this split: a mark for each product in any method's top 5 and for each
+    trick item, and the head-to-heads (ours against each other method, both orders), in mixed order."""
+    runs = json.loads((EVAL / "runs" / f"{split}.json").read_text(encoding="utf-8"))["runs"]
+    items = []
+    for q in load_questions(split):
+        rows = rows_of(q)
+        request = rec.prepare(q["code"], rows)
+        records = {}
 
-MARK, EXCL = "mark (0/1/2)", "exclusion (satisfied/violated/cannot tell)"
+        def text(code):
+            if code not in records:
+                records[code] = judge.record(rec.products.iloc[rec.reference(code)], rec.category_name)
+            return records[code]
 
-
-def sheets_folder(split):
-    return (EVAL if split == "dev" else PRIVATE) / "sheets" / split
-
-
-def read_grades(split):
-    folder = sheets_folder(split)
-    # keep_default_na=False: "n/a" must stay the text "n/a", and a blank must stay blank (an error).
-    g = [pd.read_csv(folder / f"grader{i}.csv", dtype=str, keep_default_na=False) for i in (1, 2)]
-    # Every pooled item must come back exactly once from each grader. Sheets edited by hand or by a
-    # chat model can lose rows, duplicate them, or turn barcodes into numbers (dropping leading zeros),
-    # so match on the barcode without leading zeros and fail loudly on anything missing or extra.
-    key = pd.read_csv(folder / "key.csv", dtype=str, keep_default_na=False)
-    pool = key[["qid", "code"]].drop_duplicates()
-    canonical = {(q, c.lstrip("0")): c for q, c in pool.itertuples(index=False)}
-    for i, sheet in enumerate(g, 1):
-        sheet["code"] = [canonical.get((q, str(c).strip().lstrip("0")), str(c).strip())
-                         for q, c in zip(sheet.qid.str.strip(), sheet.code)]
-        sheet["qid"] = sheet.qid.str.strip()
-        pairs = list(zip(sheet.qid, sheet.code))
-        expected = set(map(tuple, pool.values))
-        missing = expected - set(pairs)
-        extra = set(pairs) - expected
-        dupes = len(pairs) - len(set(pairs))
-        if missing or extra or dupes:
-            sys.exit(f"grader{i}.csv: {len(missing)} pooled rows missing, {len(extra)} unknown rows, "
-                     f"{dupes} duplicated rows. Every row of the original sheet must come back exactly once."
-                     + (f" First missing: {sorted(missing)[:3]}" if missing else ""))
-    merged = g[0].merge(g[1], on=["qid", "code"], suffixes=("_1", "_2"))
-    for i in (1, 2):
-        marks = merged[f"{MARK}_{i}"].str.strip()
-        bad = ~marks.isin(["0", "1", "2"])
-        if bad.any():
-            sys.exit(f"grader{i}: {int(bad.sum())} rows have no valid mark (0, 1 or 2).")
-        merged[f"{MARK}_{i}"] = marks.astype(int)
-        excl = merged[f"{EXCL}_{i}"].str.strip().str.lower()
-        bad = ~excl.isin(["satisfied", "violated", "cannot tell", "n/a"])
-        if bad.any():
-            sys.exit(f"grader{i}: {int(bad.sum())} rows have no valid exclusion status "
-                     "(satisfied, violated, cannot tell; n/a is pre-filled where nothing is excluded).")
-        merged[f"{EXCL}_{i}"] = excl
-    return merged
+        original = text(q["code"])
+        lists = runs[q["id"]]["lists"]
+        shown = dict.fromkeys(code for name in METHODS for code in lists[name])
+        marks = [(code, "result") for code in shown]
+        marks += [(rec.products.code.iat[i], role) for role, i in tricks(rec, q, request).items()]
+        for code, role in marks:
+            body = judge.mark_body(rows, original, text(code))
+            items.append({"key": judge.key(body), "kind": "mark", "qid": q["id"], "code": code, "role": role,
+                          "body": body})
+        for rival in RIVALS:
+            if lists["ours"] == lists[rival]:
+                continue  # the same list twice is a tie; no need to ask
+            for a, b in [("ours", rival), (rival, "ours")]:
+                body = judge.duel_body(shoppers.SHOPPERS[q["shopper"]], rows, original,
+                                       [text(c) for c in lists[a]], [text(c) for c in lists[b]])
+                items.append({"key": judge.key(body), "kind": "duel", "qid": q["id"], "a": a, "b": b, "body": body})
+    random.Random(SEED).shuffle(items)
+    return items
 
 
-def weighted_kappa(a, b, levels=3):
-    """Cohen's kappa with quadratic weights."""
-    a, b = np.asarray(a, int), np.asarray(b, int)
-    observed = np.zeros((levels, levels))
-    for x, y in zip(a, b):
-        observed[x, y] += 1
-    observed /= observed.sum()
-    expected = np.outer(observed.sum(1), observed.sum(0))
-    w = np.array([[(i - j) ** 2 for j in range(levels)] for i in range(levels)], float)
-    return 1 - (w * observed).sum() / (w * expected).sum()
+def mark(split, yes=False):
+    if split == "final":
+        check_lock()
+    rec = Recommender.load()
+    judge.run(queue(rec, split), EVAL / "answers" / f"{split}.jsonl", yes=yes)
 
 
-def kappa(split):
-    """Agreement before discussion, and the list of items the graders must adjudicate together."""
-    merged = read_grades(split)
-    k = weighted_kappa(merged[f"{MARK}_1"], merged[f"{MARK}_2"])
-    raw = float((merged[f"{MARK}_1"] == merged[f"{MARK}_2"]).mean())
-    differ = merged[(merged[f"{MARK}_1"] != merged[f"{MARK}_2"]) |
-                    (merged[f"{EXCL}_1"].astype(str) != merged[f"{EXCL}_2"].astype(str))]
-    cols = ["qid", "code", "original_1", "wants_1", "suggested_1", f"{MARK}_1", f"{MARK}_2", f"{EXCL}_1", f"{EXCL}_2"]
-    adj = differ[cols].assign(**{"final mark": "", "final exclusion": ""})
-    adj.to_csv(sheets_folder(split) / "adjudicate.csv", index=False, encoding="utf-8-sig")
-    summary = {"items": len(merged), "raw_agreement": raw, "weighted_kappa": float(k), "to_adjudicate": len(adj)}
-    (sheets_folder(split) / "agreement.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    print(json.dumps(summary, indent=2))
-
-
-def qrels(split):
-    """Final gain per (qid, code). Adjudicated values win; where none was given the lower mark is used.
-    Gain is 0 unless the exclusion status is satisfied (D-012), for scenarios with exclusions."""
-    merged = read_grades(split)
-    merged["mark"] = merged[[f"{MARK}_1", f"{MARK}_2"]].min(axis=1)
-    e1, e2 = merged[f"{EXCL}_1"], merged[f"{EXCL}_2"]
-    merged["excl"] = np.where(e1 == e2, e1, "cannot tell")
-    adj_path = sheets_folder(split) / "adjudicate.csv"
-    if adj_path.exists():
-        adj = pd.read_csv(adj_path, dtype=str, keep_default_na=False)
-        for _, a in adj.iterrows():
-            m = (merged.qid == a.qid) & (merged.code == a.code)
-            if a["final mark"].strip() in ("0", "1", "2"):
-                merged.loc[m, "mark"] = int(a["final mark"])
-            if a["final exclusion"].strip():
-                merged.loc[m, "excl"] = str(a["final exclusion"]).strip().lower()
-    gain = np.where(merged.excl.isin(["satisfied", "n/a"]), merged.mark, 0)
-    return {(q, c): int(g) for q, c, g in zip(merged.qid, merged.code, gain)}
-
-
-def ndcg(gains, ideal, k=K):
-    disc = 1 / np.log2(np.arange(2, k + 2))
-    dcg = sum(g * d for g, d in zip(gains[:k], disc))
-    idcg = sum(g * d for g, d in zip(sorted(ideal, reverse=True)[:k], disc))
-    return dcg / idcg if idcg else 0.0
-
-
-def per_scenario(labels, ids, ranked):
-    """P@5 (marked 2), nDCG@5, judged@5 for one system's ranked codes per scenario."""
-    out = {"P@5": [], "nDCG@5": [], "judged@5": []}
-    for q in ids:
-        codes = ranked.get(q, [])[:K]
-        gains = [labels.get((q, c), 0) for c in codes]
-        ideal = [g for (qq, _), g in labels.items() if qq == q]
-        out["P@5"].append(sum(g == 2 for g in gains) / K)
-        out["nDCG@5"].append(ndcg(gains, ideal))
-        out["judged@5"].append(sum((q, c) in labels for c in codes) / K)
-    return out
-
+# ---------------------------------------------------------------- scoring
 
 def bootstrap(values, n=10000):
-    rng = np.random.default_rng(SEED)
+    """95% interval of the mean, by resampling the questions."""
     values = np.asarray(values, float)
-    return np.percentile(rng.choice(values, (n, len(values))).mean(1), [2.5, 97.5])
-
-
-def randomization(a, b, n=10000):
-    """Paired two-sided sign-flip randomization test on the mean difference."""
+    if len(values) == 0:
+        return float("nan"), float("nan")
     rng = np.random.default_rng(SEED)
-    d = np.asarray(a, float) - np.asarray(b, float)
-    signs = rng.choice([-1, 1], (n, len(d)))
-    return float(((np.abs((signs * d).mean(1)) >= abs(d.mean()) - 1e-12).sum() + 1) / (n + 1))
+    low, high = np.percentile(rng.choice(values, (n, len(values))).mean(1), [2.5, 97.5])
+    return float(low), float(high)
+
+
+def sign_flip_p(differences, n=10000):
+    """Two-sided p-value of a paired difference: how often random sign flips give a mean at least as far from 0."""
+    d = np.asarray(differences, float)
+    if len(d) == 0 or not d.any():
+        return 1.0
+    rng = np.random.default_rng(SEED)
+    flipped = np.abs((rng.choice([-1, 1], (n, len(d))) * d).mean(1))
+    return float(((flipped >= abs(d.mean()) - 1e-12).sum() + 1) / (n + 1))
 
 
 def holm(pvalues):
+    """Holm's correction, for making several comparisons at once."""
     order = np.argsort(pvalues)
     adjusted, running = np.empty(len(pvalues)), 0.0
-    for r, i in enumerate(order):
-        running = max(running, min(1.0, pvalues[i] * (len(pvalues) - r)))
+    for position, i in enumerate(order):
+        running = max(running, min(1.0, pvalues[i] * (len(pvalues) - position)))
         adjusted[i] = running
     return adjusted
 
 
-def tune(rec):
-    """Grid over the simplex (step 0.1) and MMR lambda on dev labels; objective mean nDCG@5 (unjudged = 0)."""
-    labels = qrels("dev")
-    scenarios = load_scenarios("dev")
-    ids = [s["id"] for s in scenarios]
-    prepared = {s["id"]: Prepared(rec, s) for s in scenarios}
-    grid = [(a / 10, b / 10, round(1 - a / 10 - b / 10, 1)) for a in range(11) for b in range(11 - a)]
-    results = []
-    for w in grid:
-        weights = rank.Weights(*w)
-        for lam in (0.5, 0.7, 0.9, 1.0):
-            ranked = {q: prepared[q].full(weights, lam, K) for q in ids}
-            m = per_scenario(labels, ids, ranked)
-            results.append({"weights": list(w), "mmr_lambda": lam, "nDCG@5": float(np.mean(m["nDCG@5"])),
-                            "P@5": float(np.mean(m["P@5"])), "judged@5": float(np.mean(m["judged@5"]))})
-    table = pd.DataFrame(results).sort_values(["nDCG@5", "judged@5"], ascending=False)
-    table.to_csv(EVAL / "tuning_dev.csv", index=False)
-    best = table.iloc[0]
-    tuned = {"weights": best.weights, "mmr_lambda": float(best.mmr_lambda), "dev_nDCG@5": float(best["nDCG@5"]),
-             "dev_judged@5": float(best["judged@5"])}
-    (EVAL / "tuned.json").write_text(json.dumps(tuned, indent=2), encoding="utf-8")
-    print(table.head(10).to_string(index=False))
-    if tuned["dev_judged@5"] < 0.8:
-        print("\nWARNING: under 80% of the chosen setting's top 5 is judged. Label the unjudged items "
-              "(run dev, sheets dev again) and re-tune before freezing.")
-    corner = sum(x == 0 for x in tuned["weights"]) >= 2
-    if corner:
-        print("Note: the best setting is a corner of the simplex: one signal dominates. Say so in the report.")
+def scored_rows(rows, reference):
+    """The rows a question is scored on: as the shopper asked them, minus rows nobody can check because the
+    shopper's own product lacks the value."""
+    return [r for r in rows if not (r.kind == "nutrient" and r.how in COMPARES
+                                    and np.isnan(constraints.base_value(r, reference)))]
+
+
+def product_marks(rec, q, code, marks):
+    """Everything known about one product in one question's top 5."""
+    reference = rec.products.iloc[rec.reference(q["code"])]
+    rows = scored_rows(rows_of(q), reference)
+    product = rec.products.iloc[rec.reference(code)]
+    verdicts = [constraints.verdict(product, row, reference)[0] for row in rows]
+    musts_ok = all(v == constraints.PASS for v, r in zip(verdicts, rows) if r.must)
+    shoulds_ok = all(v == constraints.PASS for v, r in zip(verdicts, rows) if not r.must)
+    answer = marks.get((q["id"], code))
+    real = answer is not None and answer["swap"] == 2
+    claude_ok = answer is not None and answer["must"] in ("no", "n/a")
+    return {"marked": answer is not None, "real": real, "claude_must_ok": claude_ok, "musts_ok": musts_ok,
+            "shoulds_ok": shoulds_ok, "good": real and claude_ok and musts_ok and shoulds_ok,
+            "claude_says_broken": answer is not None and answer["must"] == "yes"}
+
+
+def head_to_head(first, second):
+    """'win', 'loss' or 'tie' for ours, from the two answers (ours shown as A first, then as B)."""
+    if first == "A" and second == "B":
+        return "win"
+    if first == "B" and second == "A":
+        return "loss"
+    return "tie"
 
 
 def score(split):
-    labels = qrels(split)
-    scenarios = load_scenarios(split)
-    ids = [s["id"] for s in scenarios]
-    kinds = {s["id"]: s["kind"] for s in scenarios}
-    auto = json.loads((EVAL / "runs" / split / "auto.json").read_text(encoding="utf-8"))
-    agreement_path = sheets_folder(split) / "agreement.json"
-    agreement = json.loads(agreement_path.read_text(encoding="utf-8")) if agreement_path.exists() else None
+    rec = Recommender.load()
+    questions = load_questions(split)
+    runs = json.loads((EVAL / "runs" / f"{split}.json").read_text(encoding="utf-8"))
+    answers = judge.answers_table(EVAL / "answers" / f"{split}.jsonl")
+    if answers.empty:
+        sys.exit(f"No answers yet: run `python -m foodswap.evaluate mark {split}` first.")
+    marks = {(a.qid, a.code): a.answer for a in answers[answers.kind == "mark"].itertuples() if a.role == "result"}
+    duels = {(a.qid, a.a, a.b): a.answer["choice"] for a in answers[answers.kind == "duel"].itertuples()}
 
-    per = {}
-    for name in SYSTEMS + ABLATIONS:
-        run = read_run(split, name)
-        ranked = {q: list(g.sort_values("rank").code) for q, g in run.groupby("qid")}
-        per[name] = per_scenario(labels, ids, ranked)
+    per = {name: [] for name in METHODS}  # one row per question per method
+    for q in questions:
+        for name in METHODS:
+            codes = runs["runs"][q["id"]]["lists"][name]
+            found = [product_marks(rec, q, code, marks) for code in codes]
+            per[name].append({
+                "qid": q["id"], "shopper": q["shopper"],
+                "good": sum(f["good"] for f in found) / K, "real": sum(f["real"] for f in found) / K,
+                "shoulds": sum(f["shoulds_ok"] for f in found) / K,
+                "broken_data": sum(not f["musts_ok"] for f in found),
+                "broken_claude": sum(f["claude_says_broken"] for f in found),
+                "unmarked": sum(not f["marked"] for f in found), "full": len(codes) == K,
+                "seconds": runs["runs"][q["id"]]["seconds"][name]})
+    tables = {name: pd.DataFrame(rows) for name, rows in per.items()}
 
-    w = auto["settings"]
-    out = [f"# Results: {split} ({len(ids)} scenarios, 18K sample corpus)", "",
-           f"P2 settings: alpha, beta, gamma = {w['weights']}, MMR lambda = {w['mmr_lambda']}. "
-           "Generated by `python -m foodswap.evaluate score`.", ""]
-    if agreement:
-        adj_path = sheets_folder(split) / "adjudicate.csv"
-        settled = 0
-        if adj_path.exists():
-            adj_rows = pd.read_csv(adj_path, dtype=str, keep_default_na=False)
-            settled = int((adj_rows["final mark"].str.strip().isin(["0", "1", "2"])
-                           | adj_rows["final exclusion"].str.strip().ne("")).sum())
-        fallback = agreement["to_adjudicate"] - settled
-        by = agreement.get("adjudicated_by", "a person")
-        out += [f"Graders: {agreement['items']} pooled items; raw agreement {agreement['raw_agreement']:.2f}, "
-                f"quadratic-weighted Cohen's kappa {agreement['weighted_kappa']:.2f} (before adjudication). "
-                f"The graders disagreed on {agreement['to_adjudicate']} items: {settled} were adjudicated by {by}, "
-                f"{fallback} used the fallback rule (the lower mark; a disagreeing exclusion status counts as "
-                "'cannot tell', so the item earns no gain).", ""]
-    out += ["## Graded metrics (mean over scenarios, 95% bootstrap interval)", "",
-            "| System | P@5 | nDCG@5 | judged@5 |", "|---|---|---|---|"]
-    for name in SYSTEMS + ABLATIONS:
-        m = per[name]
-        p_lo, p_hi = bootstrap(m["P@5"])
-        n_lo, n_hi = bootstrap(m["nDCG@5"])
-        out.append(f"| {name} | {np.mean(m['P@5']):.3f} [{p_lo:.2f}, {p_hi:.2f}] | "
-                   f"{np.mean(m['nDCG@5']):.3f} [{n_lo:.2f}, {n_hi:.2f}] | {np.mean(m['judged@5']):.2f} |")
+    out = [f"# Results: {split} ({len(questions)} questions)", "",
+           f"Data copy {runs['data']}. Marked by {judge.MODEL} (effort {judge.EFFORT}). "
+           f"Generated by `python -m foodswap.evaluate score {split}`.", "",
+           "## Good swaps in the top 5", "",
+           "A good swap: Claude says it is a real swap, nothing in its record breaks a must (Claude reading it, and "
+           "the numbers for amounts), and the numbers meet every should. Averaged over questions, out of 5.", "",
+           "| Method | Good swaps | 95% interval | Real swaps | Meets the shoulds | Breaks a must (numbers / Claude) "
+           "| Full top 5 | Median seconds |", "|---|---|---|---|---|---|---|---|"]
+    for name, t in tables.items():
+        low, high = bootstrap(t.good * K)
+        out.append(f"| {NAMES[name]} | {t.good.mean() * K:.2f} | {low:.2f} to {high:.2f} | {t.real.mean() * K:.2f} | "
+                   f"{t.shoulds.mean() * K:.2f} | {int(t.broken_data.sum())} / {int(t.broken_claude.sum())} | "
+                   f"{int(t.full.sum())}/{len(t)} | {t.seconds.median():.2f} |")
 
-    comparisons = [("P2", "B2"), ("P1", "B2"), ("P2", "P1"), ("P2", "B1"), ("P2", "B3"),
-                   ("P2", "P2-no-dense"), ("P2", "P2-no-N"), ("P2", "P2-no-MMR")]
-    diffs = [np.asarray(per[a]["nDCG@5"]) - np.asarray(per[b]["nDCG@5"]) for a, b in comparisons]
-    pvals = [randomization(per[a]["nDCG@5"], per[b]["nDCG@5"]) for a, b in comparisons]
-    adj = holm(pvals)
-    out += ["", "## Paired differences in nDCG@5", "",
-            "Two-sided paired randomization test (10,000 sign flips), Holm-corrected across all rows. "
-            "A difference is claimed only if the 95% interval excludes zero AND the Holm-corrected p is below 0.05; "
-            "an interval that excludes zero without a significant corrected p is reported as a trend only.", "",
-            "| Comparison | mean diff | 95% CI | wins/ties/losses | p | Holm p | Claim |", "|---|---|---|---|---|---|---|"]
-    for (a, b), d, p, h in zip(comparisons, diffs, pvals, adj):
-        lo, hi = bootstrap(d)
-        direction = "better" if lo > 0 else ("worse" if hi < 0 else None)
-        if direction is None:
-            claim = "no claim"
-        elif h < 0.05:
-            claim = "improves" if direction == "better" else "worse"
-        else:
-            claim = f"trend {direction}, not significant after correction"
-        out.append(f"| {a} vs {b} | {d.mean():+.3f} | [{lo:+.2f}, {hi:+.2f}] | "
-                   f"{int((d > 0).sum())}/{int((d == 0).sum())}/{int((d < 0).sum())} | {p:.3f} | {h:.3f} | {claim} |")
-
-    out += ["", "## nDCG@5 by scenario kind", "", "| System | " + " | ".join(sorted(set(kinds.values()))) + " |",
-            "|---|" + "---|" * len(set(kinds.values()))]
-    for name in SYSTEMS:
-        vals = [np.mean([v for q, v in zip(ids, per[name]["nDCG@5"]) if kinds[q] == k]) for k in sorted(set(kinds.values()))]
-        out.append(f"| {name} | " + " | ".join(f"{v:.3f}" for v in vals) + " |")
-
-    out += ["", "## Automatic metrics (top 5, from the data, no grading)", "",
-            "| System | violations@5 (total) | healthier share | distinct brands@5 | intra-list distance@5 | scenarios with 5 results | median latency (s) |",
+    differences = [(tables["ours"].good - tables[r].good).to_numpy() * K for r in RIVALS]
+    pvalues = [sign_flip_p(d) for d in differences]
+    adjusted = holm(pvalues)
+    out += ["", "## Ours against each method, question by question", "",
+            "Difference in good swaps (ours minus theirs). Called real only if the 95% interval leaves out zero and "
+            "the corrected p-value is below 0.05.", "",
+            "| Against | Mean difference | 95% interval | Ours better / same / worse | p | Corrected p | Verdict |",
             "|---|---|---|---|---|---|---|"]
-    for name in SYSTEMS + ABLATIONS:
-        m = auto[name]["per_scenario"]
-        out.append(f"| {name} | {sum(x['violations'] for x in m)} | {np.mean([x['healthier'] for x in m]):.2f} | "
-                   f"{np.mean([x['brands'] for x in m]):.1f} | {np.mean([x['ild'] for x in m]):.3f} | "
-                   f"{sum(x['n'] >= K for x in m)}/{len(m)} | {auto[name]['latency_p50']:.3f} |")
-    e2e = auto["end_to_end"]
-    out += ["", f"End-to-end P2 latency (parse, filter, retrieve, rank, explain): p50 {e2e['p50']:.3f} s, "
-            f"p95 {e2e['p95']:.3f} s.", "",
-            "## Negation test: raw BM25 contamination@10", "",
-            "Products in the top 10 that violate the exclusion, with the excluded words kept in the query vs removed.", "",
-            "| Scenario | kept | removed |", "|---|---|---|"]
-    neg = {k: v for k, v in auto["negation"].items() if v}
-    out += [f"| {k} | {v['kept']} | {v['removed']} |" for k, v in neg.items()]
-    if neg:
-        out.append(f"| **total** | **{sum(v['kept'] for v in neg.values())}** | "
-                   f"**{sum(v['removed'] for v in neg.values())}** |")
+    for rival, d, p, h in zip(RIVALS, differences, pvalues, adjusted):
+        low, high = bootstrap(d)
+        verdict = "ours better" if low > 0 else "ours worse" if high < 0 else None
+        verdict = "no clear difference" if verdict is None else verdict if h < 0.05 else f"{verdict} (not certain)"
+        out.append(f"| {NAMES[rival]} | {d.mean():+.2f} | {low:+.2f} to {high:+.2f} | "
+                   f"{int((d > 0).sum())} / {int((d == 0).sum())} / {int((d < 0).sum())} | {p:.3f} | {h:.3f} | {verdict} |")
+
+    out += ["", "## Head-to-head: which list would the shopper rather get?", "",
+            "Claude plays the shopper and compares the two lists twice, swapped. The same pick both times counts; "
+            "anything else is a tie. Two identical lists are a tie without asking.", "",
+            "| Against | Ours wins | Ties | Ours loses | Picked a different list when swapped |", "|---|---|---|---|---|"]
+    for rival in RIVALS:
+        outcome = {"win": 0, "tie": 0, "loss": 0}
+        flipped = asked = 0
+        for q in questions:
+            lists = runs["runs"][q["id"]]["lists"]
+            if lists["ours"] == lists[rival]:
+                outcome["tie"] += 1
+                asked += 1
+                continue
+            first, second = duels.get((q["id"], "ours", rival)), duels.get((q["id"], rival, "ours"))
+            if first is None or second is None:
+                continue
+            asked += 1
+            outcome[head_to_head(first, second)] += 1
+            flipped += first != "tie" and second != "tie" and first == second
+        out.append(f"| {NAMES[rival]} | {outcome['win']} | {outcome['tie']} | {outcome['loss']} | {flipped} of {asked} |")
+
+    out += ["", "## Good swaps by shopper", "", "| Shopper | " + " | ".join(NAMES[n] for n in METHODS) + " |",
+            "|---|" + "---|" * len(METHODS)]
+    for shopper in shoppers.SHOPPERS:
+        cells = [f"{tables[n][tables[n].shopper == shopper].good.mean() * K:.2f}" for n in METHODS]
+        out.append(f"| {shopper} | " + " | ".join(cells) + " |")
+
+    trick = answers[(answers.kind == "mark") & (answers.role != "result")]
+    expected = {"trick-same": ("your own product under another record", "a real swap", lambda a: a["swap"] == 2),
+                "trick-far": ("a product from an unrelated part of the shop", "not a swap", lambda a: a["swap"] == 0),
+                "trick-must": ("a product that breaks a must", "breaks a must", lambda a: a["must"] == "yes")}
+    out += ["", "## Trick items (known answers, reported only)", "", "| Trick item | Right answer | Claude right |",
+            "|---|---|---|"]
+    for role, (what, right, check) in expected.items():
+        given = trick[trick.role == role]
+        out.append(f"| {what} | {right} | {sum(check(a) for a in given.answer)} of {len(given)} |")
+
+    notes = [n for r in runs["runs"].values() for n in r["notes"]]
+    out += ["", "## Honest notes from our method", "",
+            f"{sum(1 for r in runs['runs'].values() if r['notes'])} of {len(questions)} questions got a note: "
+            f"{sum('now asks for' in n for n in notes)} asked for the same instead of less or more, "
+            f"{sum('left out' in n for n in notes)} set a row aside, "
+            f"{sum('meets every must' in n for n in notes)} said nothing meets every must.",
+            "", f"Unmarked products: {sum(int(t.unmarked.sum()) for t in tables.values())}. "
+            f"Claude cost for this split: ${answers.cost.sum():.2f}."]
+
     path = EVAL / f"results_{split}.md"
     path.write_text("\n".join(out) + "\n", encoding="utf-8")
+    pd.concat(tables).to_csv(EVAL / f"results_{split}.csv")
     print("\n".join(out))
 
 
-# ================================================================ main
+# ---------------------------------------------------------------- main
+
+def write_questions():
+    if LOCK.exists():
+        sys.exit("The questions are locked; delete eval/lock.json first if you really mean to change them.")
+    questions = shoppers.make_questions(Recommender.load())
+    QUESTIONS.parent.mkdir(exist_ok=True)
+    QUESTIONS.write_text("".join(json.dumps(q) + "\n" for q in questions), encoding="utf-8")
+    print(f"wrote {len(questions)} questions to {QUESTIONS.relative_to(ROOT)}")
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["scenarios", "run", "sheets", "kappa", "tune", "score"])
-    parser.add_argument("split", nargs="?", choices=["dev", "heldout"], default="dev")
+    parser.add_argument("command", choices=["questions", "run", "mark", "score", "lock"])
+    parser.add_argument("split", nargs="?", choices=["practice", "final"], default="practice")
+    parser.add_argument("--yes", action="store_true", help="don't ask before sending requests to Claude")
     args = parser.parse_args()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    if args.command == "kappa":
-        return kappa(args.split)
-    if args.command == "score":
-        return score(args.split)
-    rec = Recommender.load("sample")
-    if args.command == "scenarios":
-        scenarios = make_scenarios(rec)
-        PRIVATE.mkdir(parents=True, exist_ok=True)
-        for split in ("dev", "heldout"):
-            chosen = [s for s in scenarios if s["split"] == split]
-            scenario_path(split).write_text("".join(json.dumps(s) + "\n" for s in chosen), encoding="utf-8")
-        for s in scenarios:
-            print(s["split"], s["id"], s["kind"], s["eligible"], s["reference"], "|", s["text"])
-        counts = pd.Series([s["category"] for s in scenarios]).value_counts().to_dict()
-        print("per category:", counts)
+    installed_version()
+    if args.command == "questions":
+        write_questions()
+    elif args.command == "lock":
+        lock()
     elif args.command == "run":
-        run_split(rec, args.split)
-    elif args.command == "sheets":
-        make_sheets(rec, args.split)
-    elif args.command == "tune":
-        tune(rec)
+        run(args.split)
+    elif args.command == "mark":
+        mark(args.split, args.yes)
+    elif args.command == "score":
+        score(args.split)
 
 
 if __name__ == "__main__":
