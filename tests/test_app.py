@@ -1,4 +1,4 @@
-"""Drive app.py headlessly with Streamlit's test runner, on the hand-made corpus from test_recommend."""
+"""Drive the app headlessly with Streamlit's test runner, on the hand-made products from test_recommend."""
 
 from pathlib import Path
 
@@ -9,104 +9,104 @@ from streamlit.testing.v1 import AppTest
 from foodswap import recommend
 from tests.test_recommend import ROWS, VECTORS, FakeSearch
 
-APP = str(Path(__file__).resolve().parent.parent / "app.py")
+APP = str(Path(__file__).resolve().parent.parent / "app" / "streamlit_app.py")
 
 
 @pytest.fixture(autouse=True)
 def fresh_cache():
-    """app.py caches the loaded recommender across runs; each test starts without it."""
+    """The app caches the loaded recommender and its answers across runs; each test starts without them."""
     st.cache_resource.clear()
+    st.cache_data.clear()
     yield
     st.cache_resource.clear()
+    st.cache_data.clear()
 
 
 @pytest.fixture
 def app(monkeypatch):
-    monkeypatch.setattr(recommend.Recommender, "load",
-                        classmethod(lambda cls, corpus: cls(FakeSearch(ROWS, VECTORS))))
+    monkeypatch.setattr(recommend.Recommender, "load", classmethod(lambda cls: cls(FakeSearch(ROWS, VECTORS))))
     at = AppTest.from_file(APP, default_timeout=30)
     at.run()
-    return at
-
-
-def markdown(at):
-    return "\n".join(m.value for m in at.markdown)
-
-
-def search(at, product, request, compare=False):
-    at.text_input(key="lookup").input(product).run()
-    at.text_input(key="request").input(request)
-    if compare:
-        at.toggle(key="compare").set_value(True)
-    at.button[0].click().run()
     assert not at.exception, at.exception
     return at
 
 
-def test_starts_by_asking_for_a_product(app):
-    assert not app.exception
-    assert app.text_input(key="lookup").value == ""
-    assert "Open Database License" in app.caption[-1].value
+def swaps(at):
+    """The barcodes of the swaps shown, best first, read from each card's Open Food Facts link."""
+    return [button.url.rsplit("/", 1)[-1] for button in at.link_button]
 
 
-def test_lookup_shows_the_reference_card(app):
-    app.text_input(key="lookup").input("honey oat").run()
-    assert not app.exception
-    assert app.selectbox(key="match").options[0].startswith("Honey Oat Cereal")
-    assert "**Honey Oat Cereal**" in markdown(app)
-    assert any(metric.value == "30 g" for metric in app.metric)  # the reference's sugars
+def page(at):
+    return "\n".join([m.value for m in at.markdown] + [c.value for c in at.caption] + [s.value for s in at.subheader])
 
 
-def test_no_match(app):
-    app.text_input(key="lookup").input("zzzz").run()
-    assert "No product matches" in app.info[0].value
+def search(at, text="honey oat"):
+    at.text_input(key="lookup").input(text).run()
+    assert not at.exception, at.exception
+    return at
 
 
-def test_a_full_search(app):
-    search(app, "honey oat", "a similar cereal with less sugar and no peanuts")
-    text = markdown(app)
-    assert ":red-badge[no peanuts]" in text and ":blue-badge[sugars ↓]" in text  # the parsed chips
-    assert "of 6 products in" in text
-    assert "1. Plain Oat Cereal" in text
-    assert "No peanut declared" in text and "83% less than Honey Oat Cereal" in text
-    cards = [m.value for m in app.markdown if m.value.startswith("**") and m.value[2].isdigit()]
-    assert cards and not any("Peanut" in card or "Mystery" in card for card in cards)
-    assert "Contains peanuts (allergen list)" in text  # in the why-not section
-    assert "Can't verify peanuts" in text
+def test_the_first_screen_offers_examples(app):
+    assert "Try one" in [h.value for h in app.header]
+    assert len([b for b in app.button if b.label == "Find swaps"]) == 4
+    assert not app.link_button
 
 
-def test_clarifications_and_notes_are_shown(app):
-    search(app, "honey oat", "something healthier, nut-free")
-    assert any("healthier" in w.value for w in app.warning)
-    assert any('Treating "nuts"' in i.value for i in app.info)
+def test_a_search_shows_your_product_and_similar_ones_but_never_yours(app):
+    search(app)
+    assert "Honey Oat Cereal" in [s.value for s in app.subheader]  # your product, the best-known match
+    shown = swaps(app)
+    assert shown and not {"ref", "ref2", "dup"} & set(shown)  # never your product, in any of its records
+    assert "store" in shown and "soda" not in shown  # another brand's copy is a swap; another shelf isn't
 
 
-def test_an_example_fills_the_request_box(app):
-    app.text_input(key="lookup").input("honey oat").run()
-    example = "no milk or eggs, under 10 g sugar"
-    app.pills(key="example").set_value(example).run()
-    assert not app.exception
-    assert app.text_input(key="request").value == example
+def test_an_allergy_removes_what_contains_it_or_cant_be_checked(app):
+    search(app)
+    app.pills(key="allergies").set_value(["peanuts"]).run()
+    shown = swaps(app)
+    assert "pb" not in shown and "unk" not in shown
+    assert "Peanut Butter Oat Cereal" in page(app)  # listed under what was left out, with the reason
+    assert "meet your must-haves" in page(app)
 
 
-def test_comparison_with_keyword_search(app):
-    search(app, "honey oat", "peanut cereal, no peanuts", compare=True)
-    text = markdown(app)
-    assert "**Plain keyword search**" in text
-    assert "Contains peanuts" in text.split("**Plain keyword search**")[1]
+def test_a_preference_reorders_and_the_strict_switch_filters(app):
+    search(app)
+    app.segmented_control(key="goal_sugars").set_value("Less").run()
+    shown = swaps(app)
+    assert "high" in shown and shown[-1] == "high"  # 40 g against 30 g: it misses the preference, so it comes last
+    app.toggle(key="strict").set_value(True).run()
+    assert "high" not in swaps(app)
 
 
-def test_few_results_get_a_banner(app):
-    search(app, "honey oat", "under 6 g sugar, no peanuts")
-    assert any("Only" in w.value and "satisfy all your requirements" in w.value for w in app.warning)
+def test_an_exact_limit_is_a_must_have(app):
+    search(app)
+    app.number_input(key="limit_sugars").set_value(10.0).run()
+    assert set(swaps(app)) <= {"pb", "unk", "low", "low2"}
+    app.number_input(key="limit_proteins").set_value(100.0).run()
+    assert not swaps(app)
+    assert [w.value for w in app.warning] == ["Loosen a must-have, or look in a broader category."]
 
 
-def test_missing_corpus_explains_how_to_build_it(monkeypatch):
-    def missing(cls, corpus):
-        raise FileNotFoundError(corpus)
+def test_clear_all_and_show_more(app):
+    search(app)
+    app.pills(key="allergies").set_value(["peanuts"]).run()
+    app.button(key="clear").click().run()
+    assert app.pills(key="allergies").value == []
+    assert len(swaps(app)) == 6
+    app.button(key="more").click().run()
+    assert app.session_state["show"] == 12 and not app.exception
+
+
+def test_an_example_fills_in_the_search_and_the_needs(app):
+    app.button(key="try_0016000170032").click().run()
+    assert app.session_state["lookup"] == "0016000170032" and app.session_state["allergies"] == ["peanuts"]
+    assert app.info and not app.exception  # Cheerios isn't among the hand-made products
+
+
+def test_missing_data_says_how_to_get_it(monkeypatch):
+    def missing(cls):
+        raise RuntimeError("No data copy installed.")
 
     monkeypatch.setattr(recommend.Recommender, "load", classmethod(missing))
-    at = AppTest.from_file(APP, default_timeout=30)
-    at.run()
-    assert "isn't built yet" in at.error[0].value
-    assert "python -m foodswap.data build" in at.code[0].value
+    at = AppTest.from_file(APP, default_timeout=30).run()
+    assert at.error and "python -m foodswap.data fetch" in [c.value for c in at.code]

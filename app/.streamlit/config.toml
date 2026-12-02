@@ -1,0 +1,51 @@
+# FoodSwap's look: warm cream pages, forest green accents, a deep green sidebar for "your needs",
+# Fraunces for headings and DM Sans for text. One locked light appearance.
+
+[theme]
+base = "light"
+primaryColor = "#2D6A4F"
+backgroundColor = "#FBF7EF"
+secondaryBackgroundColor = "#F1EADA"
+textColor = "#1F2A24"
+linkColor = "#2D6A4F"
+borderColor = "#E2D8C3"
+codeBackgroundColor = "#F1EADA"
+codeTextColor = "#1F2A24"
+showWidgetBorder = true
+baseRadius = "12px"
+buttonRadius = "full"
+font = "'DM Sans':https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+headingFont = "'Fraunces':https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+codeFontSize = "0.85rem"
+baseFontSize = 15
+headingFontSizes = ["2.75rem", "1.45rem", "1.15rem", "1rem", "0.95rem", "0.9rem"]
+headingFontWeights = [700, 650, 600, 600, 600, 600]
+metricValueFontSize = "1.3rem"
+metricValueFontWeight = 600
+linkUnderline = false
+
+greenColor = "#2D6A4F"
+redColor = "#B3402E"
+orangeColor = "#BD5F14"
+yellowColor = "#A47A0E"
+blueColor = "#2F5D8A"
+violetColor = "#6B4E9B"
+grayColor = "#6E695C"
+
+[theme.sidebar]
+backgroundColor = "#17382B"
+secondaryBackgroundColor = "#21493A"
+textColor = "#F4EEDD"
+borderColor = "#2F6150"
+primaryColor = "#E9A23B"
+linkColor = "#F2C979"
+codeBackgroundColor = "#21493A"
+codeTextColor = "#F4EEDD"
+greenColor = "#8FD1A8"
+orangeColor = "#F2B25C"
+redColor = "#F08A75"
+grayColor = "#B9C4BB"
+
+[client]
+toolbarMode = "minimal"
