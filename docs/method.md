@@ -106,7 +106,7 @@ S = 0.2 R + 0.2 C + 0.6 N (`rank.Weights`, which must be non-negative and add up
 
 Cheerios' first result, cereal toasted oat (Whole Grain): sugar 5.1 g → 3.3 g moves from the 7th to the 4th percentile (Δ = +0.027); protein 13 g → 10 g moves from the 96th to the 88th (Δ = −0.074); N = (−0.024 + 1) / 2 = 0.488. Cheerios is already low in sugar and high in protein for its category, so N stays near 0.5 here.
 
-**Where the weights came from.** The weights and λ were chosen on the 12 development requests of an earlier evaluation, on Nov 30, 2026: among the settings with about the same substitute quality, the one that improved the asked-for nutrients most. They started at 0.4 / 0.3 / 0.3 and λ = 0.7; λ was picked from 0.5, 0.7, 0.9 and 1.0. The evaluation ([evaluation.md](evaluation.md)) uses them unchanged.
+**Where the weights came from.** No labeled data exists for this task, so the weights are a reasoned default rather than tuned ([evaluation.md](evaluation.md#caveats)). The category, the musts and the shortlist already make every candidate the right kind of food and close to your product, so most of the score (γ = 0.6) goes to the improvement you asked for. The other 0.4 keeps fit to your product (R and C, equally) so nothing wins on nutrition alone. MMR's λ = 0.5 weighs score and variety equally. An early check on 12 practice requests of an earlier evaluation (Nov 30, 2026) picked these settings, but 12 requests are too few to count as tuning. The weights were frozen before the final run, and the evaluation compares the blend with the two single-signal extremes, most similar and best numbers.
 
 ### Shoulds first
 
@@ -201,7 +201,7 @@ No test can catch a wrong record: result 2's "61% less than Cheerios" is faithfu
 | Candidates are chosen by R and C only, so products that meet every should can be missing from them | Cheerios in Breakfast cereals: 63 products meet the must and both shoulds, but only 1 of them is among the 364 candidates, so only the first result meets everything |
 | Your product under another name is offered as a substitute | "Toasted Whole Grain Oat Cereal" by Cheerios (`0016000435094`) is Cheerios entered with per-serving numbers; it is result 2, with "61% less sugar" |
 | Musts are only as good as the records | `0842586108677`, named "Jif", lists no peanuts and passes "no peanuts" ([data.md](data.md#known-limitations)) |
-| The weights and λ come from 12 development requests | A small sample |
+| The weights and λ are a reasoned default, not tuned | No labeled data exists to tune them on; the early check used only 12 practice requests |
 | R depends on the generic name | Without one, the relevance query is only the category's name |
 | Ingredient rows know only the tag, its names and `ALSO_CALLED` | Other names on labels are missed |
 | Diet rows rely on Open Food Facts' analysis | An unclear analysis is UNKNOWN, which never meets the row |
