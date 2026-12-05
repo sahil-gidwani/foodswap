@@ -1,0 +1,173 @@
+% This must be in the first 5 lines to tell arXiv to use pdfLaTeX, which is strongly recommended.
+\pdfoutput=1
+% In particular, the hyperref package requires pdfLaTeX in order to break URLs across lines.
+
+\documentclass[11pt]{article}
+
+% Final (camera-ready) version: no "review" option, so authors are shown and there are no line numbers.
+\usepackage{ACL2023}
+
+% Standard package includes
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+
+% Added for this report
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+
+\title{FoodSwap: Constraint-Aware Retrieval of Packaged-Food Substitutes\\with Record-Grounded Explanations}
+
+\author{\textbf{Jaiwin Mehta} {\normalfont (j141204)} \qquad \textbf{Sahil Gidwani} {\normalfont (sahilgidwani)} \\
+  \textbf{Mrunalini Thamankar} {\normalfont (mrunalinithamankar)} \qquad \textbf{Nikita Goswami} {\normalfont (nikitagoswami)} \\
+  ~ \\
+  {\normalfont Department of Computer Science \& Engineering, Texas A\&M University}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A shopper replacing a packaged food they already buy, for example because of a peanut allergy, has poor tools: store search reads ``no peanuts'' as ``peanuts'', and health-score apps rank by one general score rather than the shopper's needs. FoodSwap takes a product and requirements split into strict \emph{musts} and soft \emph{shoulds}, and returns similar products from the same shelf that meet them. Musts are filters over an allergen check in which ``can't tell'' never counts as safe; candidates are retrieved with BM25 and dense embeddings, scored by relevance, similarity and within-category nutrient gain, diversified with MMR, and explained from the product records alone. On 349,308 US products from Open Food Facts and 120 requests from six simulated shoppers, graded blind by an LLM, FoodSwap returns 3.11 good swaps in its top 5 (62\%), against 2.49, 2.23 and 1.05 for similarity-only, nutrition-only and keyword baselines; all gaps are significant.
+\end{abstract}
+
+\section{Introduction}
+
+You buy Reese's Puffs. Your child can't have peanuts, and you would like less sugar. What should you buy instead? Answering well needs three things current tools do not combine. \textbf{Must-haves are strict}: ``no peanuts'' means no peanut in the record, and a record that cannot show it, e.g.\ one without an ingredient list, is left out rather than assumed safe. Keyword search cannot express this, since ``no'' is a stop word, and neural retrievers also ignore negation \citep{weller2024nevir}. \textbf{Preferences are relative}: ``less sugar'' means less than the product the shopper buys now, within the same kind of food. \textbf{Every claim is checkable}, since the shopper acts on it at the shelf.
+
+Store search (Walmart, Amazon, Instacart) matches words and ignores the current product; in our evaluation, 242 of 600 store-search results broke a must. Yuka and Fooducate suggest products with a higher general health score, not ones that fit the user's allergy or goal. The Open Food Facts app shows allergen alerts and better-rated options but does not compare with the product the user buys, and Fig checks products against diets without ranking swaps.
+
+FoodSwap is a working prototype (Figure~\ref{fig:app}) with four contributions: a request model of musts and shoulds backed by an allergen check with an explicit UNKNOWN verdict (\S\ref{sec:data}); a ranking that stays on the shopper's shelf and scores nutrient gain by within-category percentiles (\S\ref{sec:pipeline}); explanations filled only from the two product records (\S\ref{sec:explain}); and a locked, blind evaluation against three baselines (\S\ref{sec:eval}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/app.png}
+\caption{The FoodSwap app. Left: the shopper's needs (here, no peanuts as a must and less sugar as a should). Right: the product they buy, the shelf searched, how many products meet the musts (1,920 of 3,398) and every should (1,273), and the ranked swaps with their changes against the shopper's product.}
+\label{fig:app}
+\end{figure*}
+
+\section{Related Work}
+\label{sec:related}
+
+Food recommender research has mostly addressed recipes and meal plans \citep{trattner2017foodrec}; ingredient substitutes have been mined from recipe networks \citep{teng2012recipe} and food diaries \citep{achananuparp2016substitutes}. FoodSwap instead substitutes whole packaged products under hard constraints. It builds on BM25 \citep{robertson2009bm25,lu2024bm25s}, BGE embeddings \citep{xiao2023cpack}, reciprocal rank fusion \citep{cormack2009rrf} and MMR \citep{carbonell1998mmr}. Product search benchmarks such as ESCI \citep{reddy2022esci} do not cover substitutes under dietary needs, so we grade with an LLM, which agrees well with human relevance judgments \citep{thomas2024llmjudge} but has position biases in pairwise comparison \citep{zheng2023judging} that we control for.
+
+\section{Data}
+\label{sec:data}
+
+\paragraph{Cleaning.} We pinned the Open Food Facts dump of 14 November 2026 \citep{openfoodfacts}, a crowd-sourced database of 4.9M product labels, and kept products sold in the US (1.00M) with an English name (0.96M), a known category (0.37M), no data-quality error and plausible nutrition: \textbf{349,308 products}. Values are per 100\,g or 100\,ml and are compared only on the same basis. Pack sizes of one product are grouped into 336,624 families. Each product's default shelf is its most specific category with at least 30 families (e.g.\ Extruded cereals, not Breakfast cereals, for Cheerios); the user can widen it.
+
+\paragraph{Allergen check.} For each of 11 allergens (the nine FDA major allergens, gluten and molluscs), a product gets FAIL if any of four sources mentions it: the allergen list, the ``may contain'' list, an ingredient that inherits it through the ingredient taxonomy (whey $\rightarrow$ dairy $\rightarrow$ milk), or the ingredient text, matched as whole words after removing free-from claims and exceptions such as ``peanut butter'' for milk. It gets PASS only if nothing mentions it \emph{and} the English ingredient list parsed with at least 80\% of ingredients recognized; otherwise UNKNOWN. An unnamed flour (usually wheat on US labels) and an allergen named only in the product name also give UNKNOWN. Per allergen, 27--30\% of products are UNKNOWN, and as a must they are left out.
+
+\paragraph{One frozen copy.} The cleaned table, search indexes, embeddings, taxonomies and the pinned embedding model are released once (410\,MB, a SHA-256 per file). The app and the evaluation refuse to run on other data, so every laptop, the demo and the evaluation see identical products.
+
+\section{System}
+\label{sec:pipeline}
+
+\paragraph{Requests.} A request is the shopper's product plus rows, each a must or a should: an \emph{allergen} to avoid; an \emph{ingredient} to avoid or require (2,000 common tags, with label synonyms such as HFCS); a \emph{diet} (vegan, vegetarian); or a \emph{nutrient} (12 nutrients) compared with the shopper's product (less, same, more, optionally by at least 25\%) or with an amount. There is no free-text box, so everything asked can be checked. Each product gets PASS, FAIL or UNKNOWN per row, and UNKNOWN never counts as met. ``Less'' means \emph{clearly} less: beyond the larger of 10\% and what label rounding hides. Honesty rules turn impossible rows into notes: if nothing on the shelf is clearly less, the row asks for about the same instead and says so.
+
+\paragraph{Pipeline.}
+\begin{enumerate}
+\setlength\itemsep{0pt}
+\item \textbf{Shelf and musts.} Keep products in the chosen category, other than the shopper's own, that PASS every must.
+\item \textbf{Search.} The query is the category name plus the product's generic name. BM25 (k1 = 1.2, b = 0.75) runs over name (weight 1.0), categories (0.5) and ingredients (0.3); BAAI/bge-small-en-v1.5 embeds each product as name, brand, category and first 40 ingredient words. The two top-1,000 lists are fused with RRF, $\sum 1/(60+\text{rank})$.
+\item \textbf{Candidates.} The 200 products with the highest fused relevance plus the 200 most similar to the shopper's product, so nothing qualifies on nutrition alone.
+\item \textbf{Score.} $S = 0.2\,R + 0.2\,C + 0.6\,N$, with $R$ the fused relevance and $C$ the cosine to the shopper's product, both min-max scaled. For each less/more row, $\Delta = d\,(P(\text{cand.}) - P(\text{ref.}))$, where $d=\mp1$ and $P$ is the percentile within the category ($\Delta=-1$ if unreported), and $N=(\overline{\Delta}+1)/2$. Percentiles make 5\,g of sugar mean different things in soda and granola; with no less/more row, $N=0$, so there is no hidden ``healthier''.
+\item \textbf{Order.} Products missing fewer shoulds always come first; $S$ orders each group; one record is kept per product.
+\item \textbf{Variety.} MMR picks the top 5 from the top 50, each time maximizing $\lambda S(p) - (1-\lambda)\max_{q}\cos(p,q) - 10\,m(p)$ over unpicked $p$, with $\lambda=0.5$, $q$ ranging over earlier picks and $m(p)$ the shoulds $p$ misses. The $-10$ term keeps the should groups in order; within a group, a near-copy of an earlier pick yields to a less redundant product.
+\end{enumerate}
+
+\paragraph{Weights.} No labeled data exists to tune the weights, and tuning against the test grader would be circular, so they are a reasoned default. Shelf, musts and candidate set already ensure the right kind of food close to the shopper's product, so most weight goes to the asked-for improvement. An early check on 12 practice requests supported these values, which were frozen before the final run.
+
+\paragraph{Explanations.}
+\label{sec:explain}
+Each line is a template filled from the two records; nothing is generated. Lines cover musts (``No peanut declared (allergen tags and ingredient list checked)''), shoulds (``Sugars: 3.3\,g vs 5.1\,g per 100\,g (35\% less than Cheerios)'') and notes: similarity, an unasked nutrient that got notably worse, other pack sizes, and Open Food Facts' Nutri-Score and NOVA. A test reads every nutrient line back for 1,000 random record pairs and checks each number, percentage and mark; another fails if any output says ``safe'', ``healthy'' or ``recommended''. The Streamlit app answers a request in a median 0.44\,s.
+
+\section{Evaluation}
+\label{sec:eval}
+
+\paragraph{Requests.} Six simulated shoppers turn popular products into requests by fixed rules and seed, so no one hand-picks them: a \emph{health fan} (less sugar, sodium or saturated fat, or more fiber or protein; shoulds), an \emph{allergy parent} (one or two allergens, musts), a \emph{clean-label shopper} (additives to avoid, musts), a \emph{plant-based eater} (vegan; more protein), a \emph{label reader} (numeric limits, musts) and a \emph{brand switcher} (nothing, or about the same). Of 132 requests over 106 categories, 12 are for practice and 120 (20 per shopper) for the final run.
+
+\paragraph{Methods.} \textbf{Ours}; \textbf{most similar} (embedding similarity); \textbf{best numbers} (largest within-category improvement on the asked nutrients, else popularity); and \textbf{store search} (BM25 over the request in words plus the product name, with no category or filters). The first three share shelf and musts; only the order differs.
+
+\paragraph{Grading.} A suggestion is a \textbf{good swap} if Claude Sonnet 5.5, reading the full records blind to the method, judges it a real substitute; it breaks no must, by our checks and the grader's reading; and its numbers meet every should. Trick items with known answers are mixed in, and a lock checksums data, requests, grader and code before the final run (3,014 grader calls, US\$11.10). Intervals are 95\% bootstraps over requests \citep{efron1993bootstrap}; a lead is real if its interval excludes zero and a paired sign-flip test, Holm-corrected \citep{holm1979}, gives $p<0.05$.
+
+\begin{table}[t]
+\centering
+\small
+\setlength\tabcolsep{3.5pt}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Method} & \textbf{Good} & \textbf{95\% CI} & \textbf{Real} & \textbf{Shoulds} \\
+\midrule
+\textbf{Ours} & \textbf{3.11} (62\%) & 2.76--3.44 & 3.49 & \textbf{4.53} \\
+Most similar & 2.49 (50\%) & 2.13--2.84 & \textbf{4.12} & 3.08 \\
+Best numbers & 2.23 (45\%) & 1.87--2.58 & 2.82 & 3.87 \\
+Store search & 1.05 (21\%) & 0.76--1.37 & 3.10 & 3.13 \\
+\bottomrule
+\end{tabular}
+\caption{Per top 5, averaged over 120 requests: good swaps, real substitutes, and products meeting every should.}
+\label{tab:main}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\setlength\tabcolsep{3pt}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Ours vs.} & \textbf{Diff.\ [95\% CI]} & \textbf{B/S/W} & \textbf{Lists W/T/L} \\
+\midrule
+Most sim. & +0.62 [0.28, 0.96] & 50/46/24 & 51/25/44 \\
+Best num. & +0.88 [0.63, 1.14] & 51/64/5 & 58/27/35 \\
+Store & +2.06 [1.62, 2.49] & 81/23/16 & 92/7/21 \\
+\bottomrule
+\end{tabular}
+\caption{Mean per-request difference in good swaps; requests where ours was better, same or worse (Holm $p \le 0.001$); and which top-5 list the grader preferred, asked in both orders.}
+\label{tab:paired}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\setlength\tabcolsep{4pt}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Kind of need} & \textbf{Ours} & \textbf{Sim.} & \textbf{Num.} & \textbf{Store} \\
+\midrule
+Allergens & \textbf{74} & 37 & 27 & 18 \\
+Nutrition preferences & \textbf{50} & 36 & 40 & 30 \\
+No needs, just similar & \textbf{72} & 60 & 46 & 48 \\
+Diet (vegan) & \textbf{42} & 16 & 39 & 1 \\
+Nutrient limits & 68 & \textbf{75} & 59 & 22 \\
+Ingredients to avoid & 67 & \textbf{75} & 56 & 7 \\
+\bottomrule
+\end{tabular}
+\caption{Good swaps (\%) by kind of need, 20 requests each.}
+\label{tab:kind}
+\end{table}
+
+\paragraph{Results.} FoodSwap returns the most good swaps (Table~\ref{tab:main}) and leads every baseline by a real margin (Table~\ref{tab:paired}): +12 points over most similar, +18 over best numbers and +41 over store search, each $p<0.001$. 84\% of requests got at least one good swap from ours, against 73\% for the next best. The blend beats both extremes: most similar finds the most real substitutes (4.12) but meets the shoulds least among shelf methods (3.08), and best numbers the reverse (2.82, 3.87); ours is strong on both. 242 of store search's 600 suggestions fail our must checks, and the grader independently flags 114. It flags 3 of ours, all stricter readings than our rules (e.g.\ ``may contain milk'' on a vegan product).
+
+\paragraph{By kind of need.} The gain is largest for allergens, +37 points over the best other method ($p<0.001$, paired $t$-test), the only kind still significant after a Bonferroni correction for six. Nutrition preferences gain +10 ($p=0.014$). Most similar is slightly ahead for nutrient limits and ingredients to avoid (7 and 8 points, $p=0.13$ and $0.28$): these requests have only musts, so the closest passing product is all the shopper needs (Table~\ref{tab:kind}).
+
+\paragraph{Grader reliability.} The grader was right on 221 of 223 trick items (own product under another record 48/48, unrelated aisle 119/120, breaks a must 54/55), and changed its pick after the lists were swapped in only 5--19 of 120 comparisons.
+
+\section{Conclusion}
+
+A substitute finder for packaged food works best as a strict filter followed by a ranking: musts in which missing data is never safe, preferences compared with the shopper's own product on its shelf, and explanations that only restate the records. This beats similarity-only, nutrition-only and keyword baselines, most clearly for allergens, where errors matter most. Future work: drawing candidates with shoulds in mind, catching one product entered under two names, a human-labeled set to validate the grader and tune the weights, and a user study.
+
+\section*{Limitations}
+
+Musts are only as good as the crowd-sourced records: a product named ``Jif'' whose ingredients omit peanuts passes ``no peanuts''. Cleaning drops 62\% of English-named US products for lacking a category, and 27--30\% of products are UNKNOWN per allergen, which can thin small shelves; only US products with English records are covered. Candidates are chosen by relevance and similarity, so products meeting every should can be missed, and the weights are not tuned. The requests are simulated and come from popular, well-recorded products; one LLM grades everything, and the trick items test it only on clear cases. The must checks were tightened after an earlier run on the same requests.
+
+\section*{Ethics Statement}
+
+Allergy errors can cause harm, so FoodSwap's errors leave products out rather than let them in: ``can't tell'' never meets a must and ``may contain'' counts as containing. The app says that ``no peanut declared'' only describes the record, which can be wrong, and that users must read the package; no output calls a product ``safe'' or ``healthier''. It is a research prototype, not medical advice. Data is from Open Food Facts (ODbL), credited in the app; no personal data is collected. An LLM is used only to grade the evaluation, not to make recommendations.
+
+\bibliography{custom}
+\bibliographystyle{acl_natbib}
+
+\end{document}
