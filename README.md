@@ -76,6 +76,7 @@ python -m foodswap.data pack v2         # a new archive and data-snapshot.json, 
 - [docs/data.md](docs/data.md): Open Food Facts, the frozen data copy, cleaning, product families and the allergen check
 - [docs/method.md](docs/method.md): requirements, search, ranking and the explanations
 - [docs/evaluation.md](docs/evaluation.md): how the evaluation works, and its results
+- [docs/report.pdf](docs/report.pdf): the final report (ACL format; LaTeX source in [docs/report/](docs/report/))
 - [docs/proposal.pdf](docs/proposal.pdf): the original proposal
 
 Contains data from Open Food Facts, available under the Open Database License (ODbL). The embedding model is BAAI/bge-small-en-v1.5 (MIT licence).
